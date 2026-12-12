@@ -10,18 +10,22 @@
    "mode": "rent",
    "type": "apartment",
    "place": "skKarposh",
-   "city": "skopje",
    "area": 62,
-   "rooms": 2,
-   "floor": [
-    3,
-    6
-   ],
    "price": 420,
    "tags": [
     "furnished",
     "elevator",
-    "heating"
+    "heating",
+    "plan"
+   ],
+   "images": [
+    "images/R01-1797092791407-1.jpg"
+   ],
+   "city": "skopje",
+   "rooms": 2,
+   "floor": [
+    3,
+    6
    ]
   },
   {
@@ -29,18 +33,23 @@
    "mode": "rent",
    "type": "apartment",
    "place": "skCentar",
-   "city": "skopje",
    "area": 48,
+   "price": 350,
+   "tags": [
+    "furnished",
+    "elevator",
+    "ac"
+   ],
+   "images": [
+    "images/R02-1797092689337-1.jpg",
+    "images/R02-1797092691078-2.jpg",
+    "images/R02-1797092692434-3.jpg"
+   ],
+   "city": "skopje",
    "rooms": 1,
    "floor": [
     5,
     8
-   ],
-   "price": 350,
-   "tags": [
-    "furnished",
-    "ac",
-    "elevator"
    ]
   },
   {
