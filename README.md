@@ -1,19 +1,9 @@
 # DOM Real Estate
 
-موقع ثابت للعقارات في مقدونيا الشمالية بأربع لغات (العربية، Shqip، English، Македонски).
-لا يحتاج إلى Build ولا خادم ولا مفاتيح API.
+موقع ثابت للعقارات بأربع لغات + لوحة تحكم كاملة (admin.html) تنشر التعديلات إلى GitHub مباشرة.
+لا يحتاج Build ولا خادم. لا تضع أي رمز (Token) أو كلمة سر في ملفات الموقع.
 
-## الملفات
-- index.html : الصفحة
-- style.css : التصميم
-- app.js : المنطق والترجمات
-- listings.json : العقارات وبيانات التواصل
-- .nojekyll : ملف فارغ لـ GitHub Pages
+الملفات: index.html, admin.html, style.css, admin.css, app.js, admin.js, i18n.js, listings.json, .nojekyll
 
-## الإعداد
-عدّل "contact" في listings.json (phone, email, whatsapp بصيغة دولية بدون +).
-لا تضع مفاتيح أو كلمات سر في أي ملف.
-
-## لوحة التحكم
-أضف #admin في آخر رابط الموقع. التعديلات تُحفظ في متصفحك فقط؛
-نزّل listings.json وارفعه إلى GitHub لنشرها للجميع.
+لوحة التحكم: https://USERNAME.github.io/REPO/admin.html
+أنشئ Fine-grained token لهذا المستودع فقط (Contents: Read and write) وأدخله في تبويب الإعدادات.

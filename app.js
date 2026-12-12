@@ -1,67 +1,6 @@
 (function(){
 "use strict";
-  var T = {
-    en: {
-      brandSub: 'Real estate', h1: 'Properties for rent and sale',
-      lede: 'Apartments, houses, offices and land across North Macedonia.',
-      rent: 'Rent', sale: 'Sale', city: 'City', allCities: 'All cities', type: 'Property type', allTypes: 'All types',
-      sort: 'Sort by', sortDef: 'Featured', sortLow: 'Price: low to high', sortHigh: 'Price: high to low', sortArea: 'Largest area',
-      results: 'Results', area: 'Area', rooms: 'Rooms', floor: 'Floor', ground: 'Ground floor', m2: 'm²',
-      perMonth: 'per month', perM2: 'per m²', empty: 'No properties match these filters.', reset: 'Clear filters',
-      ctaH: 'Have a property to rent or sell?', ctaP: 'Contact us with the address, area and your asking price.',
-      phone: 'Phone', email: 'Email', hours: 'Hours', hoursV: 'Mon–Fri 09:00–17:00, Sat 09:00–13:00',
-      copy: 'Copy', copied: 'Copied', note: 'Listings shown are examples for demonstration only.', langLabel: 'Language',
-      cities: { skopje: 'Skopje', tetovo: 'Tetovo', gostivar: 'Gostivar', ohrid: 'Ohrid' },
-      places: { skCentar: 'Centar, Skopje', skKarposh: 'Karposh, Skopje', skAerodrom: 'Aerodrom, Skopje', skGjorce: 'Gjorče Petrov, Skopje', skCair: 'Čair, Skopje', tetovo: 'Tetovo', gostivar: 'Gostivar', ohrid: 'Ohrid' },
-      types: { apartment: 'Apartment', house: 'House', office: 'Office', shop: 'Commercial space', land: 'Land plot' },
-      tags: { furnished: 'Furnished', elevator: 'Elevator', heating: 'Central heating', parking: 'Parking', ac: 'Air conditioning', balcony: 'Balcony', garage: 'Garage', garden: 'Garden', lake: 'Lake view', plan: 'Urban plan' }
-    },
-    ar: {
-      brandSub: 'عقارات', h1: 'عقارات للإيجار والبيع',
-      lede: 'شقق ومنازل ومكاتب وأراضٍ في جميع أنحاء مقدونيا الشمالية.',
-      rent: 'للإيجار', sale: 'للبيع', city: 'المدينة', allCities: 'كل المدن', type: 'نوع العقار', allTypes: 'كل الأنواع',
-      sort: 'الترتيب', sortDef: 'المميزة', sortLow: 'السعر: من الأقل إلى الأعلى', sortHigh: 'السعر: من الأعلى إلى الأقل', sortArea: 'الأكبر مساحة',
-      results: 'النتائج', area: 'المساحة', rooms: 'الغرف', floor: 'الطابق', ground: 'الطابق الأرضي', m2: 'م²',
-      perMonth: 'شهرياً', perM2: 'للمتر المربع', empty: 'لا توجد عقارات تطابق هذه الخيارات.', reset: 'مسح التصفية',
-      ctaH: 'هل لديك عقار للإيجار أو للبيع؟', ctaP: 'تواصل معنا وزوّدنا بالعنوان والمساحة والسعر المطلوب.',
-      phone: 'الهاتف', email: 'البريد الإلكتروني', hours: 'ساعات العمل', hoursV: 'الإثنين–الجمعة 09:00–17:00، السبت 09:00–13:00',
-      copy: 'نسخ', copied: 'تم النسخ', note: 'العقارات المعروضة أمثلة للتوضيح فقط.', langLabel: 'اللغة',
-      cities: { skopje: 'سكوبيي', tetovo: 'تيتوفو', gostivar: 'غوستيفار', ohrid: 'أوهريد' },
-      places: { skCentar: 'سنتار، سكوبيي', skKarposh: 'كاربوش، سكوبيي', skAerodrom: 'إيروبدروم، سكوبيي', skGjorce: 'غيورتشه بيتروف، سكوبيي', skCair: 'تشاير، سكوبيي', tetovo: 'تيتوفو', gostivar: 'غوستيفار', ohrid: 'أوهريد' },
-      types: { apartment: 'شقة', house: 'منزل', office: 'مكتب', shop: 'محل تجاري', land: 'قطعة أرض' },
-      tags: { furnished: 'مفروش', elevator: 'مصعد', heating: 'تدفئة مركزية', parking: 'موقف سيارات', ac: 'تكييف', balcony: 'شرفة', garage: 'كراج', garden: 'حديقة', lake: 'إطلالة على البحيرة', plan: 'مخطط عمراني' }
-    },
-    sq: {
-      brandSub: 'Pasuri të patundshme', h1: 'Prona me qira dhe në shitje',
-      lede: 'Apartamente, shtëpi, zyra dhe tokë në të gjithë Maqedoninë e Veriut.',
-      rent: 'Me qira', sale: 'Në shitje', city: 'Qyteti', allCities: 'Të gjitha qytetet', type: 'Lloji i pronës', allTypes: 'Të gjitha llojet',
-      sort: 'Rendit sipas', sortDef: 'Të zgjedhura', sortLow: 'Çmimi: nga më i ulëti', sortHigh: 'Çmimi: nga më i larti', sortArea: 'Sipërfaqja më e madhe',
-      results: 'Rezultate', area: 'Sipërfaqja', rooms: 'Dhoma', floor: 'Kati', ground: 'Përdhesa', m2: 'm²',
-      perMonth: 'në muaj', perM2: 'për m²', empty: 'Asnjë pronë nuk përputhet me këto filtra.', reset: 'Pastro filtrat',
-      ctaH: 'Keni një pronë për qira ose shitje?', ctaP: 'Na kontaktoni me adresën, sipërfaqen dhe çmimin që kërkoni.',
-      phone: 'Telefoni', email: 'Email', hours: 'Orari', hoursV: 'E hënë–e premte 09:00–17:00, e shtunë 09:00–13:00',
-      copy: 'Kopjo', copied: 'U kopjua', note: 'Njoftimet e shfaqura janë vetëm shembuj për demonstrim.', langLabel: 'Gjuha',
-      cities: { skopje: 'Shkup', tetovo: 'Tetovë', gostivar: 'Gostivar', ohrid: 'Ohër' },
-      places: { skCentar: 'Qendër, Shkup', skKarposh: 'Karposh, Shkup', skAerodrom: 'Aerodrom, Shkup', skGjorce: 'Gjorçe Petrov, Shkup', skCair: 'Çair, Shkup', tetovo: 'Tetovë', gostivar: 'Gostivar', ohrid: 'Ohër' },
-      types: { apartment: 'Apartament', house: 'Shtëpi', office: 'Zyrë', shop: 'Lokal tregtar', land: 'Parcelë' },
-      tags: { furnished: 'E mobiluar', elevator: 'Ashensor', heating: 'Ngrohje qendrore', parking: 'Parkim', ac: 'Klimë', balcony: 'Ballkon', garage: 'Garazh', garden: 'Kopsht', lake: 'Pamje nga liqeni', plan: 'Plan urbanistik' }
-    },
-    mk: {
-      brandSub: 'Недвижности', h1: 'Недвижности за изнајмување и продажба',
-      lede: 'Станови, куќи, канцеларии и земјиште низ Северна Македонија.',
-      rent: 'Изнајмување', sale: 'Продажба', city: 'Град', allCities: 'Сите градови', type: 'Вид на недвижност', allTypes: 'Сите видови',
-      sort: 'Подреди по', sortDef: 'Издвоени', sortLow: 'Цена: од најниска', sortHigh: 'Цена: од највисока', sortArea: 'Најголема површина',
-      results: 'Резултати', area: 'Површина', rooms: 'Соби', floor: 'Кат', ground: 'Приземје', m2: 'м²',
-      perMonth: 'месечно', perM2: 'по м²', empty: 'Нема недвижности што одговараат на филтрите.', reset: 'Исчисти филтри',
-      ctaH: 'Имате недвижност за изнајмување или продажба?', ctaP: 'Контактирајте нè со адреса, површина и бараната цена.',
-      phone: 'Телефон', email: 'Е-пошта', hours: 'Работно време', hoursV: 'Пон–пет 09:00–17:00, сабота 09:00–13:00',
-      copy: 'Копирај', copied: 'Копирано', note: 'Огласите се само примери за демонстрација.', langLabel: 'Јазик',
-      cities: { skopje: 'Скопје', tetovo: 'Тетово', gostivar: 'Гостивар', ohrid: 'Охрид' },
-      places: { skCentar: 'Центар, Скопје', skKarposh: 'Карпош, Скопје', skAerodrom: 'Аеродром, Скопје', skGjorce: 'Ѓорче Петров, Скопје', skCair: 'Чаир, Скопје', tetovo: 'Тетово', gostivar: 'Гостивар', ohrid: 'Охрид' },
-      types: { apartment: 'Стан', house: 'Куќа', office: 'Канцеларија', shop: 'Деловен простор', land: 'Парцела' },
-      tags: { furnished: 'Мебелиран', elevator: 'Лифт', heating: 'Централно греење', parking: 'Паркинг', ac: 'Клима', balcony: 'Балкон', garage: 'Гаража', garden: 'Градина', lake: 'Поглед кон езерото', plan: 'Урбанистички план' }
-    }
-  };
+  var T = window.T;
 var X={
 ar:{site:"الموقع",dash:"لوحة التحكم",add:"إضافة عقار",pl:"الموقع",priceIn:"السعر €",areaIn:"م²",roomsIn:"غرف",del:"حذف",exp:"تنزيل listings.json",rst:"إعادة النسخة المنشورة",hint:"التعديلات هنا تظهر على جهازك فقط. نزّل listings.json وارفعه إلى GitHub لنشرها للجميع.",saved:"تم الحفظ ✓",need:"أدخل السعر والمساحة",tot:"إجمالي العقارات",wa:"واتساب",nocfg:"أضف بيانات التواصل في listings.json"},
 en:{site:"Website",dash:"Dashboard",add:"Add listing",pl:"Location",priceIn:"Price €",areaIn:"m²",roomsIn:"Rooms",del:"Delete",exp:"Download listings.json",rst:"Reset to published",hint:"Changes here show only on your device. Download listings.json and upload it to GitHub to publish for everyone.",saved:"Saved ✓",need:"Enter price and area",tot:"Total listings",wa:"WhatsApp",nocfg:"Add contact details in listings.json"},
@@ -121,10 +60,9 @@ var lang=(function(){try{var s=localStorage.getItem("dom-lang");if(s&&T[s])retur
 var mode="rent",city="all",type="all",sort="def";
 function hm(){var h=location.hash.slice(1);return h==="rent"||h==="sale"?h:null}
 if(hm())mode=hm();
-var isAdmin=function(){return location.hash==="#admin"};
+var isAdmin=function(){return false};
 var esc=function(x){return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var cityOf=function(pl){return pl.indexOf("sk")===0?"skopje":pl};
-function saveLocal(){try{localStorage.setItem("dom_local",JSON.stringify(data.listings))}catch(e){}}
 function fill(sel,en,v){sel.innerHTML=en.map(function(e){return'<option value="'+e[0]+'"'+(e[0]===v?" selected":"")+">"+esc(e[1])+"</option>"}).join("")}
 function pool(){return data.listings.filter(function(p){return p.mode===mode})}
 function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
@@ -162,22 +100,13 @@ function contact(){
  h+="<div><dt>"+t.hours+"</dt><dd>"+t.hoursV+"</dd></div>";
  $("#contact").innerHTML=h;
 }
-function admin(){
- var t=T[lang],a=isAdmin(),box=$("#admin");box.hidden=!a;
- if(!a)return;
- var rc=data.listings.filter(function(p){return p.mode==="rent"}).length,pv=[$("#a_m")&&$("#a_m").value,$("#a_p")&&$("#a_p").value,$("#a_k")&&$("#a_k").value];
- box.innerHTML='<h2>'+t.dash+'</h2><div class="st"><div><b>'+data.listings.length+"</b>"+t.tot+"</div><div><b>"+rc+"</b>"+t.rent+"</div><div><b>"+(data.listings.length-rc)+"</b>"+t.sale+'</div></div><div class="af"><select id="a_m"></select><select id="a_k"></select><select id="a_p"></select><input id="a_pr" type="number" min="0" placeholder="'+t.priceIn+'"><input id="a_a" type="number" min="0" placeholder="'+t.areaIn+'"><input id="a_r" type="number" min="0" placeholder="'+t.roomsIn+'"><button class="btn fill" id="a_s">'+t.add+'</button></div><div id="a_t"></div><p class="hint">'+t.hint+'</p><div class="af"><button class="btn" id="a_e">'+t.exp+'</button><button class="btn" id="a_x">'+t.rst+'</button><button class="btn" id="a_b">'+t.site+"</button></div><div>"+data.listings.map(function(p){return'<div class="arow"><span>'+esc(t.types[p.type])+" — "+esc(t.places[p.place])+" · "+(p.mode==="rent"?t.rent:t.sale)+" · €"+p.price+'</span><button data-del="'+esc(p.id)+'">'+t.del+"</button></div>"}).join("")+"</div>";
- fill($("#a_m"),[["rent",t.rent],["sale",t.sale]],pv[0]||"rent");
- fill($("#a_k"),Object.keys(t.types).map(function(k){return[k,t.types[k]]}),pv[2]||"apartment");
- fill($("#a_p"),Object.keys(t.places).map(function(k){return[k,t.places[k]]}),pv[1]||"skCentar");
-}
 function applyLang(){
  var t=T[lang],de=document.documentElement;de.lang=lang;de.dir=lang==="ar"?"rtl":"ltr";
  $$("[data-i18n]").forEach(function(el){el.textContent=t[el.getAttribute("data-i18n")]});
  $("#lang").setAttribute("aria-label",t.langLabel);
  $$("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===lang))});
  try{localStorage.setItem("dom-lang",lang)}catch(e){}
- buildFilters();render();contact();admin();
+ buildFilters();render();contact();
 }
 function syncMode(){app.setAttribute("data-mode",mode);$$("[data-set-mode]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-set-mode")===mode))})}
 function flash(m){var e=$("#a_t");if(e)e.textContent=m}
@@ -187,25 +116,15 @@ document.addEventListener("click",function(e){
  else if(b.dataset.setMode){mode=b.dataset.setMode;syncMode();buildFilters();render();history.replaceState(null,"","#"+mode)}
  else if(b.hasAttribute("data-reset")){city="all";type="all";sort="def";buildFilters();render()}
  else if(b.dataset.copy){var v=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(v)}catch(x){}b.textContent=t.copied;setTimeout(function(){b.textContent=t.copy},1500)}
- else if(b.id==="a_s"){
-  var pl=$("#a_p").value,o={id:"L"+Date.now(),mode:$("#a_m").value,type:$("#a_k").value,place:pl,city:cityOf(pl),area:+$("#a_a").value||0,price:+$("#a_pr").value||0,tags:[]};
-  var r=+$("#a_r").value;if(r)o.rooms=r;
-  if(!o.price||!o.area){flash(t.need);return}
-  data.listings.push(o);saveLocal();buildFilters();render();admin();flash(t.saved);
- }
- else if(b.dataset.del){data.listings=data.listings.filter(function(p){return p.id!==b.dataset.del});saveLocal();buildFilters();render();admin()}
- else if(b.id==="a_e"){var bl=new Blob([JSON.stringify(data,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="listings.json";document.body.appendChild(a);a.click();a.remove()}
- else if(b.id==="a_x"){try{localStorage.removeItem("dom_local")}catch(x){}location.reload()}
- else if(b.id==="a_b"){location.hash=mode}
+ 
 });
 $("#f-city").onchange=function(){city=this.value;render()};
 $("#f-type").onchange=function(){type=this.value;render()};
 $("#f-sort").onchange=function(){sort=this.value;render()};
-window.addEventListener("hashchange",function(){var h=hm();if(h&&h!==mode){mode=h;syncMode();buildFilters();render()}admin()});
+window.addEventListener("hashchange",function(){var h=hm();if(h&&h!==mode){mode=h;syncMode();buildFilters();render()}});
 (function(){
  var go=function(){
   if(!Array.isArray(data.listings))data.listings=[];
-  try{var l=JSON.parse(localStorage.getItem("dom_local"));if(Array.isArray(l))data.listings=l}catch(e){}
   syncMode();applyLang();
  };
  fetch("listings.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){data=d;go()}).catch(go);
