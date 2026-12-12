@@ -75,11 +75,13 @@ function buildFilters(){
 }
 function card(p,fmt){
  var im=p.images&&p.images.length?p.images:null;
+ var on=!!(window.SB&&SB.url&&window.Auth),au=on?Auth.str():null,fv=on&&Auth.favs[p.id];
+ var favB=on?'<button type="button" class="fav" data-fav="'+esc(p.id)+'" aria-pressed="'+(!!fv)+'">'+(fv?"♥":"♡")+"</button>":"",inqB=on?'<button type="button" class="copy" data-inq="'+esc(p.id)+'">'+au.contact+"</button>":"";
  var t=T[lang],sp=['<div><dt class="up">'+t.area+"</dt><dd>"+p.area+" "+t.m2+"</dd></div>"];
  if(p.rooms)sp.push('<div><dt class="up">'+t.rooms+"</dt><dd>"+p.rooms+"</dd></div>");
  if(p.floor)sp.push('<div><dt class="up">'+t.floor+"</dt><dd>"+(p.floor==="ground"?t.ground:'<span dir="ltr">'+p.floor[0]+"/"+p.floor[1]+"</span>")+"</dd></div>");
  var pr="<strong><bdi>"+fmt.format(p.price)+"</bdi></strong>"+(p.mode==="rent"?'<span class="sfx">'+t.perMonth+"</span>":'<span class="sfx"><bdi>'+fmt.format(Math.round(p.price/p.area))+"</bdi> "+t.perM2+"</span>");
- return'<article class="card"><div class="glyph"'+(im?' data-gal="'+esc(p.id)+'"':'')+'>'+(im?'<img src="'+esc(im[0])+'" alt="" loading="lazy">'+(im.length>1?'<span class="pc">📷 '+im.length+'</span>':''):'<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+G[p.type]()+GROUND+'</svg>')+'<span class="badge up">'+(p.mode==="rent"?t.rent:t.sale)+'</span><span class="ref" dir="ltr">DOM-'+esc(p.id)+'</span></div><div class="cbody"><p class="loc">'+t.places[p.place]+'</p><h2 class="ctitle">'+t.types[p.type]+'</h2><dl class="specs">'+sp.join("")+'</dl><ul class="tags">'+(p.tags||[]).map(function(k){return"<li>"+t.tags[k]+"</li>"}).join("")+'</ul></div><div class="price">'+pr+"</div></article>";
+ return'<article class="card"><div class="glyph"'+(im?' data-gal="'+esc(p.id)+'"':'')+'>'+(im?'<img src="'+esc(im[0])+'" alt="" loading="lazy">'+(im.length>1?'<span class="pc">📷 '+im.length+'</span>':''):'<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+G[p.type]()+GROUND+'</svg>')+'<span class="badge up">'+(p.mode==="rent"?t.rent:t.sale)+'</span><span class="ref" dir="ltr">DOM-'+esc(p.ref||p.id)+'</span>'+favB+'</div><div class="cbody"><p class="loc">'+t.places[p.place]+'</p><h2 class="ctitle">'+t.types[p.type]+'</h2><dl class="specs">'+sp.join("")+'</dl><ul class="tags">'+(p.tags||[]).map(function(k){return"<li>"+t.tags[k]+"</li>"}).join("")+'</ul></div><div class="price">'+pr+inqB+"</div></article>";
 }
 function render(){
  var t=T[lang],fmt;
@@ -107,7 +109,7 @@ function applyLang(){
  $("#lang").setAttribute("aria-label",t.langLabel);
  $$("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===lang))});
  try{localStorage.setItem("dom-lang",lang)}catch(e){}
- buildFilters();render();contact();
+ buildFilters();render();contact();accLink();
 }
 function syncMode(){app.setAttribute("data-mode",mode);$$("[data-set-mode]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-set-mode")===mode))})}
 function flash(m){var e=$("#a_t");if(e)e.textContent=m}
@@ -124,6 +126,7 @@ function lbShow(){var el=document.getElementById("lb");if(!el){el=document.creat
 function lbHide(){var el=document.getElementById("lb");if(el)el.hidden=true}
 function lbStep(d){lb.i=(lb.i+d+lb.list.length)%lb.list.length;lbShow()}
 document.addEventListener("click",function(e){
+ if(e.target.closest("[data-fav]"))return;
  var g=e.target.closest("[data-gal]");
  if(g){var p=data.listings.filter(function(x){return x.id===g.dataset.gal})[0];if(p&&p.images&&p.images.length){lb.list=p.images;lb.i=0;lbShow()}return}
  var x=e.target.closest("[data-lb]");
@@ -134,10 +137,52 @@ $("#f-city").onchange=function(){city=this.value;render()};
 $("#f-type").onchange=function(){type=this.value;render()};
 $("#f-sort").onchange=function(){sort=this.value;render()};
 window.addEventListener("hashchange",function(){var h=hm();if(h&&h!==mode){mode=h;syncMode();buildFilters();render()}});
+function accLink(){
+ var a=$("#acclink");if(!a||!(window.SB&&SB.url&&window.Auth))return;
+ a.hidden=false;a.textContent=Auth.user?"👤 "+Auth.str().account:Auth.str().login;
+}
+function inqOpen(id){
+ var u=Auth.str(),m=document.createElement("div");m.className="mdl";
+ m.innerHTML='<div class="mbox"><h3>'+u.contact+'</h3><textarea rows="4" maxlength="1000" placeholder="'+u.msg+'"></textarea><p><button type="button" class="btn fill" data-x="s">'+u.send+'</button> <button type="button" class="btn" data-x="c">✕</button> <b></b></p></div>';
+ document.body.appendChild(m);
+ m.onclick=function(e){
+  var b=e.target.closest("button");
+  if(e.target===m||(b&&b.dataset.x==="c")){m.remove();return}
+  if(b&&b.dataset.x==="s"){
+   var t=m.querySelector("textarea").value.trim();if(!t)return;
+   Auth.client.from("inquiries").insert({listing_id:id,message:t,buyer_name:Auth.name||"",contact:Auth.user.email}).then(function(r){
+    m.querySelector("b").textContent=r.error?u.err+": "+r.error.message:u.sent;
+    if(!r.error)setTimeout(function(){m.remove()},1500);
+   });
+  }
+ };
+}
+document.addEventListener("click",function(e){
+ var f=e.target.closest("[data-fav]"),q=e.target.closest("[data-inq]");if(!f&&!q)return;
+ if(!(window.Auth&&Auth.user)){location.href="account.html";return}
+ if(f){
+  var id=f.dataset.fav,had=!!Auth.favs[id];
+  (had?Auth.client.from("favorites").delete().eq("listing_id",id):Auth.client.from("favorites").insert({listing_id:id})).then(function(r){
+   if(!r.error){if(had)delete Auth.favs[id];else Auth.favs[id]=1;render()}
+  });
+ }else inqOpen(q.dataset.inq);
+});
+function initAuth(){
+ if(!(window.Auth&&window.SB&&SB.url))return;
+ Auth.init().then(function(ok){
+  if(!ok)return;
+  accLink();render();
+  document.addEventListener("authchange",function(){accLink();render()});
+  Auth.client.from("seller_listings").select("*").eq("status","approved").order("created_at",{ascending:false}).then(function(r){
+   (r.data||[]).forEach(function(x){data.listings.push({id:x.id,ref:String(x.id).slice(0,6).toUpperCase(),mode:x.mode,type:x.type,place:x.place,city:x.city,area:x.area,rooms:x.rooms,floor:x.floor,price:+x.price,tags:x.tags||[],images:x.images||[],owner:x.owner})});
+   buildFilters();render();
+  });
+ });
+}
 (function(){
  var go=function(){
   if(!Array.isArray(data.listings))data.listings=[];
-  syncMode();applyLang();
+  syncMode();applyLang();initAuth();
  };
  fetch("listings.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){data=d;go()}).catch(go);
 })();
