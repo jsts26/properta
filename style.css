@@ -230,3 +230,11 @@ html[lang="ar"] .cta h2 { font-weight: 800; line-height: 1.4; }
 .arow button{border:0;background:transparent;color:var(--mode);cursor:pointer;font:inherit;font-weight:700}
 #a_t{font-weight:700;min-height:1.4em;margin-top:8px}.hint{color:var(--muted);font-size:.85rem}
 .wa{display:inline-flex;align-items:center;text-decoration:none;min-height:36px;padding:4px 12px;border-radius:6px;background:var(--mode);color:var(--on-accent);font-weight:700;font-size:.85rem}
+
+.glyph img{display:block;width:100%;height:100%;object-fit:cover}.glyph[data-gal]{cursor:zoom-in}
+.glyph img ~ .ref{color:#fff;text-shadow:0 1px 3px #000}
+.pc{position:absolute;inset-block-end:10px;inset-inline-start:12px;background:#000a;color:#fff;font-size:.72rem;padding:2px 8px;border-radius:5px}
+.lb{position:fixed;inset:0;z-index:50;background:#000d;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+.lb button{position:absolute;border:0;background:#fff3;color:#fff;cursor:pointer;font-size:1.6rem;min-width:48px;min-height:48px;border-radius:50%}
+.lbx{top:max(12px,env(safe-area-inset-top,0px));inset-inline-end:12px}.lbp{left:12px}.lbq{right:12px}

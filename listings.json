@@ -1,6 +1,6 @@
 {
  "contact": {
-  "phone": "+389 2 73741224",
+  "phone": "+389 2 000 0000",
   "email": "info@example.com",
   "whatsapp": ""
  },
@@ -203,22 +203,6 @@
     "balcony",
     "parking"
    ]
-  },
-  {
-   "id": "L1797090462037",
-   "mode": "rent",
-   "type": "shop",
-   "place": "ohrid",
-   "area": 100,
-   "price": 2400,
-   "tags": [
-    "elevator",
-    "heating",
-    "parking"
-   ],
-   "city": "ohrid",
-   "rooms": 2,
-   "floor": "ground"
   }
  ]
 }
