@@ -1,152 +1,208 @@
 {
  "contact": {
-  "whatsapp": "",
-  "email": ""
+  "phone": "+389 2 000 0000",
+  "email": "info@example.com",
+  "whatsapp": ""
  },
  "listings": [
   {
-   "id": "s0",
+   "id": "R01",
    "mode": "rent",
-   "city": 0,
-   "kind": 0,
-   "price": 350,
+   "type": "apartment",
+   "place": "skKarposh",
+   "city": "skopje",
+   "area": 62,
    "rooms": 2,
-   "area": 65
-  },
-  {
-   "id": "s1",
-   "mode": "rent",
-   "city": 0,
-   "kind": 0,
-   "price": 500,
-   "rooms": 3,
-   "area": 90
-  },
-  {
-   "id": "s2",
-   "mode": "sale",
-   "city": 0,
-   "kind": 0,
-   "price": 98000,
-   "rooms": 3,
-   "area": 85
-  },
-  {
-   "id": "s3",
-   "mode": "sale",
-   "city": 0,
-   "kind": 1,
-   "price": 245000,
-   "rooms": 5,
-   "area": 220
-  },
-  {
-   "id": "s4",
-   "mode": "rent",
-   "city": 0,
-   "kind": 2,
-   "price": 800,
-   "rooms": 0,
-   "area": 120
-  },
-  {
-   "id": "s5",
-   "mode": "rent",
-   "city": 1,
-   "kind": 0,
+   "floor": [
+    3,
+    6
+   ],
    "price": 420,
-   "rooms": 2,
-   "area": 55
+   "tags": [
+    "furnished",
+    "elevator",
+    "heating"
+   ]
   },
   {
-   "id": "s6",
-   "mode": "sale",
-   "city": 1,
-   "kind": 1,
-   "price": 310000,
-   "rooms": 4,
-   "area": 180
-  },
-  {
-   "id": "s7",
-   "mode": "sale",
-   "city": 1,
-   "kind": 3,
-   "price": 75000,
-   "rooms": 0,
-   "area": 600
-  },
-  {
-   "id": "s8",
+   "id": "R02",
    "mode": "rent",
-   "city": 2,
-   "kind": 0,
-   "price": 220,
-   "rooms": 2,
-   "area": 60
+   "type": "apartment",
+   "place": "skCentar",
+   "city": "skopje",
+   "area": 48,
+   "rooms": 1,
+   "floor": [
+    5,
+    8
+   ],
+   "price": 350,
+   "tags": [
+    "furnished",
+    "ac",
+    "elevator"
+   ]
   },
   {
-   "id": "s9",
-   "mode": "sale",
-   "city": 2,
-   "kind": 0,
-   "price": 62000,
-   "rooms": 2,
-   "area": 58
-  },
-  {
-   "id": "s10",
+   "id": "R03",
    "mode": "rent",
-   "city": 3,
-   "kind": 1,
-   "price": 450,
-   "rooms": 4,
-   "area": 140
-  },
-  {
-   "id": "s11",
-   "mode": "sale",
-   "city": 3,
-   "kind": 3,
-   "price": 40000,
-   "rooms": 0,
-   "area": 450
-  },
-  {
-   "id": "s12",
-   "mode": "rent",
-   "city": 4,
-   "kind": 0,
-   "price": 380,
-   "rooms": 2,
-   "area": 50
-  },
-  {
-   "id": "s13",
-   "mode": "sale",
-   "city": 4,
-   "kind": 1,
-   "price": 190000,
-   "rooms": 4,
-   "area": 150
-  },
-  {
-   "id": "s14",
-   "mode": "sale",
-   "city": 5,
-   "kind": 2,
-   "price": 130000,
-   "rooms": 0,
-   "area": 95
-  },
-  {
-   "id": "s15",
-   "mode": "rent",
-   "city": 5,
-   "kind": 0,
-   "price": 240,
+   "type": "office",
+   "place": "skCentar",
+   "city": "skopje",
+   "area": 90,
    "rooms": 3,
-   "area": 72
+   "floor": [
+    2,
+    5
+   ],
+   "price": 900,
+   "tags": [
+    "parking",
+    "ac"
+   ]
+  },
+  {
+   "id": "R04",
+   "mode": "rent",
+   "type": "shop",
+   "place": "tetovo",
+   "city": "tetovo",
+   "area": 75,
+   "floor": "ground",
+   "price": 600,
+   "tags": [
+    "ac"
+   ]
+  },
+  {
+   "id": "R05",
+   "mode": "rent",
+   "type": "apartment",
+   "place": "gostivar",
+   "city": "gostivar",
+   "area": 70,
+   "rooms": 3,
+   "floor": [
+    2,
+    4
+   ],
+   "price": 300,
+   "tags": [
+    "balcony",
+    "heating"
+   ]
+  },
+  {
+   "id": "R06",
+   "mode": "rent",
+   "type": "house",
+   "place": "ohrid",
+   "city": "ohrid",
+   "area": 140,
+   "rooms": 4,
+   "price": 1100,
+   "tags": [
+    "lake",
+    "garden",
+    "parking"
+   ]
+  },
+  {
+   "id": "S01",
+   "mode": "sale",
+   "type": "apartment",
+   "place": "skAerodrom",
+   "city": "skopje",
+   "area": 78,
+   "rooms": 3,
+   "floor": [
+    4,
+    7
+   ],
+   "price": 118000,
+   "tags": [
+    "elevator",
+    "parking",
+    "heating"
+   ]
+  },
+  {
+   "id": "S02",
+   "mode": "sale",
+   "type": "apartment",
+   "place": "skKarposh",
+   "city": "skopje",
+   "area": 105,
+   "rooms": 4,
+   "floor": [
+    6,
+    9
+   ],
+   "price": 195000,
+   "tags": [
+    "garage",
+    "balcony",
+    "elevator"
+   ]
+  },
+  {
+   "id": "S03",
+   "mode": "sale",
+   "type": "house",
+   "place": "skGjorce",
+   "city": "skopje",
+   "area": 220,
+   "rooms": 5,
+   "price": 310000,
+   "tags": [
+    "garden",
+    "garage",
+    "heating"
+   ]
+  },
+  {
+   "id": "S04",
+   "mode": "sale",
+   "type": "land",
+   "place": "tetovo",
+   "city": "tetovo",
+   "area": 600,
+   "price": 54000,
+   "tags": [
+    "plan"
+   ]
+  },
+  {
+   "id": "S05",
+   "mode": "sale",
+   "type": "shop",
+   "place": "skCair",
+   "city": "skopje",
+   "area": 60,
+   "floor": "ground",
+   "price": 95000,
+   "tags": [
+    "ac"
+   ]
+  },
+  {
+   "id": "S06",
+   "mode": "sale",
+   "type": "apartment",
+   "place": "ohrid",
+   "city": "ohrid",
+   "area": 66,
+   "rooms": 2,
+   "floor": [
+    3,
+    5
+   ],
+   "price": 135000,
+   "tags": [
+    "lake",
+    "balcony",
+    "parking"
+   ]
   }
  ]
 }

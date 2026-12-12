@@ -1,43 +1,77 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Makedonia Estate</title>
-<meta name="description" content="Property for rent and sale in North Macedonia - عقارات - Недвижности - Prona">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<title>DOM Real Estate</title>
+<meta name="description" content="Properties for rent and sale in North Macedonia - عقارات - Недвижности - Prona">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='5' fill='%230B6E63'/%3E%3Cpath d='M5 12.5 12 6l7 6.5V19H5z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="w">
-<div class="top"><div class="logo">🏠 Makedonia Estate</div><div class="langs" id="langs"></div></div>
-<button id="dbtn"></button><h1 id="t_h"></h1><p id="t_s"></p></div></header>
+<div id="app" data-mode="rent">
+  <div class="hero">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="#rent">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+            <rect class="bm-bg" x="1" y="1" width="22" height="22" rx="5"/>
+            <path class="bm-line" d="M5 12.5 12 6l7 6.5V19H5z"/>
+          </svg>
+          <span class="brand-name">DOM</span>
+          <span class="brand-sub" data-i18n="brandSub"></span>
+        </a>
+        <div class="lang" id="lang" role="group">
+          <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+          <button type="button" data-lang="sq" lang="sq" aria-pressed="false">Shqip</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+          <button type="button" data-lang="mk" lang="mk" aria-pressed="false">Македонски</button>
+        </div>
+      </header>
 
-<div id="dash"><main><div class="w">
-<h2 id="d_h"></h2><div class="st" id="stats"></div>
-<div class="af"><select id="a_m"></select><select id="a_c"></select><select id="a_k"></select>
-<input id="a_p" type="number" min="0"><input id="a_r" type="number" min="0"><input id="a_a" type="number" min="0">
-<button id="a_s"></button></div>
-<div id="a_t" style="font-weight:600;margin-top:8px"></div>
-<p class="m" id="a_h"></p>
-<div class="af" style="margin-top:8px"><button id="a_e"></button><button id="a_x" style="background:var(--tx);color:var(--bg)"></button></div>
-<div id="a_l"></div>
-</div></main></div>
+      <div class="intro">
+        <h1 data-i18n="h1"></h1>
+        <p class="lede" data-i18n="lede"></p>
+      </div>
 
-<div id="pub">
-<div class="bar"><div class="w"><div class="f">
-<div class="tabs" id="tabs"></div>
-<select id="city"></select><select id="kind"></select>
-</div></div></div>
-<main><div class="w">
-<div class="g" id="grid"></div>
-<p id="none" class="m" hidden></p>
-<h2 id="t_c" style="margin-top:34px"></h2>
-<section class="ct">
-<input id="n"><input id="ph"><textarea id="ms" rows="3"></textarea>
-<button id="send"></button><div id="ok"></div>
-</section></div></main></div>
-<footer id="t_f"></footer>
+      <div class="modes" role="group">
+        <button type="button" data-set-mode="rent" aria-pressed="true"><span data-i18n="rent"></span><span class="count" id="cnt-rent"></span></button>
+        <button type="button" data-set-mode="sale" aria-pressed="false"><span data-i18n="sale"></span><span class="count" id="cnt-sale"></span></button>
+      </div>
+
+      <div class="filters">
+        <div class="field"><label class="up" for="f-city" data-i18n="city"></label><select id="f-city"></select></div>
+        <div class="field"><label class="up" for="f-type" data-i18n="type"></label><select id="f-type"></select></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="admin" id="admin" hidden></section>
+    <div class="bar">
+      <p class="count-line" id="count-line" aria-live="polite"></p>
+      <div class="field"><label class="up" for="f-sort" data-i18n="sort"></label><select id="f-sort"></select></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <section class="cta">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="ctaH"></h2>
+        <p data-i18n="ctaP"></p>
+      </div>
+      <dl class="contact" id="contact"></dl>
+    </div>
+  </section>
+
+  <footer class="foot"><div class="wrap"><p data-i18n="note"></p></div></footer>
+</div>
+
+
 <script src="app.js"></script>
 </body>
 </html>
