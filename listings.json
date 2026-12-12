@@ -1,0 +1,152 @@
+{
+ "contact": {
+  "whatsapp": "",
+  "email": ""
+ },
+ "listings": [
+  {
+   "id": "s0",
+   "mode": "rent",
+   "city": 0,
+   "kind": 0,
+   "price": 350,
+   "rooms": 2,
+   "area": 65
+  },
+  {
+   "id": "s1",
+   "mode": "rent",
+   "city": 0,
+   "kind": 0,
+   "price": 500,
+   "rooms": 3,
+   "area": 90
+  },
+  {
+   "id": "s2",
+   "mode": "sale",
+   "city": 0,
+   "kind": 0,
+   "price": 98000,
+   "rooms": 3,
+   "area": 85
+  },
+  {
+   "id": "s3",
+   "mode": "sale",
+   "city": 0,
+   "kind": 1,
+   "price": 245000,
+   "rooms": 5,
+   "area": 220
+  },
+  {
+   "id": "s4",
+   "mode": "rent",
+   "city": 0,
+   "kind": 2,
+   "price": 800,
+   "rooms": 0,
+   "area": 120
+  },
+  {
+   "id": "s5",
+   "mode": "rent",
+   "city": 1,
+   "kind": 0,
+   "price": 420,
+   "rooms": 2,
+   "area": 55
+  },
+  {
+   "id": "s6",
+   "mode": "sale",
+   "city": 1,
+   "kind": 1,
+   "price": 310000,
+   "rooms": 4,
+   "area": 180
+  },
+  {
+   "id": "s7",
+   "mode": "sale",
+   "city": 1,
+   "kind": 3,
+   "price": 75000,
+   "rooms": 0,
+   "area": 600
+  },
+  {
+   "id": "s8",
+   "mode": "rent",
+   "city": 2,
+   "kind": 0,
+   "price": 220,
+   "rooms": 2,
+   "area": 60
+  },
+  {
+   "id": "s9",
+   "mode": "sale",
+   "city": 2,
+   "kind": 0,
+   "price": 62000,
+   "rooms": 2,
+   "area": 58
+  },
+  {
+   "id": "s10",
+   "mode": "rent",
+   "city": 3,
+   "kind": 1,
+   "price": 450,
+   "rooms": 4,
+   "area": 140
+  },
+  {
+   "id": "s11",
+   "mode": "sale",
+   "city": 3,
+   "kind": 3,
+   "price": 40000,
+   "rooms": 0,
+   "area": 450
+  },
+  {
+   "id": "s12",
+   "mode": "rent",
+   "city": 4,
+   "kind": 0,
+   "price": 380,
+   "rooms": 2,
+   "area": 50
+  },
+  {
+   "id": "s13",
+   "mode": "sale",
+   "city": 4,
+   "kind": 1,
+   "price": 190000,
+   "rooms": 4,
+   "area": 150
+  },
+  {
+   "id": "s14",
+   "mode": "sale",
+   "city": 5,
+   "kind": 2,
+   "price": 130000,
+   "rooms": 0,
+   "area": 95
+  },
+  {
+   "id": "s15",
+   "mode": "rent",
+   "city": 5,
+   "kind": 0,
+   "price": 240,
+   "rooms": 3,
+   "area": 72
+  }
+ ]
+}
