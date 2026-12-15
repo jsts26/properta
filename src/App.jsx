@@ -3,6 +3,8 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import FeaturedListings, { PopularCities, AgenciesOwners, StatsStrip } from './components/Sections';
 import Footer from './components/Footer';
+import SignInModal from './components/SignInModal';
+import ListPropertyModal from './components/ListPropertyModal';
 import { translations, LANGUAGES } from './i18n';
 import { LISTINGS } from './data';
 import './App.css';
@@ -18,6 +20,7 @@ function getInitialLang() {
 function App() {
   const [lang, setLang] = useState(getInitialLang);
   const [results, setResults] = useState(LISTINGS);
+  const [modal, setModal] = useState(null); // null | 'signin' | 'post'
 
   const dir = LANGUAGES.find((l) => l.code === lang)?.dir || 'ltr';
   const intl = LANGUAGES.find((l) => l.code === lang)?.intl || 'mk-MK';
@@ -54,7 +57,7 @@ function App() {
 
   return (
     <div className="app">
-      <Navbar t={t} lang={lang} onLangChange={setLang} />
+      <Navbar t={t} lang={lang} onLangChange={setLang} onSignIn={() => setModal('signin')} onPost={() => setModal('post')} />
       <Hero t={t} filters={filters} onFiltersChange={setFilters} onSearch={handleSearch} />
       <main>
         <FeaturedListings t={t} intl={intl} results={results} onReset={handleReset} />
@@ -63,6 +66,8 @@ function App() {
         <AgenciesOwners t={t} intl={intl} />
       </main>
       <Footer t={t} lang={lang} onLangChange={setLang} />
+      {modal === 'signin' && <SignInModal t={t} onClose={() => setModal(null)} />}
+      {modal === 'post' && <ListPropertyModal t={t} lang={lang} onClose={() => setModal(null)} />}
     </div>
   );
 }

@@ -1,0 +1,191 @@
+import { useRef, useState } from 'react';
+import Modal from './Modal';
+import { Upload, X, CheckCircle2 } from 'lucide-react';
+
+const TYPE_KEYS = ['apartment', 'house', 'office', 'shop', 'land'];
+const CITY_KEYS = ['skopje', 'ohrid', 'tetovo', 'gostivar'];
+const STORAGE_KEY = 'properta-submissions';
+
+export default function ListPropertyModal({ t, lang, onClose }) {
+  const u = t.submit;
+  const [form, setForm] = useState({
+    title: '',
+    mode: 'rent',
+    city: 'skopje',
+    type: 'apartment',
+    price: '',
+    area: '',
+    bedrooms: '',
+    description: '',
+    phone: '',
+  });
+  const [images, setImages] = useState([]);
+  const [errors, setErrors] = useState({});
+  const [saved, setSaved] = useState(false);
+  const fileRef = useRef(null);
+
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
+  const addImages = (e) => {
+    const files = Array.from(e.target.files || []).slice(0, 4);
+    files.forEach((f) => {
+      if (!f.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () =>
+        setImages((prev) =>
+          prev.length >= 4 ? prev : [...prev, { name: f.name, url: reader.result }]
+        );
+      reader.readAsDataURL(f);
+    });
+  };
+
+  const removeImage = (i) => setImages(images.filter((_, idx) => idx !== i));
+
+  const validate = () => {
+    const errs = {};
+    if (!form.title.trim() || form.title.trim().length < 5) errs.title = u.errTitle;
+    if (!form.price || Number(form.price) <= 0) errs.price = u.errPrice;
+    if (!form.area || Number(form.area) <= 0) errs.area = u.errArea;
+    if (!form.description.trim() || form.description.trim().length < 20) errs.description = u.errDesc;
+    if (!/^[+0-9 ()-]{6,}$/.test(form.phone.trim())) errs.phone = u.errPhone;
+    return errs;
+  };
+
+  const submit = (e) => {
+    e.preventDefault();
+    const errs = validate();
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
+
+    let existing = [];
+    try { existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) {}
+    existing.push({ ...form, images: images.map((i) => i.url), savedAt: new Date().toISOString(), lang });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+    setSaved(true);
+  };
+
+  return (
+    <Modal title={u.title} onClose={onClose} wide>
+      {saved ? (
+        <div className="submit-done">
+          <CheckCircle2 size={44} strokeWidth={1.8} />
+          <h3>{u.doneTitle}</h3>
+          <p>{u.doneBody}</p>
+          <button type="button" className="btn btn-gold" onClick={onClose}>{u.close}</button>
+        </div>
+      ) : (
+        <form className="form" onSubmit={submit} noValidate>
+          <label className="field">
+            <span className="field-label">{u.titleField}</span>
+            <input type="text" value={form.title} onChange={set('title')} />
+            {errors.title && <span className="field-error">{errors.title}</span>}
+          </label>
+
+          <div className="form-row">
+            <label className="field">
+              <span className="field-label">{u.mode}</span>
+              <div className="select-wrap">
+                <select value={form.mode} onChange={set('mode')}>
+                  <option value="rent">{t.search.rent}</option>
+                  <option value="sale">{t.search.buy}</option>
+                </select>
+                <Chevron />
+              </div>
+            </label>
+
+            <label className="field">
+              <span className="field-label">{t.search.city}</span>
+              <div className="select-wrap">
+                <select value={form.city} onChange={set('city')}>
+                  {CITY_KEYS.map((c) => (
+                    <option key={c} value={c}>{t.cities[c]}</option>
+                  ))}
+                </select>
+                <Chevron />
+              </div>
+            </label>
+
+            <label className="field">
+              <span className="field-label">{t.search.type}</span>
+              <div className="select-wrap">
+                <select value={form.type} onChange={set('type')}>
+                  {TYPE_KEYS.map((tp) => (
+                    <option key={tp} value={tp}>{t.types[tp]}</option>
+                  ))}
+                </select>
+                <Chevron />
+              </div>
+            </label>
+          </div>
+
+          <div className="form-row">
+            <label className="field">
+              <span className="field-label">{u.price}</span>
+              <input type="number" min="0" value={form.price} onChange={set('price')} />
+              {errors.price && <span className="field-error">{errors.price}</span>}
+            </label>
+            <label className="field">
+              <span className="field-label">{u.area}</span>
+              <input type="number" min="0" value={form.area} onChange={set('area')} />
+              {errors.area && <span className="field-error">{errors.area}</span>}
+            </label>
+            <label className="field">
+              <span className="field-label">{u.bedrooms}</span>
+              <input type="number" min="0" value={form.bedrooms} onChange={set('bedrooms')} />
+            </label>
+          </div>
+
+          <label className="field">
+            <span className="field-label">{u.description}</span>
+            <textarea rows={4} value={form.description} onChange={set('description')} />
+            {errors.description && <span className="field-error">{errors.description}</span>}
+          </label>
+
+          <label className="field">
+            <span className="field-label">{u.phone}</span>
+            <input type="tel" dir="ltr" value={form.phone} onChange={set('phone')} placeholder="+389 ..." />
+            {errors.phone && <span className="field-error">{errors.phone}</span>}
+          </label>
+
+          <div className="field">
+            <span className="field-label">{u.photos}</span>
+            <button type="button" className="upload-btn" onClick={() => fileRef.current?.click()}>
+              <Upload size={18} strokeWidth={2.2} />
+              {u.addPhotos}
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              multiple
+              hidden
+              onChange={addImages}
+            />
+            {images.length > 0 && (
+              <div className="thumbs">
+                {images.map((img, i) => (
+                  <div key={i} className="thumb">
+                    <img src={img.url} alt={img.name} />
+                    <button type="button" onClick={() => removeImage(i)} aria-label="Remove">
+                      <X size={14} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button type="submit" className="btn btn-gold form-submit">{u.submitBtn}</button>
+        </form>
+      )}
+    </Modal>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg className="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}

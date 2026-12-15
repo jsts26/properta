@@ -1,4 +1,4 @@
-export default function Navbar({ t, lang, onLangChange }) {
+export default function Navbar({ t, lang, onLangChange, onSignIn, onPost }) {
   return (
     <header className="nav">
       <div className="container nav-inner">
@@ -22,7 +22,7 @@ export default function Navbar({ t, lang, onLangChange }) {
         </nav>
 
         <div className="nav-actions">
-          <div className="lang-select">
+          <div className="select-wrap lang-select">
             <select
               aria-label="Language"
               value={lang}
@@ -34,11 +34,20 @@ export default function Navbar({ t, lang, onLangChange }) {
                 </option>
               ))}
             </select>
+            <Chevron />
           </div>
-          <a className="btn btn-ghost" href="#signin">{t.nav.signIn}</a>
-          <a className="btn btn-gold" href="#post">{t.nav.post}</a>
+          <button type="button" className="btn btn-ghost" onClick={onSignIn}>{t.nav.signIn}</button>
+          <button type="button" className="btn btn-gold" onClick={onPost}>{t.nav.post}</button>
         </div>
       </div>
     </header>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg className="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
   );
 }

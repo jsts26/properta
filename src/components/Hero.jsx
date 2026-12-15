@@ -4,6 +4,14 @@ import { LISTINGS } from '../data';
 const CITY_KEYS = ['skopje', 'ohrid', 'tetovo', 'gostivar'];
 const TYPE_KEYS = ['apartment', 'house', 'office', 'shop', 'land'];
 
+function Chevron() {
+  return (
+    <svg className="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 export default function Hero({ t, filters, onFiltersChange, onSearch }) {
   const set = (key) => (e) => onFiltersChange({ ...filters, [key]: e.target.value });
 
@@ -41,22 +49,28 @@ export default function Hero({ t, filters, onFiltersChange, onSearch }) {
           <div className="search-fields">
             <label className="field">
               <span className="field-label">{t.search.city}</span>
-              <select value={filters.city} onChange={set('city')}>
-                <option value="all">{t.search.allCities}</option>
-                {CITY_KEYS.map((c) => (
-                  <option key={c} value={c}>{t.cities[c]}</option>
-                ))}
-              </select>
+              <div className="select-wrap">
+                <select value={filters.city} onChange={set('city')}>
+                  <option value="all">{t.search.allCities}</option>
+                  {CITY_KEYS.map((c) => (
+                    <option key={c} value={c}>{t.cities[c]}</option>
+                  ))}
+                </select>
+                <Chevron />
+              </div>
             </label>
 
             <label className="field">
               <span className="field-label">{t.search.type}</span>
-              <select value={filters.type} onChange={set('type')}>
-                <option value="all">{t.search.allTypes}</option>
-                {TYPE_KEYS.map((tp) => (
-                  <option key={tp} value={tp}>{t.types[tp]}</option>
-                ))}
-              </select>
+              <div className="select-wrap">
+                <select value={filters.type} onChange={set('type')}>
+                  <option value="all">{t.search.allTypes}</option>
+                  {TYPE_KEYS.map((tp) => (
+                    <option key={tp} value={tp}>{t.types[tp]}</option>
+                  ))}
+                </select>
+                <Chevron />
+              </div>
             </label>
 
             <label className="field">

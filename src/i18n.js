@@ -44,6 +44,20 @@ export const translations = {
       quickLinks: 'Брзи линкови', contact: 'Контакт', languages: 'Јазици',
       rights: 'Сите права задржани.', address: 'ул. Македонија 1, Скопје',
     },
+    auth: {
+      signin: 'Најава', signup: 'Регистрација', name: 'Име', email: 'Е-пошта', password: 'Пасворд (мин. 6)',
+      create: 'Креирај сметка', noAccount: 'Немате сметка?', hasAccount: 'Имате сметка?',
+      comingSoon: 'Најавата ќе биде овозможена во следната фаза од развојот. Вашите детали се зачувани само локално за оваа демо верзија.',
+    },
+    submit: {
+      title: 'Објави оглас', titleField: 'Наслов на огласот', mode: 'Тип на трансакција', price: 'Цена (€)',
+      area: 'Површина (м²)', bedrooms: 'Спални соби', description: 'Опис', phone: 'Телефон за контакт',
+      photos: 'Фотографии (до 4)', addPhotos: 'Додади фотографии', submitBtn: 'Зачувај оглас', close: 'Затвори',
+      doneTitle: 'Огласот е зачуван локално', doneBody: 'Огласот е зачуван само во вашиот прелистувач. Објавувањето ќе биде овозможено во следната фаза од развојот, кога ќе се поврзи базата со податоци.',
+      errTitle: 'Насловот мора да има најмалку 5 букви.', errPrice: 'Внесете важечка цена.',
+      errArea: 'Внесете важечка површина.', errDesc: 'Описот мора да има најмалку 20 букви.',
+      errPhone: 'Внесете важечки телефонски број.',
+    },
   },
 
   sq: {
@@ -83,6 +97,20 @@ export const translations = {
       about: 'Properta Finder AI — treg modern i pasurive të patundshme në Maqedoninë e Veriut, i mbështetur nga inteligjenca artificiale.',
       quickLinks: 'Lidhje të shpejta', contact: 'Kontakt', languages: 'Gjuhët',
       rights: 'Të gjitha të drejtat e rezervuara.', address: 'Rr. Maqedonia 1, Shkup',
+    },
+    auth: {
+      signin: 'Hyr', signup: 'Regjistrohu', name: 'Emri', email: 'Email', password: 'Fjalëkalimi (min. 6)',
+      create: 'Krijo llogari', noAccount: 'Nuk kni llogari?', hasAccount: 'Keni llogari?',
+      comingSoon: 'Hyrja do të aktivizohet në fazën tjetër të zhvillimit. Detajet tuaja ruhen vetëm lokalisht për këtë version demo.',
+    },
+    submit: {
+      title: 'Boto njoftim', titleField: 'Titulli i njoftimit', mode: 'Lloji i transaksionit', price: 'Çmimi (€)',
+      area: 'Sipërfaqja (m²)', bedrooms: 'Dhoma gjumi', description: 'Përshkrimi', phone: 'Telefoni i kontaktit',
+      photos: 'Fotografi (deri në 4)', addPhotos: 'Shto foto', submitBtn: 'Ruaj njoftimin', close: 'Mbyll',
+      doneTitle: 'Njoftimi u ruajt lokalisht', doneBody: 'Njoftimi u ruajt vetëm në shfletuesin tuaj. Publikimi do të aktivizohet në fazën tjetër të zhvillimit, kur të lidhet baza e të dhënave.',
+      errTitle: 'Titulli duhet të ketë së paku 5 shkronja.', errPrice: 'Vendosni çmim të vlefshëm.',
+      errArea: 'Vendosni sipërfaqe të vlefshme.', errDesc: 'Përshkrimi duhet të ketë së paku 20 shkronja.',
+      errPhone: 'Vendosni numër telefoni të vlefshëm.',
     },
   },
 
@@ -124,6 +152,20 @@ export const translations = {
       quickLinks: 'Quick links', contact: 'Contact', languages: 'Languages',
       rights: 'All rights reserved.', address: 'Makedonija St. 1, Skopje',
     },
+    auth: {
+      signin: 'Sign in', signup: 'Create account', name: 'Name', email: 'Email', password: 'Password (min. 6)',
+      create: 'Create account', noAccount: "Don't have an account?", hasAccount: 'Already have an account?',
+      comingSoon: 'Sign-in will be enabled in the next development stage. Your details are stored locally only in this preview build.',
+    },
+    submit: {
+      title: 'List your property', titleField: 'Listing title', mode: 'Transaction type', price: 'Price (€)',
+      area: 'Area (m²)', bedrooms: 'Bedrooms', description: 'Description', phone: 'Contact phone',
+      photos: 'Photos (up to 4)', addPhotos: 'Add photos', submitBtn: 'Save listing', close: 'Close',
+      doneTitle: 'Listing saved locally', doneBody: 'Your listing was saved in this browser only. Publishing will be enabled in the next development stage, once the database is connected.',
+      errTitle: 'Title must be at least 5 characters.', errPrice: 'Enter a valid price.',
+      errArea: 'Enter a valid area.', errDesc: 'Description must be at least 20 characters.',
+      errPhone: 'Enter a valid phone number.',
+    },
   },
 
   ar: {
@@ -163,6 +205,20 @@ export const translations = {
       about: 'Properta Finder AI — سوق عقارات حديث في مقدونيا الشمالية مدعوم بالذكاء الاصطناعي.',
       quickLinks: 'روابط سريعة', contact: 'اتصل بنا', languages: 'اللغات',
       rights: 'جميع الحقوق محفوظة.', address: 'شارع مقدونيا ١، سكوبيي',
+    },
+    auth: {
+      signin: 'تسجيل الدخول', signup: 'إنشاء حساب', name: 'الاسم', email: 'البريد الإلكتروني', password: 'كلمة المرور (٦ أحرف على الأقل)',
+      create: 'إنشاء حساب', noAccount: 'ليس لديك حساب؟', hasAccount: 'لديك حساب بالفعل؟',
+      comingSoon: 'سيتم تمكين تسجيل الدخول في مرحلة التطوير التالية. يتم حفظ بياناتك محلياً فقط في هذه النسخة التجريبية.',
+    },
+    submit: {
+      title: 'أضف عقارك', titleField: 'عنوان الإعلان', mode: 'نوع المعاملة', price: 'السعر (€)',
+      area: 'المساحة (م²)', bedrooms: 'غرف النوم', description: 'الوصف', phone: 'هاتف التواصل',
+      photos: 'الصور (حتى ٤)', addPhotos: 'أضف صوراً', submitBtn: 'حفظ الإعلان', close: 'إغلاق',
+      doneTitle: 'تم حفظ الإعلان محلياً', doneBody: 'تم حفظ إعلانك في هذا المتصفح فقط. سيتم تمكين النشر في مرحلة التطوير التالية عند ربط قاعدة البيانات.',
+      errTitle: 'يجب أن يكون العنوان ٥ أحرف على الأقل.', errPrice: 'أدخل سعراً صحيحاً.',
+      errArea: 'أدخل مساحة صحيحة.', errDesc: 'يجب أن يكون الوصف ٢٠ حرفاً على الأقل.',
+      errPhone: 'أدخل رقم هاتف صحيحاً.',
     },
   },
 };
