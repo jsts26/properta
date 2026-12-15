@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
 import Modal from './Modal';
-import { Upload, X, CheckCircle2 } from 'lucide-react';
+import { Upload, X, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { createListing } from '../lib/createListing';
+import { sessionUser } from '../lib/auth';
 
 const TYPE_KEYS = ['apartment', 'house', 'office', 'shop', 'land'];
 const CITY_KEYS = ['skopje', 'ohrid', 'tetovo', 'gostivar'];
-const STORAGE_KEY = 'properta-submissions';
 
 export default function ListPropertyModal({ t, lang, onClose }) {
   const u = t.submit;
@@ -21,7 +22,9 @@ export default function ListPropertyModal({ t, lang, onClose }) {
   });
   const [images, setImages] = useState([]);
   const [errors, setErrors] = useState({});
-  const [saved, setSaved] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | saving | saved | error
+  const [errCode, setErrCode] = useState('');
+  const [needAuth, setNeedAuth] = useState(false);
   const fileRef = useRef(null);
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
@@ -51,30 +54,57 @@ export default function ListPropertyModal({ t, lang, onClose }) {
     return errs;
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const errs = validate();
-    setErrors(errs);
-    if (Object.keys(errs).length) return;
+    setErrors({});
+    setErrCode('');
+    setNeedAuth(false);
 
-    let existing = [];
-    try { existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) {}
-    existing.push({ ...form, images: images.map((i) => i.url), savedAt: new Date().toISOString(), lang });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
-    setSaved(true);
+    const errs = validate();
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      return;
+    }
+
+    const { user, profile } = sessionUser();
+    if (!user) {
+      setNeedAuth(true);
+      return;
+    }
+
+    setStatus('saving');
+    const res = await createListing({ user, profile, form: { ...form, images: images.map((i) => i.name) } });
+    if (res.ok) {
+      setStatus('saved');
+    } else {
+      setStatus('error');
+      setErrCode(res.code);
+    }
   };
 
   return (
     <Modal title={u.title} onClose={onClose} wide>
-      {saved ? (
+      {status === 'saved' ? (
         <div className="submit-done">
           <CheckCircle2 size={44} strokeWidth={1.8} />
-          <h3>{u.doneTitle}</h3>
-          <p>{u.doneBody}</p>
+          <h3>{u.sentTitle}</h3>
+          <p>{u.sentBody}</p>
           <button type="button" className="btn btn-gold" onClick={onClose}>{u.close}</button>
         </div>
       ) : (
         <form className="form" onSubmit={submit} noValidate>
+          {needAuth && (
+            <p className="form-notice">
+              <AlertCircle size={16} strokeWidth={2.2} />
+              {u.authRequired}
+            </p>
+          )}
+          {status === 'error' && (
+            <p className="form-error" role="alert">
+              {errCode === 'config' ? u.errConfig : errCode === 'denied' ? u.errDenied : u.errGeneric}
+            </p>
+          )}
+
           <label className="field">
             <span className="field-label">{u.titleField}</span>
             <input type="text" value={form.title} onChange={set('title')} />
@@ -175,7 +205,10 @@ export default function ListPropertyModal({ t, lang, onClose }) {
             )}
           </div>
 
-          <button type="submit" className="btn btn-gold form-submit">{u.submitBtn}</button>
+          <button type="submit" className="btn btn-gold form-submit" disabled={status === 'saving'}>
+            {status === 'saving' && <Loader2 size={16} className="spin" />}
+            {status === 'saving' ? u.sending : u.submitBtn}
+          </button>
         </form>
       )}
     </Modal>

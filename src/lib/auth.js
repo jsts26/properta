@@ -62,3 +62,15 @@ export function onAuthChange(cb) {
   });
   return () => data.subscription.unsubscribe();
 }
+
+// One-off session read for imperative flows (e.g. the listing form submit).
+// Returns { user, profile } — profile is fetched fresh so the agency link
+// uses the current database role, not a cached value.
+export async function sessionUser() {
+  if (!supabase) return { user: null, profile: null };
+  const { data } = await supabase.auth.getSession();
+  const user = data?.session?.user || null;
+  if (!user) return { user: null, profile: null };
+  const profile = await fetchProfile(user.id);
+  return { user, profile };
+}
