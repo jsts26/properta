@@ -64,6 +64,7 @@ export const translations = {
       errPhone: 'Внесете важечки телефонски број.',
     },
     conn: { checking: 'Проверка на врската…', connected: 'Поврзано со Supabase', failed: 'Врската не успеа', config: 'Конфигурацијата недостасува — Supabase URL/клуч не е поставен', configHint: 'Поставете ги VITE_SUPABASE_URL и VITE_SUPABASE_PUBLISHABLE_KEY во .env.local' },
+    listings: { loading: 'Се вчитуваат огласите…', errLoad: 'Не успеавме да ги вчитаме огласите. Обидете се повторно.', errConfig: 'Конфигурацијата на базата недостасува — огласите не можат да се вчитат.', retry: 'Пробај повторно' },
   },
 
   sq: {
@@ -124,6 +125,7 @@ export const translations = {
       errPhone: 'Vendosni numër telefoni të vlefshëm.',
     },
     conn: { checking: 'Duke kontrolluar lidhjen…', connected: 'Lidhur me Supabase', failed: 'Lidhja dështoi', config: 'Konfigurimit mungon — URL/çelësi i Supabase nuk është vendosur', configHint: 'Vendosni VITE_SUPABASE_URL dhe VITE_SUPABASE_PUBLISHABLE_KEY në .env.local' },
+    listings: { loading: 'Duke ngarkuar njoftimet…', errLoad: 'Njoftimet nuk u ngarkuan. Provoni përsëri.', errConfig: 'Konfigurimi i bazës mungon — njoftimet nuk mund të ngarkohen.', retry: 'Provo përsëri' },
   },
 
   en: {
@@ -184,6 +186,7 @@ export const translations = {
       errPhone: 'Enter a valid phone number.',
     },
     conn: { checking: 'Checking connection…', connected: 'Connected to Supabase', failed: 'Connection failed', config: 'Configuration missing — Supabase URL/key not set', configHint: 'Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.local' },
+    listings: { loading: 'Loading listings…', errLoad: 'Listings could not be loaded. Please try again.', errConfig: 'Database configuration is missing — listings cannot be loaded.', retry: 'Try again' },
   },
 
   ar: {
@@ -244,5 +247,6 @@ export const translations = {
       errPhone: 'أدخل رقم هاتف صحيحاً.',
     },
     conn: { checking: 'جارٍ التحقق من الاتصال…', connected: 'متصل بـ Supabase', failed: 'فشل الاتصال', config: 'الإعدادات غير مكتملة — لم يتم تعيين رابط/مفتاح Supabase', configHint: 'عيّن VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY في .env.local' },
+    listings: { loading: 'جارٍ تحميل العقارات…', errLoad: 'تعذّر تحميل العقارات. حاول مرة أخرى.', errConfig: 'إعدادات قاعدة البيانات غير مكتملة — لا يمكن تحميل العقارات.', retry: 'حاول مجدداً' },
   },
 };

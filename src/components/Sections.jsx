@@ -1,8 +1,8 @@
-import { ArrowRight, Building2, UserRound, Star, MapPin } from 'lucide-react';
+import { ArrowRight, Building2, UserRound, Star, MapPin, Loader2, AlertTriangle, WifiOff } from 'lucide-react';
 import PropertyCard from './PropertyCard';
-import { LISTINGS, CITIES, PARTNERS } from '../data';
+import { CITIES, PARTNERS } from '../data';
 
-export default function FeaturedListings({ t, intl, results, onReset }) {
+export default function FeaturedListings({ t, intl, status, errorKind, results, onReset, onRetry }) {
   return (
     <section className="section" id="listings">
       <div className="container">
@@ -10,7 +10,7 @@ export default function FeaturedListings({ t, intl, results, onReset }) {
           <div>
             <h2 className="section-title">{t.featured.title}</h2>
             <p className="section-sub">
-              {results.length} {t.featured.results}
+              {status === 'ready' ? `${results.length} ${t.featured.results}` : ''}
             </p>
           </div>
           <a className="btn btn-outline" href="#all">
@@ -19,7 +19,24 @@ export default function FeaturedListings({ t, intl, results, onReset }) {
           </a>
         </div>
 
-        {results.length ? (
+        {status === 'loading' && (
+          <div className="listings-state" role="status" aria-live="polite">
+            <Loader2 size={30} className="spin" />
+            <p>{t.listings.loading}</p>
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div className="listings-state listings-state-error" role="alert">
+            {errorKind === 'config' ? <WifiOff size={30} /> : <AlertTriangle size={30} />}
+            <p>{errorKind === 'config' ? t.listings.errConfig : t.listings.errLoad}</p>
+            <button type="button" className="btn btn-outline" onClick={onRetry}>
+              {t.listings.retry}
+            </button>
+          </div>
+        )}
+
+        {status === 'ready' && (results.length ? (
           <div className="grid-3">
             {results.map((l) => (
               <PropertyCard key={l.id} listing={l} t={t} intl={intl} />
@@ -32,7 +49,7 @@ export default function FeaturedListings({ t, intl, results, onReset }) {
               {t.featured.reset}
             </button>
           </div>
-        )}
+        ))}
       </div>
     </section>
   );

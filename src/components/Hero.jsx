@@ -1,5 +1,4 @@
 import { Search } from 'lucide-react';
-import { LISTINGS } from '../data';
 
 const CITY_KEYS = ['skopje', 'ohrid', 'tetovo', 'gostivar'];
 const TYPE_KEYS = ['apartment', 'house', 'office', 'shop', 'land'];
@@ -12,16 +11,8 @@ function Chevron() {
   );
 }
 
-export default function Hero({ t, filters, onFiltersChange, onSearch }) {
+export default function Hero({ t, filters, onFiltersChange, onSearch, counts = { rent: 0, sale: 0 } }) {
   const set = (key) => (e) => onFiltersChange({ ...filters, [key]: e.target.value });
-
-  const counts = LISTINGS.reduce(
-    (acc, l) => {
-      acc[l.mode] += 1;
-      return acc;
-    },
-    { rent: 0, sale: 0 }
-  );
 
   return (
     <section className="hero" id="home">

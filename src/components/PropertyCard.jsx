@@ -28,7 +28,7 @@ export default function PropertyCard({ listing, t, intl }) {
       <div className="prop-body">
         <p className="prop-loc">
           <MapPin size={14} strokeWidth={2.2} />
-          {t.places[listing.place]}
+          {listing.placeLabel || t.places[listing.place]}
         </p>
         <h3 className="prop-type">{t.types[listing.type]}</h3>
 

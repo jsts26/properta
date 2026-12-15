@@ -484,6 +484,17 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .spin { animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* listings loading / error states */
+.listings-state {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 64px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+.listings-state p { margin: 0; font-weight: 600; }
+.listings-state-error { color: #a02828; }
+.listings-state .btn { margin-top: 4px; }
+
 /* user menu (signed-in navbar) */
 .user-menu { position: relative; }
 .user-chip { display: inline-flex; align-items: center; gap: 8px; }

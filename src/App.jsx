@@ -7,7 +7,7 @@ import SignInModal from './components/SignInModal';
 import ListPropertyModal from './components/ListPropertyModal';
 import ConnectionStatus from './components/ConnectionStatus';
 import { translations, LANGUAGES } from './i18n';
-import { LISTINGS } from './data';
+import { fetchPublishedListings } from './lib/listings';
 import { onAuthChange, fetchProfile, signOut } from './lib/auth';
 import './App.css';
 
@@ -21,10 +21,13 @@ function getInitialLang() {
 
 function App() {
   const [lang, setLang] = useState(getInitialLang);
-  const [results, setResults] = useState(LISTINGS);
   const [modal, setModal] = useState(null); // null | 'signin' | 'post'
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
+
+  // listings: null = loading, array = ready
+  const [listings, setListings] = useState(null);
+  const [listingsError, setListingsError] = useState(null); // 'config' | 'error' | null
 
   const dir = LANGUAGES.find((l) => l.code === lang)?.dir || 'ltr';
   const intl = LANGUAGES.find((l) => l.code === lang)?.intl || 'mk-MK';
@@ -48,6 +51,19 @@ function App() {
     return unsubscribe;
   }, []);
 
+  const loadListings = useCallback(() => {
+    setListings(null);
+    setListingsError(null);
+    fetchPublishedListings().then((res) => {
+      if (res.ok) setListings(res.listings);
+      else setListingsError(res.code);
+    });
+  }, []);
+
+  useEffect(() => {
+    loadListings();
+  }, [loadListings]);
+
   const handleSignOut = useCallback(async () => {
     await signOut();
     setProfile(null);
@@ -64,19 +80,34 @@ function App() {
     maxPrice: '',
   });
 
-  const handleSearch = () => {
-    let out = LISTINGS.filter((l) => l.mode === filters.mode);
+  const allListings = listings || [];
+  const counts = useMemo(
+    () =>
+      allListings.reduce(
+        (acc, l) => {
+          acc[l.mode] += 1;
+          return acc;
+        },
+        { rent: 0, sale: 0 }
+      ),
+    [allListings]
+  );
+
+  const results = useMemo(() => {
+    let out = allListings.filter((l) => l.mode === filters.mode);
     if (filters.city !== 'all') out = out.filter((l) => l.city === filters.city);
     if (filters.type !== 'all') out = out.filter((l) => l.type === filters.type);
     if (filters.minPrice) out = out.filter((l) => l.price >= Number(filters.minPrice));
     if (filters.maxPrice) out = out.filter((l) => l.price <= Number(filters.maxPrice));
-    setResults(out);
+    return out;
+  }, [allListings, filters]);
+
+  const handleSearch = () => {
     document.getElementById('listings')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleReset = () => {
     setFilters({ mode: 'rent', city: 'all', type: 'all', minPrice: '', maxPrice: '' });
-    setResults(LISTINGS);
   };
 
   return (
@@ -93,9 +124,23 @@ function App() {
         onSignOut={handleSignOut}
       />
       <ConnectionStatus lang={lang} />
-      <Hero t={t} filters={filters} onFiltersChange={setFilters} onSearch={handleSearch} />
+      <Hero
+        t={t}
+        filters={filters}
+        onFiltersChange={setFilters}
+        onSearch={handleSearch}
+        counts={counts}
+      />
       <main>
-        <FeaturedListings t={t} intl={intl} results={results} onReset={handleReset} />
+        <FeaturedListings
+          t={t}
+          intl={intl}
+          status={listingsError ? 'error' : listings === null ? 'loading' : 'ready'}
+          errorKind={listingsError}
+          results={results}
+          onReset={handleReset}
+          onRetry={loadListings}
+        />
         <StatsStrip t={t} />
         <PopularCities t={t} intl={intl} />
         <AgenciesOwners t={t} intl={intl} />
