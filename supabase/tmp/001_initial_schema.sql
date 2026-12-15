@@ -40,8 +40,17 @@ profiles, agencies, listings, listing_images, favorites, inquiries.
 ## 4. First Super Admin (manual, NOT executed by this migration)
 After this migration is applied and info@sdico-sa.com has signed up once,
 the project owner runs a two-step verification + promotion SQL in the
-Supabase dashboard (provided as a comment at the end of this file).
+Supabase dashboard SQL Editor (provided as a comment at the end of this file).
 This migration never promotes any account.
+
+Why the promotion works from the SQL Editor without weakening security:
+the role-guard triggers accept a database session whose `session_user` is
+`postgres` — the role the SQL Editor always connects as. `session_user` is
+fixed by the server at connection time and CANNOT be set or spoofed by any
+API client: every request through the Supabase Data API (PostgREST) runs on
+a pooled connection whose session_user is `authenticator`, regardless of the
+JWT presented. Only someone holding the owner's dashboard/database
+credentials can ever present `session_user = 'postgres'`.
 
 ## 5. Notes
 - No existing tables are modified; nothing is dropped or deleted.
@@ -136,7 +145,13 @@ CREATE TRIGGER on_auth_user_created
 AFTER INSERT ON auth.users
 FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
--- Block role changes unless done by an admin or the service role.
+-- Block role changes unless done by an admin, the service role, or the
+-- project owner's own dashboard/database session (session_user = postgres).
+-- session_user is set by the server when the connection is established and
+-- cannot be influenced by any Data API request: PostgREST pools connections
+-- that log in as the 'authenticator' role, so an API client can never make
+-- this condition true. It admits only direct owner-controlled sessions
+-- (dashboard SQL Editor, psql with owner credentials).
 CREATE OR REPLACE FUNCTION public.enforce_profile_role()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -145,7 +160,9 @@ SET search_path = ''
 AS $$
 BEGIN
   IF NEW.role IS DISTINCT FROM OLD.role THEN
-    IF auth.role() = 'service_role' OR public.is_admin() THEN
+    IF auth.role() = 'service_role'
+       OR session_user = 'postgres'
+       OR public.is_admin() THEN
       RETURN NEW;
     END IF;
     RAISE EXCEPTION 'Role changes require an administrator';
@@ -344,7 +361,9 @@ CREATE TRIGGER listings_touch_updated_at
 BEFORE UPDATE ON public.listings
 FOR EACH ROW EXECUTE FUNCTION public.touch_updated_at();
 
--- Owners can never publish or verify; admins and service role can.
+-- Owners can never publish or verify; admins, the service role, and the
+-- project owner's own dashboard session (session_user = postgres) can.
+-- As with enforce_profile_role, no API client can spoof session_user.
 CREATE OR REPLACE FUNCTION public.enforce_listing_status()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -352,7 +371,7 @@ SECURITY DEFINER
 SET search_path = ''
 AS $$
 BEGIN
-  IF auth.role() = 'service_role' THEN
+  IF auth.role() = 'service_role' OR session_user = 'postgres' THEN
     RETURN NEW;
   END IF;
 
@@ -666,12 +685,12 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.favorites TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.inquiries TO service_role;
 
 -- ============================================================
--- 9. FIRST SUPER ADMIN — MANUAL, NOT EXECUTED BY THIS MIGRATION
+-- 9. FIRST SUPER ADMIN — MANUAL BOOTSTRAP (NOT EXECUTED BY THIS MIGRATION)
 -- ============================================================
--- Prerequisite: info@sdico-sa.com signs up once (trigger creates the profile).
--- Then run in the Supabase dashboard SQL editor:
+-- Prerequisite: info@sdico-sa.com signs up once (trigger creates the profile
+-- as role 'buyer'). Then, in the Supabase Dashboard -> SQL Editor:
 --
--- Step 1 — verify exactly one row comes back:
+-- Step 1 — verify exactly ONE row comes back:
 --   SELECT u.id, u.email, p.role
 --   FROM auth.users u JOIN public.profiles p ON p.user_id = u.id
 --   WHERE u.email = 'info@sdico-sa.com';
@@ -680,3 +699,24 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.inquiries TO service_role;
 --   UPDATE public.profiles
 --   SET role = 'admin'
 --   WHERE user_id = (SELECT id FROM auth.users WHERE email = 'info@sdico-sa.com');
+--
+-- Step 3 — confirm the new role:
+--   SELECT user_id, role FROM public.profiles
+--   WHERE user_id = (SELECT id FROM auth.users WHERE email = 'info@sdico-sa.com');
+--
+-- WHY THIS IS SECURE:
+-- a) The promotion UPDATE fires the enforce_profile_role trigger, which
+--    allows it ONLY because the dashboard SQL Editor connects as the
+--    'postgres' role (session_user = 'postgres'). No request through the
+--    Supabase Data API can ever satisfy that condition — API sessions run
+--    as 'authenticator'/'anon'/'authenticated'/'service_role', and
+--    session_user cannot be set by a client.
+-- b) Column-level grants do not block this step: the SQL Editor session
+--    runs as the table owner, which is by definition the trusted operator.
+-- c) After the first admin exists, further role changes are double-gated:
+--    the is_admin() check in the same trigger plus the admin-only moderation
+--    functions. A future admin can manage roles from the application layer;
+--    the postgres-session path simply remains the owner's direct lever.
+-- d) Only someone with the owner's dashboard credentials can perform the
+--    bootstrap — there is no RPC, no API route, and no public function that
+--    changes roles.
