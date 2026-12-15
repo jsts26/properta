@@ -61,12 +61,16 @@ credentials can ever present `session_user = 'postgres'`.
 ## 5. Notes
 - No existing tables are modified; nothing is dropped or deleted.
 - Idempotent: IF NOT EXISTS / DROP ... IF EXISTS throughout; safe to re-run.
-- No transaction control statements (migration runner wraps in a transaction).
+- Atomic: the whole file is wrapped in an explicit BEGIN/COMMIT — the
+  Supabase SQL Editor runs statements in autocommit by default, so this
+  guarantees either the entire schema is created or nothing is.
 - Targets the owner's independent Supabase PostgreSQL project
   (project: properta-finder-ai; auth schema, auth.uid(), auth.role());
   standard Supabase platform features only. This project does NOT use
   Bolt Database — no Bolt tools, imports, or migration runners are involved.
 */
+
+BEGIN;
 
 -- ============================================================
 -- 0. PROFILES (created FIRST — all functions depend on it)
@@ -247,7 +251,7 @@ FOR SELECT TO authenticated
 USING (owner_id = auth.uid() OR public.is_admin());
 
 -- Only agency-role users (or admins) may create agency records,
--- and they cannot set verification_status (column grant, section 9).
+-- and they cannot set verification_status (column grant, section 8).
 DROP POLICY IF EXISTS "agencies_insert_agency_role" ON public.agencies;
 CREATE POLICY "agencies_insert_agency_role" ON public.agencies
 FOR INSERT TO authenticated
@@ -657,11 +661,12 @@ USING (
 -- functions to PUBLIC). Those default table-level grants would silently
 -- defeat the column-level restrictions below, because a table-level UPDATE
 -- covers every column. We therefore revoke ALL first, then re-grant exactly
--- what the app needs. postgres (the dashboard SQL Editor session) is a
--- superuser and is unaffected by any of this — the bootstrap in section 9
--- keeps working.
+-- what the app needs. postgres (the dashboard SQL Editor session) is the
+-- table owner on Supabase and is unaffected by any of this — the bootstrap
+-- in section 9 keeps working.
 
--- 8.0 Strip default privileges from every table.
+-- 8.0 Strip default privileges from every table. (postgres, the owner of
+--     these tables, is unaffected: owners implicitly hold all privileges.)
 REVOKE ALL ON public.profiles FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON public.agencies FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON public.listings FROM PUBLIC, anon, authenticated;
@@ -715,10 +720,17 @@ GRANT UPDATE (agency_name, description, phone, email, logo_url)
   ON public.agencies TO authenticated;
 GRANT DELETE ON public.agencies TO authenticated;
 
--- 8.5 listings: status and is_verified excluded from user writes — enforced
---     both by these column lists and by the enforce_listing_status trigger.
+-- 8.5 listings: INSERT is column-level and excludes status/is_verified
+--     (a table-level INSERT grant would cover EVERY column and restore
+--     write access to the protected ones). status/is_verified are therefore
+--     guarded at BOTH layers: the grant list and the trigger. DELETE has
+--     no columns, so a table-level grant is correct there.
 GRANT SELECT ON public.listings TO anon, authenticated;
-GRANT INSERT, DELETE ON public.listings TO authenticated;
+GRANT INSERT (owner_id, agency_id, title, description, transaction_type,
+              property_type, city, neighborhood, address, price_eur,
+              price_mkd, area_sqm, bedrooms, bathrooms)
+  ON public.listings TO authenticated;
+GRANT DELETE ON public.listings TO authenticated;
 GRANT UPDATE (title, description, transaction_type, property_type, city, neighborhood,
               address, price_eur, price_mkd, area_sqm, bedrooms, bathrooms, agency_id)
   ON public.listings TO authenticated;
@@ -733,13 +745,19 @@ GRANT SELECT ON public.inquiries TO authenticated;
 
 -- 8.6 service_role: full DML for future edge functions (bypasses RLS, not
 --     grants, so it needs explicit grants). This is the ONLY role with
---     table-wide write access; postgres retains owner rights implicitly.
+--     table-wide write access. NOTE on postgres: on Supabase, the dashboard
+--     SQL Editor connects as the `postgres` role, which OWNS these tables.
+--     Owners implicitly hold all privileges on their tables (revocations do
+--     not affect them) and are exempt from RLS unless FORCE RLS is set —
+--     so the section 9 bootstrap works regardless of this section.
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.agencies TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.listings TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.listing_images TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.favorites TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.inquiries TO service_role;
+
+COMMIT;
 
 -- ============================================================
 -- 9. FIRST SUPER ADMIN — MANUAL BOOTSTRAP (NOT EXECUTED BY THIS MIGRATION)
