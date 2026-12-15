@@ -7,7 +7,7 @@ export const LANGUAGES = [
 
 export const translations = {
   mk: {
-    nav: { home: 'Дома', rent: 'Изнајмување', sale: 'Продажба', agencies: 'Агенции', contact: 'Контакт', signIn: 'Најава', post: 'Објави оглас' },
+    nav: { home: 'Дома', rent: 'Изнајмување', sale: 'Продажба', agencies: 'Агенции', contact: 'Контакт', signIn: 'Најава', post: 'Објави оглас', signOut: 'Одјава', adminBadge: 'Админ', adminPanel: 'Админ панел' },
     hero: {
       badge: 'Платформа за недвижности со вештачка интелигенција',
       title: 'Го наоѓаш домот во Северна Македонија',
@@ -48,6 +48,11 @@ export const translations = {
       signin: 'Најава', signup: 'Регистрација', name: 'Име', email: 'Е-пошта', password: 'Пасворд (мин. 6)',
       create: 'Креирај сметка', noAccount: 'Немате сметка?', hasAccount: 'Имате сметка?',
       comingSoon: 'Најавата ќе биде овозможена во следната фаза од развојот. Вашите детали се зачувани само локално за оваа демо верзија.',
+      working: 'Се обработува…', confirmSent: 'Проверете ја вашата е-пошта за да ја потврдите сметката пред најава.',
+      err_invalid: 'Погрешна е-пошта или пасворд.', err_unconfirmed: 'Сметката не е потврдена. Проверете ја е-поштата.',
+      err_rate: 'Премногу обиди. Обидете се повторно подоцна.', err_exists: 'Оваа е-пошта веќе е регистрирана.',
+      err_weakpass: 'Пасвордот е премногу слаб (мин. 6 знаци).', err_invalidEmail: 'Внесете важечка е-пошта.',
+      err_generic: 'Најавата не успеа. Обидете се повторно.', errConfig: 'Конфигурацијата недостасува — поврзете ја базата пред најава.',
     },
     submit: {
       title: 'Објави оглас', titleField: 'Наслов на огласот', mode: 'Тип на трансакција', price: 'Цена (€)',
@@ -62,7 +67,7 @@ export const translations = {
   },
 
   sq: {
-    nav: { home: 'Kryefaqja', rent: 'Me qira', sale: 'Në shitje', agencies: 'Agencitë', contact: 'Kontakt', signIn: 'Hyr', post: 'Boto njoftim' },
+    nav: { home: 'Kryefaqja', rent: 'Me qira', sale: 'Në shitje', agencies: 'Agencitë', contact: 'Kontakt', signIn: 'Hyr', post: 'Boto njoftim', signOut: 'Dil', adminBadge: 'Admin', adminPanel: 'Paneli i adminit' },
     hero: {
       badge: 'Platforma e pasurive të patundshme me inteligjencë artificiale',
       title: 'Gjej shtëpinë tënde në Maqedoninë e Veriut',
@@ -103,6 +108,11 @@ export const translations = {
       signin: 'Hyr', signup: 'Regjistrohu', name: 'Emri', email: 'Email', password: 'Fjalëkalimi (min. 6)',
       create: 'Krijo llogari', noAccount: 'Nuk kni llogari?', hasAccount: 'Keni llogari?',
       comingSoon: 'Hyrja do të aktivizohet në fazën tjetër të zhvillimit. Detajet tuaja ruhen vetëm lokalisht për këtë version demo.',
+      working: 'Duke përpunuar…', confirmSent: 'Kontrolloni email-in tuaj për të konfirmuar llogarinë para hyrjes.',
+      err_invalid: 'Email ose fjalëkalim i gabuar.', err_unconfirmed: 'Llogaria nuk është konfirmuar. Kontrolloni email-in.',
+      err_rate: 'Shumë përpjekje. Provoni përsëri më vonë.', err_exists: 'Ky email është regjistruar tashmë.',
+      err_weakpass: 'Fjalëkalimi është shumë i dobët (min. 6 karaktere).', err_invalidEmail: 'Vendosni një email të vlefshëm.',
+      err_generic: 'Hyrja dështoi. Provoni përsëri.', errConfig: 'Konfigurimit i mungon — lidheni bazën e të dhënave para hyrjes.',
     },
     submit: {
       title: 'Boto njoftim', titleField: 'Titulli i njoftimit', mode: 'Lloji i transaksionit', price: 'Çmimi (€)',
@@ -117,7 +127,7 @@ export const translations = {
   },
 
   en: {
-    nav: { home: 'Home', rent: 'Rent', sale: 'Buy', agencies: 'Agencies', contact: 'Contact', signIn: 'Sign in', post: 'List property' },
+    nav: { home: 'Home', rent: 'Rent', sale: 'Buy', agencies: 'Agencies', contact: 'Contact', signIn: 'Sign in', post: 'List property', signOut: 'Sign out', adminBadge: 'Admin', adminPanel: 'Admin panel' },
     hero: {
       badge: 'AI-powered real estate platform',
       title: 'Find your home in North Macedonia',
@@ -158,6 +168,11 @@ export const translations = {
       signin: 'Sign in', signup: 'Create account', name: 'Name', email: 'Email', password: 'Password (min. 6)',
       create: 'Create account', noAccount: "Don't have an account?", hasAccount: 'Already have an account?',
       comingSoon: 'Sign-in will be enabled in the next development stage. Your details are stored locally only in this preview build.',
+      working: 'Working…', confirmSent: 'Check your email to confirm your account before signing in.',
+      err_invalid: 'Wrong email or password.', err_unconfirmed: 'Account not confirmed. Please check your email.',
+      err_rate: 'Too many attempts. Please try again later.', err_exists: 'This email is already registered.',
+      err_weakpass: 'Password is too weak (min. 6 characters).', err_invalidEmail: 'Enter a valid email address.',
+      err_generic: 'Sign-in failed. Please try again.', errConfig: 'Configuration missing — connect the database before signing in.',
     },
     submit: {
       title: 'List your property', titleField: 'Listing title', mode: 'Transaction type', price: 'Price (€)',
@@ -172,7 +187,7 @@ export const translations = {
   },
 
   ar: {
-    nav: { home: 'الرئيسية', rent: 'للإيجار', sale: 'للبيع', agencies: 'الوكالات', contact: 'اتصل بنا', signIn: 'تسجيل الدخول', post: 'أضف عقارك' },
+    nav: { home: 'الرئيسية', rent: 'للإيجار', sale: 'للبيع', agencies: 'الوكالات', contact: 'اتصل بنا', signIn: 'تسجيل الدخول', post: 'أضف عقارك', signOut: 'تسجيل الخروج', adminBadge: 'مسؤول', adminPanel: 'لوحة المسؤول' },
     hero: {
       badge: 'منصة عقارية مدعومة بالذكاء الاصطناعي',
       title: 'اعثر على منزلك في مقدونيا الشمالية',
@@ -213,6 +228,11 @@ export const translations = {
       signin: 'تسجيل الدخول', signup: 'إنشاء حساب', name: 'الاسم', email: 'البريد الإلكتروني', password: 'كلمة المرور (٦ أحرف على الأقل)',
       create: 'إنشاء حساب', noAccount: 'ليس لديك حساب؟', hasAccount: 'لديك حساب بالفعل؟',
       comingSoon: 'سيتم تمكين تسجيل الدخول في مرحلة التطوير التالية. يتم حفظ بياناتك محلياً فقط في هذه النسخة التجريبية.',
+      working: 'جارٍ المعالجة…', confirmSent: 'تحقق من بريدك الإلكتروني لتأكيد الحساب قبل تسجيل الدخول.',
+      err_invalid: 'بريد إلكتروني أو كلمة مرور خاطئة.', err_unconfirmed: 'الحساب غير مؤكد. يرجى التحقق من بريدك الإلكتروني.',
+      err_rate: 'محاولات كثيرة جداً. حاول مرة أخرى لاحقاً.', err_exists: 'هذا البريد الإلكتروني مسجل بالفعل.',
+      err_weakpass: 'كلمة المرور ضعيفة جداً (٦ أحرف على الأقل).', err_invalidEmail: 'أدخل بريداً إلكترونياً صحيحاً.',
+      err_generic: 'فشل تسجيل الدخول. حاول مرة أخرى.', errConfig: 'الإعدادات غير مكتملة — اربط قاعدة البيانات قبل تسجيل الدخول.',
     },
     submit: {
       title: 'أضف عقارك', titleField: 'عنوان الإعلان', mode: 'نوع المعاملة', price: 'السعر (€)',

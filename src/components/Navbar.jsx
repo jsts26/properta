@@ -1,4 +1,20 @@
-export default function Navbar({ t, lang, onLangChange, onSignIn, onPost }) {
+import { useState } from 'react';
+import { LogOut, ChevronDown } from 'lucide-react';
+
+export default function Navbar({
+  t,
+  lang,
+  onLangChange,
+  session,
+  profile,
+  isAdmin,
+  onSignIn,
+  onPost,
+  onSignOut,
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const displayName = profile?.full_name || session?.user?.email || '';
+
   return (
     <header className="nav">
       <div className="container nav-inner">
@@ -36,7 +52,37 @@ export default function Navbar({ t, lang, onLangChange, onSignIn, onPost }) {
             </select>
             <Chevron />
           </div>
-          <button type="button" className="btn btn-ghost" onClick={onSignIn}>{t.nav.signIn}</button>
+
+          {session ? (
+            <div className="user-menu">
+              <button
+                type="button"
+                className="btn btn-ghost user-chip"
+                onClick={() => setMenuOpen((o) => !o)}
+                aria-expanded={menuOpen}
+              >
+                <span className="user-name">{displayName}</span>
+                {isAdmin && <span className="user-role-badge">{t.nav.adminBadge}</span>}
+                <ChevronDown size={14} />
+              </button>
+              {menuOpen && (
+                <div className="user-dropdown" role="menu">
+                  {isAdmin && (
+                    <button type="button" className="user-dropdown-item" role="menuitem" onClick={() => setMenuOpen(false)}>
+                      {t.nav.adminPanel}
+                    </button>
+                  )}
+                  <button type="button" className="user-dropdown-item user-dropdown-signout" role="menuitem" onClick={() => { setMenuOpen(false); onSignOut(); }}>
+                    <LogOut size={15} />
+                    {t.nav.signOut}
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button type="button" className="btn btn-ghost" onClick={onSignIn}>{t.nav.signIn}</button>
+          )}
+
           <button type="button" className="btn btn-gold" onClick={onPost}>{t.nav.post}</button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import FeaturedListings, { PopularCities, AgenciesOwners, StatsStrip } from './components/Sections';
@@ -8,6 +8,7 @@ import ListPropertyModal from './components/ListPropertyModal';
 import ConnectionStatus from './components/ConnectionStatus';
 import { translations, LANGUAGES } from './i18n';
 import { LISTINGS } from './data';
+import { onAuthChange, fetchProfile, signOut } from './lib/auth';
 import './App.css';
 
 const DEFAULT_LANG = 'mk';
@@ -22,6 +23,8 @@ function App() {
   const [lang, setLang] = useState(getInitialLang);
   const [results, setResults] = useState(LISTINGS);
   const [modal, setModal] = useState(null); // null | 'signin' | 'post'
+  const [session, setSession] = useState(null);
+  const [profile, setProfile] = useState(null);
 
   const dir = LANGUAGES.find((l) => l.code === lang)?.dir || 'ltr';
   const intl = LANGUAGES.find((l) => l.code === lang)?.intl || 'mk-MK';
@@ -32,6 +35,26 @@ function App() {
     document.documentElement.dir = dir;
     localStorage.setItem('properta-lang', lang);
   }, [lang, dir]);
+
+  useEffect(() => {
+    const unsubscribe = onAuthChange((sess) => {
+      setSession(sess);
+      if (!sess?.user) {
+        setProfile(null);
+        return;
+      }
+      fetchProfile(sess.user.id).then((p) => setProfile(p));
+    });
+    return unsubscribe;
+  }, []);
+
+  const handleSignOut = useCallback(async () => {
+    await signOut();
+    setProfile(null);
+  }, []);
+
+  // Admin features only when the DATABASE profile role is exactly 'admin'.
+  const isAdmin = profile?.role === 'admin';
 
   const [filters, setFilters] = useState({
     mode: 'rent',
@@ -58,7 +81,17 @@ function App() {
 
   return (
     <div className="app">
-      <Navbar t={t} lang={lang} onLangChange={setLang} onSignIn={() => setModal('signin')} onPost={() => setModal('post')} />
+      <Navbar
+        t={t}
+        lang={lang}
+        onLangChange={setLang}
+        session={session}
+        profile={profile}
+        isAdmin={isAdmin}
+        onSignIn={() => setModal('signin')}
+        onPost={() => setModal('post')}
+        onSignOut={handleSignOut}
+      />
       <ConnectionStatus lang={lang} />
       <Hero t={t} filters={filters} onFiltersChange={setFilters} onSearch={handleSearch} />
       <main>
@@ -68,7 +101,7 @@ function App() {
         <AgenciesOwners t={t} intl={intl} />
       </main>
       <Footer t={t} lang={lang} onLangChange={setLang} />
-      {modal === 'signin' && <SignInModal t={t} onClose={() => setModal(null)} />}
+      {modal === 'signin' && !session && <SignInModal t={t} onClose={() => setModal(null)} />}
       {modal === 'post' && <ListPropertyModal t={t} lang={lang} onClose={() => setModal(null)} />}
     </div>
   );
