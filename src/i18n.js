@@ -58,6 +58,7 @@ export const translations = {
       errArea: 'Внесете важечка површина.', errDesc: 'Описот мора да има најмалку 20 букви.',
       errPhone: 'Внесете важечки телефонски број.',
     },
+    conn: { checking: 'Проверка на врската…', connected: 'Поврзано со Supabase', failed: 'Врската не успеа' },
   },
 
   sq: {
@@ -112,6 +113,7 @@ export const translations = {
       errArea: 'Vendosni sipërfaqe të vlefshme.', errDesc: 'Përshkrimi duhet të ketë së paku 20 shkronja.',
       errPhone: 'Vendosni numër telefoni të vlefshëm.',
     },
+    conn: { checking: 'Duke kontrolluar lidhjen…', connected: 'Lidhur me Supabase', failed: 'Lidhja dështoi' },
   },
 
   en: {
@@ -166,6 +168,7 @@ export const translations = {
       errArea: 'Enter a valid area.', errDesc: 'Description must be at least 20 characters.',
       errPhone: 'Enter a valid phone number.',
     },
+    conn: { checking: 'Checking connection…', connected: 'Connected to Supabase', failed: 'Connection failed' },
   },
 
   ar: {
@@ -220,5 +223,6 @@ export const translations = {
       errArea: 'أدخل مساحة صحيحة.', errDesc: 'يجب أن يكون الوصف ٢٠ حرفاً على الأقل.',
       errPhone: 'أدخل رقم هاتف صحيحاً.',
     },
+    conn: { checking: 'جارٍ التحقق من الاتصال…', connected: 'متصل بـ Supabase', failed: 'فشل الاتصال' },
   },
 };

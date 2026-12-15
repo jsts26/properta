@@ -5,6 +5,7 @@ import FeaturedListings, { PopularCities, AgenciesOwners, StatsStrip } from './c
 import Footer from './components/Footer';
 import SignInModal from './components/SignInModal';
 import ListPropertyModal from './components/ListPropertyModal';
+import ConnectionStatus from './components/ConnectionStatus';
 import { translations, LANGUAGES } from './i18n';
 import { LISTINGS } from './data';
 import './App.css';
@@ -58,6 +59,7 @@ function App() {
   return (
     <div className="app">
       <Navbar t={t} lang={lang} onLangChange={setLang} onSignIn={() => setModal('signin')} onPost={() => setModal('post')} />
+      <ConnectionStatus lang={lang} />
       <Hero t={t} filters={filters} onFiltersChange={setFilters} onSearch={handleSearch} />
       <main>
         <FeaturedListings t={t} intl={intl} results={results} onReset={handleReset} />

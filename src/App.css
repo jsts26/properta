@@ -506,6 +506,26 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .submit-done h3 { color: var(--navy-900); font-size: 1.15rem; font-weight: 800; }
 .submit-done p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; max-width: 420px; }
 
+/* ---------- connection status (temporary) ---------- */
+.conn-badge {
+  position: fixed; bottom: 16px; inset-inline-end: 16px; z-index: 90;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+}
+.conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.conn-checking .conn-dot { background: var(--gold-500); animation: conn-pulse 1.2s ease infinite; }
+.conn-ok .conn-dot { background: #2e9e5b; }
+.conn-fail .conn-dot { background: #c23a4b; }
+.conn-ok { color: #1d7a44; }
+.conn-fail { color: #a52d3c; }
+@keyframes conn-pulse { 50% { opacity: 0.35; } }
+
 /* ---------- RTL support ---------- */
 [dir='rtl'] body, [dir='rtl'] .app { font-family: 'Cairo', 'Manrope', sans-serif; }
 .flip-rtl { transform: scaleX(1); }
