@@ -2,40 +2,40 @@
 
 ## Product intent & audience
 
-- **Properta / Properta Finder AI (DOM Real Estate)**: real estate listings platform for North Macedonia, being migrated to an AI-powered React + Supabase platform.
+- **Properta / Properta Finder AI (DOM Real Estate)**: real estate listings platform for North Macedonia, being rebuilt as AI-powered React + Supabase platform.
 - Audiences: buyers/renters, sellers (submit listings for review), agents/agencies, admins (moderation/publishing).
-- Blueprint for migration delivered (architecture, schema, RLS, migration plan, milestones, decisions D1–D12); awaiting owner approval before build.
+- Homepage v1 is built: single-page React homepage with nav, hero, working search → filtered listings grid, featured cards, stats strip, popular cities (Skopje, Ohrid, Tetovo, Gostivar), agencies & owners, footer. Sample listing data in one file, ready to swap for Supabase later.
 
 ## Brand personality & voice
 
-- Trustworthy, professional, local-market oriented (multilingual, phone/WhatsApp-first contact culture; Viber also dominant in MK).
+- Trustworthy, professional, local-market oriented; phone/WhatsApp/Viber-first contact culture (MK).
+- New visual tone locked in: "Premium Modern" — deep navy, champagne gold, ivory/white.
 
 ## Visual design & UX direction
 
-- Public catalog: rent/sale toggle, city/type filters, sorting (price, area), per-m² price, image lightbox/galleries, copy-to-clipboard contacts.
-- Account portal with role-based tabs; admin approval workflow.
-- RTL support (Arabic); four UI languages (mk, sq, en, ar).
-- Blueprint adds: per-listing URLs (`/listings/:ref`), city SEO pages (`/cities/:slug`), route-guarded `/admin` (UX guard only; RLS is the real security), map view, pagination, favorites.
-- i18n: i18next, URL-prefixed locales, hreflang ×4, logical CSS properties for RTL, Cairo font for Arabic. Existing `i18n.js` dictionaries as starting corpus; dedupe blocks in `app.js`/`admin.js`/`auth.js`. Default locale shift `en`→`mk` proposed (D2).
-- Frontend: Vite + React + TS in Bolt.new; folder structure `lib/supabase.ts`, `lib/api/`, `pages/`, `hooks/`, generated DB types.
+- **Palette:** deep navy primary, champagne gold accent, ivory/white backgrounds.
+- Nav: brand, section links, language dropdown, sign-in + "list property" actions. Hero: Skopje skyline photo with gradient overlay, localized headline.
+- Search bar: rent/buy toggle (live counts), city, property type, min/max price, search button; filters scroll to and drive listings grid; no-results state + reset.
+- Property cards: photo, price, location, rooms/area specs, verified badge, favorite button.
+- Icons: Lucide React. Images: free Pexels stock URLs (no downloads, no paid APIs).
+- Components in `src/` (clean/reusable), stylesheet for App, stats strip component added.
+- i18n implemented: mk (default, **confirming D2**), sq, en, ar; Cairo font for Arabic; full RTL with auto-flipping directional icons; language choice persisted.
+- Responsive: desktop, tablet, mobile.
 
 ## Decisions, constraints & rationale
 
-- **Confirmed stack (owner-decided):** React + TS via Bolt.new; Supabase (not Bolt Database) for DB (PostgreSQL), Auth, Storage, RLS; repo `jsts26/properta`, branch `properta-ai-development`; AI via local Ollama on owner hardware.
-- Legacy state: zero-build static GitHub Pages site; data split between `listings.json` (12 listings, admin commits via GitHub Contents API) and Supabase `seller_listings` merged at runtime — drift risk.
-- Critical legacy vulnerabilities: publishable key pasted into Supabase `url` field (rotation = D1, blocking); GitHub fine-grained token (Contents: write) pasted into browser admin, stored in localStorage — feature to be deleted entirely, no tokens in repo; unescaped XSS vectors; client-declared admin; `admin.html` publicly accessible.
-- Migration strategy (blueprint): additive idempotent migrations; map JSON fields (place→city/neighborhood, floor parsing, tags→features, contact→agency row); preserve old ids as `ref` (`DOM-R01`); merge `seller_listings` with dedup flags for owner review; rename legacy tables `_legacy_*` (no drops); `listings.json` kept as fallback until cutover sign-off; trivial rollback.
-- Images: `listing-images` bucket (`owner_id/listing_id/n.jpg`), migrate existing `/images/*.jpg`, retire GitHub base64 upload path for direct Storage upload; server-side MIME/size/count validation.
-- Security plan: keys via env injection, React auto-escaping + eslint ban on `dangerouslySetInnerHTML`, roles via DB/`is_admin()` RLS, private address columns via security_invoker views, rate-limited inquiries, strict CSP/SRI.
-- MK-specific: MKD/EUR dual pricing (EUR canonical), legal-status fields (legalization, permit), ZASNZ/GDPR consent + data deletion, Viber deep links (D5), trust signals (verified badge, report flow), SEO (hreflang, `RealEstateListing` JSON-LD, per-locale sitemap).
-- AI architecture: Ollama host never internet-exposed; Edge Function proxy (`ai-proxy`) over private network (e.g., Tailscale); small quantized models (e.g., llama3.2:3b Q4). Phase-ordered: (1) description/translation drafts as editable suggestions (never auto-publish), (2) moderation assist, (3) NL→filter-JSON search (no vector DB initially). Rate limits, strict JSON schemas, graceful manual fallback when host offline.
-- Milestones M0–M10 with critical path M0→M1→M3→M5→M6; M2/M4 parallelizable; each has acceptance criteria (e.g., anon cannot read non-approved listings; seller listings hidden until admin approval).
-- Constraints honored: no file changes, no SQL executed, no external service changes, no deployment, no secrets requested; preserve existing functionality/data through migration.
+- Legacy blueprint (architecture, schema, RLS, decisions D1–D12, milestones M0–M10) still pending owner approval; see prior plan for additive idempotent migrations, `_legacy_*` renames, `ref` id preservation, image bucket plan.
+- Legacy security debt (blocking): publishable key pasted into Supabase `url` field (rotation = D1); GitHub Contents:write token in browser localStorage — feature to be deleted, never in repo; XSS vectors; client-declared admin; public `admin.html`.
+- Homepage build constraints honored: no `package.json`/`vite.config.js` changes, legacy files untouched, no Supabase connection yet, no paid APIs, existing property data preserved.
+- Added a missing TypeScript config so the required build check runs; build passes cleanly.
+- Target stack (owner-decided): React + TS via Bolt.new; Supabase for DB/Auth/Storage/RLS; repo `jsts26/properta`, branch `properta-ai-development`; AI via local Ollama behind Edge Function proxy (`ai-proxy`), never internet-exposed; AI outputs as editable suggestions, never auto-publish.
+- MK-specific requirements retained: MKD/EUR dual pricing (EUR canonical), legal-status fields, ZASNZ/GDPR consent, Viber deep links (D5), SEO (hreflang, JSON-LD, per-locale sitemaps), route-guarded `/admin` (UX only; RLS is real security).
 
 ## Open questions & assumptions
 
-- Decisions D1–D12 pending owner approval; blockers: **D1** (key rotation + moving keys out of `config.js`) and **D9** (first admin identity for one-time promotion SQL).
-- D2 default locale (mk proposed); D3 map provider (OSM/Leaflet recommended); D4 public-read vs signed-URL image bucket; D5 Viber; D6 captcha choice; D7 watermarking scope; D8 currency default; D10 Ollama host machine/model/network path; D11 agency accounts at launch vs later; D12 fate of legacy `admin.html`/`account.html`.
-- RLS on legacy Supabase tables never verified — audit required before go-live.
-- Whether the exposed publishable key has already been rotated is unknown.
-- Contents of legacy `seller_listings` rows unknown — must be read before merge phase.
+- Blockers: **D1** key rotation; **D9** first admin identity for one-time promotion SQL. D2 default locale (mk) now effectively de facto confirmed by homepage build — await explicit sign-off.
+- D3 map provider, D4 public-read vs signed-URL bucket, D6 captcha, D7 watermarks, D8 currency default, D10 Ollama host/network, D11 agency accounts at launch, D12 fate of legacy `admin.html`/`account.html` — all open.
+- RLS on legacy Supabase tables never verified — audit before go-live.
+- Legacy `seller_listings` contents unread; must inspect before merge phase.
+- Homepage uses sample data + Pexels URLs; needs replacement by Supabase data and confirmation of image strategy (D4).
+- Next step implied by blueprint: Supabase schema/migrations + auth wiring (not yet started).
