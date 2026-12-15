@@ -58,7 +58,7 @@ export const translations = {
       errArea: 'Внесете важечка површина.', errDesc: 'Описот мора да има најмалку 20 букви.',
       errPhone: 'Внесете важечки телефонски број.',
     },
-    conn: { checking: 'Проверка на врската…', connected: 'Поврзано со Supabase', failed: 'Врската не успеа' },
+    conn: { checking: 'Проверка на врската…', connected: 'Поврзано со Supabase', failed: 'Врската не успеа', config: 'Конфигурацијата недостасува — Supabase URL/клуч не е поставен', configHint: 'Поставете ги VITE_SUPABASE_URL и VITE_SUPABASE_PUBLISHABLE_KEY во .env.local' },
   },
 
   sq: {
@@ -113,7 +113,7 @@ export const translations = {
       errArea: 'Vendosni sipërfaqe të vlefshme.', errDesc: 'Përshkrimi duhet të ketë së paku 20 shkronja.',
       errPhone: 'Vendosni numër telefoni të vlefshëm.',
     },
-    conn: { checking: 'Duke kontrolluar lidhjen…', connected: 'Lidhur me Supabase', failed: 'Lidhja dështoi' },
+    conn: { checking: 'Duke kontrolluar lidhjen…', connected: 'Lidhur me Supabase', failed: 'Lidhja dështoi', config: 'Konfigurimit mungon — URL/çelësi i Supabase nuk është vendosur', configHint: 'Vendosni VITE_SUPABASE_URL dhe VITE_SUPABASE_PUBLISHABLE_KEY në .env.local' },
   },
 
   en: {
@@ -168,7 +168,7 @@ export const translations = {
       errArea: 'Enter a valid area.', errDesc: 'Description must be at least 20 characters.',
       errPhone: 'Enter a valid phone number.',
     },
-    conn: { checking: 'Checking connection…', connected: 'Connected to Supabase', failed: 'Connection failed' },
+    conn: { checking: 'Checking connection…', connected: 'Connected to Supabase', failed: 'Connection failed', config: 'Configuration missing — Supabase URL/key not set', configHint: 'Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.local' },
   },
 
   ar: {
@@ -223,6 +223,6 @@ export const translations = {
       errArea: 'أدخل مساحة صحيحة.', errDesc: 'يجب أن يكون الوصف ٢٠ حرفاً على الأقل.',
       errPhone: 'أدخل رقم هاتف صحيحاً.',
     },
-    conn: { checking: 'جارٍ التحقق من الاتصال…', connected: 'متصل بـ Supabase', failed: 'فشل الاتصال' },
+    conn: { checking: 'جارٍ التحقق من الاتصال…', connected: 'متصل بـ Supabase', failed: 'فشل الاتصال', config: 'الإعدادات غير مكتملة — لم يتم تعيين رابط/مفتاح Supabase', configHint: 'عيّن VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY في .env.local' },
   },
 };

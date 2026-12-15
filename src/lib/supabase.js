@@ -14,3 +14,4 @@ function createSafeClient() {
 }
 
 export const supabase = createSafeClient();
+export const isConfigured = Boolean(supabaseUrl && supabasePublishableKey);

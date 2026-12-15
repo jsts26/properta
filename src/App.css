@@ -524,6 +524,8 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .conn-fail .conn-dot { background: #c23a4b; }
 .conn-ok { color: #1d7a44; }
 .conn-fail { color: #a52d3c; }
+.conn-config { color: #8a6d1f; max-width: 340px; white-space: normal; text-align: start; line-height: 1.4; }
+.conn-config .conn-dot { background: #d9a406; }
 @keyframes conn-pulse { 50% { opacity: 0.35; } }
 
 /* ---------- RTL support ---------- */
