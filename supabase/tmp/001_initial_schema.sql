@@ -21,6 +21,12 @@ profiles, agencies, listings, listing_images, favorites, inquiries.
 
 ## 3. Security model
 - RLS enabled on every table; separate SELECT/INSERT/UPDATE/DELETE policies.
+- Explicit REVOKEs first (section 8): Supabase's default privileges grant
+  `anon` and `authenticated` broad table-level DML on `public` tables.
+  This migration strips all default table-level privileges from PUBLIC, anon,
+  and authenticated on every table, view, and function BEFORE applying
+  least-privilege column-level grants. `postgres` (dashboard owner session)
+  is a superuser-like role and needs no grants.
 - Public (anon) access ONLY through:
   * listings: SELECT where status = 'published'
   * listing_images: SELECT where parent listing is published
@@ -56,8 +62,10 @@ credentials can ever present `session_user = 'postgres'`.
 - No existing tables are modified; nothing is dropped or deleted.
 - Idempotent: IF NOT EXISTS / DROP ... IF EXISTS throughout; safe to re-run.
 - No transaction control statements (migration runner wraps in a transaction).
-- Targets the owner's independent Supabase PostgreSQL project (auth schema,
-  auth.uid(), auth.role()); standard Supabase platform features only.
+- Targets the owner's independent Supabase PostgreSQL project
+  (project: properta-finder-ai; auth schema, auth.uid(), auth.role());
+  standard Supabase platform features only. This project does NOT use
+  Bolt Database — no Bolt tools, imports, or migration runners are involved.
 */
 
 -- ============================================================
@@ -188,7 +196,7 @@ FOR INSERT TO authenticated
 WITH CHECK (user_id = auth.uid() AND role = 'buyer');
 
 -- Buyers, sellers and agency users may update their own contact fields.
--- role is protected by the trigger above and by column grants (section 9).
+-- role is protected by the trigger above and by column grants (section 8).
 DROP POLICY IF EXISTS "profiles_update_own" ON public.profiles;
 CREATE POLICY "profiles_update_own" ON public.profiles
 FOR UPDATE TO authenticated
@@ -642,18 +650,64 @@ USING (
 );
 
 -- ============================================================
--- 8. GRANTS (column-level, least privilege)
+-- 8. PRIVILEGES — REVOKE DEFAULTS FIRST, THEN LEAST-PRIVILEGE GRANTS
 -- ============================================================
+-- Supabase projects ship default privileges that grant broad table-level
+-- DML to anon and authenticated on tables in `public` (and EXECUTE on
+-- functions to PUBLIC). Those default table-level grants would silently
+-- defeat the column-level restrictions below, because a table-level UPDATE
+-- covers every column. We therefore revoke ALL first, then re-grant exactly
+-- what the app needs. postgres (the dashboard SQL Editor session) is a
+-- superuser and is unaffected by any of this — the bootstrap in section 9
+-- keeps working.
 
--- profiles: users can never write role or user_id.
+-- 8.0 Strip default privileges from every table.
+REVOKE ALL ON public.profiles FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.agencies FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.listings FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.listing_images FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.favorites FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.inquiries FROM PUBLIC, anon, authenticated;
+
+-- 8.1 Functions: PostgreSQL grants EXECUTE to PUBLIC by default on every
+--     new function. Revoke on ALL of them, then re-grant deliberately.
+REVOKE ALL ON FUNCTION public.is_admin() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.touch_updated_at() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.enforce_profile_role() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.agency_private_access(uuid) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.admin_set_agency_verification(uuid, text) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.enforce_listing_status() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.admin_moderate_listing(uuid, text, boolean) FROM PUBLIC, anon, authenticated;
+
+-- Trigger functions (touch_updated_at, handle_new_user, enforce_profile_role,
+-- enforce_listing_status) are never called directly by clients — no EXECUTE
+-- grant is given to anyone; PostgreSQL runs them via the trigger mechanism.
+
+GRANT EXECUTE ON FUNCTION public.is_admin() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.agency_private_access(uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_set_agency_verification(uuid, text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_moderate_listing(uuid, text, boolean) TO authenticated;
+
+-- 8.2 Views: re-establish clean access after the revocations above.
+REVOKE ALL ON public.public_agencies FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.agencies_with_access FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON public.public_agencies TO anon, authenticated;
+GRANT SELECT ON public.agencies_with_access TO authenticated;
+
+-- 8.3 profiles: users can never write role or user_id (column-level grants
+--     only; the earlier table-level revoke ensures these are the ONLY
+--     writable columns for authenticated users).
 GRANT SELECT ON public.profiles TO authenticated;
 GRANT INSERT (user_id, full_name, phone, preferred_language) ON public.profiles TO authenticated;
 GRANT UPDATE (full_name, phone, preferred_language) ON public.profiles TO authenticated;
 
--- agencies: NO anon grant on the base table at all (public uses the view).
--- Authenticated users may SELECT the base table (RLS limits rows to their own
--- agency or, for admins, all rows) — required for UPDATE ... WHERE id filters.
--- verification_status excluded from user writes: default 'unverified' applies.
+-- 8.4 agencies: NO anon grant on the base table at all (public uses the
+--     public_agencies view). After 8.0, anon has literally zero privileges
+--     here. authenticated may SELECT the base table (RLS limits rows to
+--     their own agency or, for admins, all rows) — required for
+--     UPDATE ... WHERE id filters. verification_status is NOT writable by
+--     users: no column grant exists for it and the table-level grant is gone.
 GRANT SELECT ON public.agencies TO authenticated;
 GRANT INSERT (owner_id, agency_name, description, phone, email, logo_url)
   ON public.agencies TO authenticated;
@@ -661,7 +715,8 @@ GRANT UPDATE (agency_name, description, phone, email, logo_url)
   ON public.agencies TO authenticated;
 GRANT DELETE ON public.agencies TO authenticated;
 
--- listings: status and is_verified excluded from user writes.
+-- 8.5 listings: status and is_verified excluded from user writes — enforced
+--     both by these column lists and by the enforce_listing_status trigger.
 GRANT SELECT ON public.listings TO anon, authenticated;
 GRANT INSERT, DELETE ON public.listings TO authenticated;
 GRANT UPDATE (title, description, transaction_type, property_type, city, neighborhood,
@@ -676,7 +731,9 @@ GRANT SELECT, INSERT, DELETE ON public.favorites TO authenticated;
 GRANT INSERT ON public.inquiries TO anon, authenticated;
 GRANT SELECT ON public.inquiries TO authenticated;
 
--- service_role: full DML for future edge functions (bypasses RLS, not grants).
+-- 8.6 service_role: full DML for future edge functions (bypasses RLS, not
+--     grants, so it needs explicit grants). This is the ONLY role with
+--     table-wide write access; postgres retains owner rights implicitly.
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.agencies TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.listings TO service_role;
