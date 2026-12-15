@@ -23,10 +23,15 @@ profiles, agencies, listings, listing_images, favorites, inquiries.
 - RLS enabled on every table; separate SELECT/INSERT/UPDATE/DELETE policies.
 - Explicit REVOKEs first (section 8): Supabase's default privileges grant
   `anon` and `authenticated` broad table-level DML on `public` tables.
-  This migration strips all default table-level privileges from PUBLIC, anon,
-  and authenticated on every table, view, and function BEFORE applying
-  least-privilege column-level grants. `postgres` (dashboard owner session)
-  is a superuser-like role and needs no grants.
+  This migration strips default privileges from PUBLIC, anon, and
+  authenticated on every table, view, and function IT CREATES OR NAMES in
+  this file (the six tables, two views, and eight functions in sections
+  0-8) BEFORE applying least-privilege column-level grants. It does NOT
+  revoke privileges on other pre-existing objects in the public schema.
+  `postgres` (the dashboard SQL Editor session) is the OWNER of the tables
+  this migration creates: owners implicitly hold all privileges on their
+  own tables and are exempt from RLS unless FORCE RLS is set, so it needs
+  no grants.
 - Public (anon) access ONLY through:
   * listings: SELECT where status = 'published'
   * listing_images: SELECT where parent listing is published
@@ -60,7 +65,12 @@ credentials can ever present `session_user = 'postgres'`.
 
 ## 5. Notes
 - No existing tables are modified; nothing is dropped or deleted.
-- Idempotent: IF NOT EXISTS / DROP ... IF EXISTS throughout; safe to re-run.
+- Idempotent WITHIN LIMITS: IF NOT EXISTS / DROP ... IF EXISTS make the
+  file safe to re-run only against a database where these objects either
+  do not exist or already match this exact structure. CREATE TABLE
+  IF NOT EXISTS does NOT reconcile an existing table that has a DIFFERENT
+  structure — if any of these tables already exist under another shape,
+  review and reconcile manually before re-running.
 - Atomic: the whole file is wrapped in an explicit BEGIN/COMMIT — the
   Supabase SQL Editor runs statements in autocommit by default, so this
   guarantees either the entire schema is created or nothing is.
