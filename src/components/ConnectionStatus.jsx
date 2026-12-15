@@ -6,6 +6,10 @@ function ConnectionStatus({ lang }) {
   const [state, setState] = useState('checking'); // 'checking' | 'ok' | 'fail'
 
   useEffect(() => {
+    if (!supabase) {
+      setState('fail');
+      return;
+    }
     let alive = true;
     supabase.auth
       .getSession()
