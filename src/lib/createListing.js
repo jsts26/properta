@@ -2,7 +2,6 @@
 import { supabase } from './supabase';
 
 // Creates a listing and returns its database ID.
-// Images will be uploaded separately after this succeeds.
 export async function createListing({ user, profile, form }) {
   if (!supabase) return { ok: false, code: 'config' };
   if (!user) return { ok: false, code: 'auth' };
@@ -54,4 +53,73 @@ export async function createListing({ user, profile, form }) {
   }
 
   return { ok: true, listingId: data.id };
+}
+
+// Uploads listing photos and saves their public URLs.
+export async function uploadListingImages(listingId, images) {
+  if (!supabase) return { ok: false, uploaded: 0 };
+
+  const uploadedPaths = [];
+  const imageRows = [];
+
+  for (const [index, image] of images.entries()) {
+    if (!image.file) continue;
+
+    const safeName = image.file.name
+      .toLowerCase()
+      .replace(/[^a-z0-9._-]/g, '-');
+
+    const path = `${listingId}/${crypto.randomUUID()}-${safeName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('listing-images')
+      .upload(path, image.file, {
+        contentType: image.file.type,
+        upsert: false,
+      });
+
+    if (uploadError) continue;
+
+    uploadedPaths.push(path);
+
+    const { data } = supabase.storage
+      .from('listing-images')
+      .getPublicUrl(path);
+
+    imageRows.push({
+      listing_id: listingId,
+      image_url: data.publicUrl,
+      sort_order: index,
+    });
+  }
+
+  if (imageRows.length === 0) {
+    return {
+      ok: images.length === 0,
+      uploaded: 0,
+      failed: images.length,
+    };
+  }
+
+  const { error: insertError } = await supabase
+    .from('listing_images')
+    .insert(imageRows);
+
+  if (insertError) {
+    await supabase.storage
+      .from('listing-images')
+      .remove(uploadedPaths);
+
+    return {
+      ok: false,
+      uploaded: 0,
+      failed: images.length,
+    };
+  }
+
+  return {
+    ok: true,
+    uploaded: imageRows.length,
+    failed: images.length - imageRows.length,
+  };
 }
