@@ -292,12 +292,12 @@ const submit = async (e) => {
 
 <div className="form-row">
   <label className="field">
-    <span className="field-label">حالة التأثيث</span>
+    <span className="field-label">{u.furnishingStatus}</span>
     <select value={form.furnishingStatus} onChange={set('furnishingStatus')}>
-      <option value="">اختر الحالة</option>
-      <option value="furnished">مفروش</option>
-      <option value="semi_furnished">نصف مفروش</option>
-      <option value="unfurnished">غير مفروش</option>
+      <option value="">{u.selectFurnishing}</option>
+      <option value="furnished">{u.furnished}</option>
+      <option value="semi_furnished">{u.semiFurnished}</option>
+      <option value="unfurnished">{u.unfurnished}</option>
     </select>
   </label>
 
