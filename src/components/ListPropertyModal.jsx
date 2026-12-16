@@ -254,7 +254,6 @@ const addImages = (e) => {
               </div>
             )}
           </div>
-
           <button type="submit" className="btn btn-gold form-submit" disabled={status === 'saving'}>
             {status === 'saving' && <Loader2 size={16} className="spin" />}
             {status === 'saving' ? u.sending : u.submitBtn}
