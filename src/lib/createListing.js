@@ -29,6 +29,33 @@ export async function createListing({ user, profile, form }) {
     price_eur: Number(form.price),
     area_sqm: form.area ? Number(form.area) : null,
     bedrooms: form.bedrooms ? Number(form.bedrooms) : null,
+    bathrooms: form.bathrooms ? Number(form.bathrooms) : null,
+
+    floor_number:
+      form.floorNumber !== '' ? Number(form.floorNumber) : null,
+
+    heating_type: form.heatingType || null,
+    furnishing_status: form.furnishingStatus || null,
+
+    has_parking:
+      form.hasParking === 'yes'
+        ? true
+        : form.hasParking === 'no'
+          ? false
+          : null,
+
+    parking_type:
+      form.hasParking === 'yes'
+        ? form.parkingType || null
+        : null,
+
+    has_storage:
+      form.hasStorage === 'yes'
+        ? true
+        : form.hasStorage === 'no'
+          ? false
+          : null,
+
     ...(agencyId ? { agency_id: agencyId } : {}),
   };
 
@@ -49,6 +76,7 @@ export async function createListing({ user, profile, form }) {
       return { ok: false, code: 'denied' };
     }
 
+    console.error('Create listing failed:', error);
     return { ok: false, code: 'generic' };
   }
 
