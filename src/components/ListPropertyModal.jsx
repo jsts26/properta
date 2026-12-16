@@ -234,6 +234,9 @@ const addImages = (e) => {
               onChange={addImages}
             />
             {images.length > 0 && (
+  {imageError && (
+  <span className="field-error">{imageError}</span>
+)}        
               <div className="thumbs">
                 {images.map((img, i) => (
                   <div key={i} className="thumb">
