@@ -1,3 +1,5 @@
-/* Supabase public settings. Put your Project URL and the anon/publishable key here.
-   NEVER put the service_role / secret key in this file. */
-window.SB = { url: "sb_publishable_5Dxx_ZeZQPcTL36fkAaNDA_CQ4TE01l", key: "" };
+/* Supabase public settings. Never put service_role / secret key here. */
+window.SB = {
+  url: "https://xdtvskncnnnprlfxybsz.supabase.co",
+  key: "sb_publishable_V1fDcd2Z_q6GewETk_TU_A_4pnLmfPk"
+};
