@@ -49,7 +49,7 @@ export default function PropertyCard({ listing, t, intl }) {
           {fmt.format(listing.price)}
           {listing.mode === 'rent' && <em>{t.card.perMonth}</em>}
         </strong>
-        <a className="prop-link" href={`#listing-${listing.id}`}>→</a>
+        <a className="prop-link" href={`/property/${listing.id}`} aria-label="View property details">→</a>
       </div>
     </article>
   );
