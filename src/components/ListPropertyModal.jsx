@@ -66,9 +66,10 @@ export default function ListPropertyModal({ t, lang, onClose }) {
       return;
     }
 
-    const { user, profile } = sessionUser();
+    const { user, profile } = await sessionUser();
     if (!user) {
       setNeedAuth(true);
+      setStatus('idle');
       return;
     }
 
