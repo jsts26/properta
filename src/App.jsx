@@ -1,3 +1,4 @@
+import AdminDashboard from './components/AdminDashboard';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -124,6 +125,7 @@ function App() {
         onSignOut={handleSignOut}
       />
       <ConnectionStatus lang={lang} />
+      {isAdmin && <AdminDashboard lang={lang} />}
       <Hero
         t={t}
         filters={filters}
