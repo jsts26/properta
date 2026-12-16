@@ -302,11 +302,11 @@ const submit = async (e) => {
   </label>
 
   <label className="field">
-    <span className="field-label">هل يتوفر موقف؟</span>
+    <span className="field-label">{u.hasParking}</span>
     <select value={form.hasParking} onChange={set('hasParking')}>
-      <option value="">اختر</option>
-      <option value="yes">نعم</option>
-      <option value="no">لا</option>
+      <option value="">{u.selectOption}</option>
+      <option value="yes">{u.yes}</option>
+      <option value="no">{u.no}</option>
     </select>
   </label>
 
