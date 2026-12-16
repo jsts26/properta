@@ -22,6 +22,7 @@ export default function ListPropertyModal({ t, lang, onClose }) {
   });
   const [images, setImages] = useState([]);
   const [imageError, setImageError] = useState('');
+  const [photoUploadResult, setPhotoUploadResult] = useState(null);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | saving | saved | error
   const [errCode, setErrCode] = useState('');
@@ -95,34 +96,62 @@ const addImages = (e) => {
     return errs;
   };
 
-  const submit = async (e) => {
-    e.preventDefault();
-    setErrors({});
-    setErrCode('');
-    setNeedAuth(false);
+  
+const submit = async (e) => {
+  e.preventDefault();
+  setErrors({});
+  setErrCode('');
+  setNeedAuth(false);
+  setPhotoUploadResult(null);
 
-    const errs = validate();
-    if (Object.keys(errs).length) {
-      setErrors(errs);
-      return;
-    }
+  const errs = validate();
 
-    const { user, profile } = await sessionUser();
-    if (!user) {
-      setNeedAuth(true);
-      setStatus('idle');
-      return;
-    }
+  if (Object.keys(errs).length) {
+    setErrors(errs);
+    return;
+  }
 
-    setStatus('saving');
-    const res = await createListing({ user, profile, form: { ...form, images: images.map((i) => i.name) } });
-    if (res.ok) {
-      setStatus('saved');
-    } else {
-      setStatus('error');
-      setErrCode(res.code);
+  const { user, profile } = await sessionUser();
+
+  if (!user) {
+    setNeedAuth(true);
+    setStatus('idle');
+    return;
+  }
+
+  setStatus('saving');
+
+  const res = await createListing({
+    user,
+    profile,
+    form,
+  });
+
+  if (!res.ok) {
+    setStatus('error');
+    setErrCode(res.code);
+    return;
+  }
+
+  if (images.length > 0) {
+    try {
+      const uploadResult = await uploadListingImages(
+        res.listingId,
+        images
+      );
+
+      setPhotoUploadResult(uploadResult);
+    } catch {
+      setPhotoUploadResult({
+        ok: false,
+        uploaded: 0,
+        failed: images.length,
+      });
     }
-  };
+  }
+
+  setStatus('saved');
+};
 
   return (
     <Modal title={u.title} onClose={onClose} wide>
