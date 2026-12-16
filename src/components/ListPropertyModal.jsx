@@ -30,18 +30,58 @@ export default function ListPropertyModal({ t, lang, onClose }) {
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
-  const addImages = (e) => {
-    const files = Array.from(e.target.files || []).slice(0, 4);
-    files.forEach((f) => {
-      if (!f.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = () =>
-        setImages((prev) =>
-          prev.length >= 4 ? prev : [...prev, { name: f.name, url: reader.result }]
-        );
-      reader.readAsDataURL(f);
-    });
-  };
+  
+const addImages = (e) => {
+  const selectedFiles = Array.from(e.target.files || []);
+  e.target.value = '';
+
+  setImageError('');
+
+  const remaining = 4 - images.length;
+
+  if (remaining <= 0) {
+    setImageError('Maximum 4 images allowed.');
+    return;
+  }
+
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  const files = selectedFiles.slice(0, remaining);
+
+  if (selectedFiles.length > remaining) {
+    setImageError('Maximum 4 images allowed.');
+  }
+
+  files.forEach((file) => {
+    if (!allowedTypes.includes(file.type)) {
+      setImageError('Only JPG, PNG and WebP images are allowed.');
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setImageError('Each image must be 5 MB or less.');
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      setImages((prev) => {
+        if (prev.length >= 4) return prev;
+
+        return [
+          ...prev,
+          {
+            file,
+            name: file.name,
+            url: reader.result,
+          },
+        ];
+      });
+    };
+
+    reader.readAsDataURL(file);
+  });
+};
 
   const removeImage = (i) => setImages(images.filter((_, idx) => idx !== i));
 
