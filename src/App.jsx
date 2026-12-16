@@ -74,12 +74,22 @@ function App() {
   const isAdmin = profile?.role === 'admin';
 
   const [filters, setFilters] = useState({
-    mode: 'rent',
-    city: 'all',
-    type: 'all',
-    minPrice: '',
-    maxPrice: '',
-  });
+  mode: 'rent',
+  city: 'all',
+  type: 'all',
+  minPrice: '',
+  maxPrice: '',
+  minArea: '',
+  maxArea: '',
+  bedrooms: 'all',
+  bathrooms: 'all',
+  floorNumber: 'all',
+  heatingType: 'all',
+  furnishingStatus: 'all',
+  hasParking: 'all',
+  parkingType: 'all',
+  hasStorage: 'all',
+});
 
   const allListings = listings || [];
   const counts = useMemo(
