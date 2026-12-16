@@ -105,13 +105,34 @@ function App() {
   );
 
   const results = useMemo(() => {
-    let out = allListings.filter((l) => l.mode === filters.mode);
-    if (filters.city !== 'all') out = out.filter((l) => l.city === filters.city);
-    if (filters.type !== 'all') out = out.filter((l) => l.type === filters.type);
-    if (filters.minPrice) out = out.filter((l) => l.price >= Number(filters.minPrice));
-    if (filters.maxPrice) out = out.filter((l) => l.price <= Number(filters.maxPrice));
-    return out;
-  }, [allListings, filters]);
+  let out = allListings.filter((l) => l.mode === filters.mode);
+
+  if (filters.city !== 'all') out = out.filter((l) => l.city === filters.city);
+  if (filters.type !== 'all') out = out.filter((l) => l.type === filters.type);
+
+  if (filters.minPrice !== '') out = out.filter((l) => l.price >= Number(filters.minPrice));
+  if (filters.maxPrice !== '') out = out.filter((l) => l.price <= Number(filters.maxPrice));
+
+  if (filters.minArea !== '') out = out.filter((l) => l.area != null && l.area >= Number(filters.minArea));
+  if (filters.maxArea !== '') out = out.filter((l) => l.area != null && l.area <= Number(filters.maxArea));
+
+  if (filters.bedrooms !== 'all') out = out.filter((l) => Number(l.rooms) >= Number(filters.bedrooms));
+  if (filters.bathrooms !== 'all') out = out.filter((l) => Number(l.bathrooms) >= Number(filters.bathrooms));
+
+  if (filters.floorNumber !== 'all') out = out.filter((l) => Number(l.floorNumber) === Number(filters.floorNumber));
+  if (filters.heatingType !== 'all') out = out.filter((l) => l.heatingType === filters.heatingType);
+  if (filters.furnishingStatus !== 'all') out = out.filter((l) => l.furnishingStatus === filters.furnishingStatus);
+
+  if (filters.hasParking !== 'all') {
+    out = out.filter((l) => String(l.hasParking) === filters.hasParking);
+  }
+  if (filters.parkingType !== 'all') out = out.filter((l) => l.parkingType === filters.parkingType);
+  if (filters.hasStorage !== 'all') {
+    out = out.filter((l) => String(l.hasStorage) === filters.hasStorage);
+  }
+
+  return out;
+}, [allListings, filters]);
 
   const handleSearch = () => {
     document.getElementById('listings')?.scrollIntoView({ behavior: 'smooth' });
