@@ -15,7 +15,11 @@ window.T = {
       tags: { furnished: 'Furnished', elevator: 'Elevator', heating: 'Central heating', parking: 'Parking', ac: 'Air conditioning', balcony: 'Balcony', garage: 'Garage', garden: 'Garden', lake: 'Lake view', plan: 'Urban plan' }
     },
     ar: {
-      brandSub: 'عقارات', h1: 'عقارات للإيجار والبيع',
+      hero: {
+  badge: 'منصة عقارية مدعومة بالذكاء الاصطناعي',
+  title: 'اعثر على منزلك في مقدونيا الشمالية',
+  subtitle: 'شقق ومنازل ومكاتب وأراضٍ — عقارات موثوقة من الوكالات والمُلّاك مباشرة.'
+}, brandSub: 'عقارات', h1: 'عقارات للإيجار والبيع',
       lede: 'شقق ومنازل ومكاتب وأراضٍ في جميع أنحاء مقدونيا الشمالية.',
       rent: 'للإيجار', sale: 'للبيع', city: 'المدينة', allCities: 'كل المدن', type: 'نوع العقار', allTypes: 'كل الأنواع',
       sort: 'الترتيب', sortDef: 'المميزة', sortLow: 'السعر: من الأقل إلى الأعلى', sortHigh: 'السعر: من الأعلى إلى الأقل', sortArea: 'الأكبر مساحة',
@@ -30,7 +34,11 @@ window.T = {
       tags: { furnished: 'مفروش', elevator: 'مصعد', heating: 'تدفئة مركزية', parking: 'موقف سيارات', ac: 'تكييف', balcony: 'شرفة', garage: 'كراج', garden: 'حديقة', lake: 'إطلالة على البحيرة', plan: 'مخطط عمراني' }
     },
     sq: {
-      brandSub: 'Pasuri të patundshme', h1: 'Prona me qira dhe në shitje',
+      hero: {
+  badge: 'Platformë e pasurive të paluajtshme me inteligjencë artificiale',
+  title: 'Gjeni shtëpinë tuaj në Maqedoninë e Veriut',
+  subtitle: 'Apartamente, shtëpi, zyra dhe toka — prona të verifikuara nga agjencitë dhe pronarët privatë.'
+},brandSub: 'Pasuri të patundshme', h1: 'Prona me qira dhe në shitje',
       lede: 'Apartamente, shtëpi, zyra dhe tokë në të gjithë Maqedoninë e Veriut.',
       rent: 'Me qira', sale: 'Në shitje', city: 'Qyteti', allCities: 'Të gjitha qytetet', type: 'Lloji i pronës', allTypes: 'Të gjitha llojet',
       sort: 'Rendit sipas', sortDef: 'Të zgjedhura', sortLow: 'Çmimi: nga më i ulëti', sortHigh: 'Çmimi: nga më i larti', sortArea: 'Sipërfaqja më e madhe',
@@ -45,7 +53,11 @@ window.T = {
       tags: { furnished: 'E mobiluar', elevator: 'Ashensor', heating: 'Ngrohje qendrore', parking: 'Parkim', ac: 'Klimë', balcony: 'Ballkon', garage: 'Garazh', garden: 'Kopsht', lake: 'Pamje nga liqeni', plan: 'Plan urbanistik' }
     },
     mk: {
-      brandSub: 'Недвижности', h1: 'Недвижности за изнајмување и продажба',
+      hero: {
+  badge: 'Платформа за недвижности со вештачка интелигенција',
+  title: 'Најдете го вашиот дом во Северна Македонија',
+  subtitle: 'Станови, куќи, канцеларии и земјиште — проверени огласи од агенции и приватни сопственици.'
+},brandSub: 'Недвижности', h1: 'Недвижности за изнајмување и продажба',
       lede: 'Станови, куќи, канцеларии и земјиште низ Северна Македонија.',
       rent: 'Изнајмување', sale: 'Продажба', city: 'Град', allCities: 'Сите градови', type: 'Вид на недвижност', allTypes: 'Сите видови',
       sort: 'Подреди по', sortDef: 'Издвоени', sortLow: 'Цена: од најниска', sortHigh: 'Цена: од највисока', sortArea: 'Најголема површина',
