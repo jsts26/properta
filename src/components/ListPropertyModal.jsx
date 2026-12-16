@@ -254,7 +254,6 @@ const addImages = (e) => {
     </div>
   )}
 </div>
-
                 {images.map((img, i) => (
                   <div key={i} className="thumb">
                     <img src={img.url} alt={img.name} />
