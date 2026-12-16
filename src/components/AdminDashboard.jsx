@@ -16,6 +16,9 @@ const LABELS = {
     rejected: 'Одбиени',
     approve: 'Одобри и објави',
     reject: 'Одбиј',
+    restore: 'Врати на проверка',
+    restoreConfirm: 'Дали да се врати огласот на проверка?',
+    restoreSuccess: 'Огласот е вратен на проверка.',
     loading: 'Се вчитува...',
     empty: 'Нема огласи во оваа категорија.',
     refresh: 'Освежи',
@@ -36,6 +39,9 @@ const LABELS = {
     rejected: 'Të refuzuara',
     approve: 'Mirato dhe publiko',
     reject: 'Refuzo',
+    restore: 'Rikthe për shqyrtim',
+    restoreConfirm: 'Ta rikthejmë njoftimin për shqyrtim?',
+    restoreSuccess: 'Njoftimi u rikthye për shqyrtim.',
     loading: 'Duke u ngarkuar...',
     empty: 'Nuk ka njoftime në këtë kategori.',
     refresh: 'Rifresko',
@@ -56,6 +62,9 @@ const LABELS = {
     rejected: 'Rejected',
     approve: 'Approve & Publish',
     reject: 'Reject',
+    restore: 'Restore to Pending',
+    restoreConfirm: 'Restore this listing for review?',
+    restoreSuccess: 'Listing restored to pending.',
     loading: 'Loading...',
     empty: 'No listings in this category.',
     refresh: 'Refresh',
@@ -76,6 +85,9 @@ const LABELS = {
     rejected: 'العقارات المرفوضة',
     approve: 'موافقة ونشر',
     reject: 'رفض',
+    restore: 'إعادة إلى المراجعة',
+    restoreConfirm: 'هل تريد إعادة العقار إلى المراجعة؟',
+    restoreSuccess: 'تمت إعادة العقار إلى قائمة المراجعة.',
     loading: 'جارٍ التحميل...',
     empty: 'لا توجد عقارات في هذه الفئة.',
     refresh: 'تحديث',
@@ -122,29 +134,32 @@ function AdminDashboard({ lang = 'mk' }) {
   }, [loadListings]);
 
   const handleStatusChange = async (listingId, status) => {
-    const confirmed = window.confirm(t.confirm);
-    if (!confirmed) return;
+  const confirmed = window.confirm(
+    status === 'pending' ? t.restoreConfirm : t.confirm
+  );
 
-    setBusyId(listingId);
-    setNotice('');
-    setError('');
+  if (!confirmed) return;
 
-    const result = await updateListingStatus(listingId, status);
+  setBusyId(listingId);
+  setNotice('');
+  setError('');
 
-    if (!result.ok) {
-  const errorMessage = result.message
-    ? `${t.error} (${result.message})`
-    : t.error;
+  const result = await updateListingStatus(listingId, status);
 
-  setError(errorMessage);
-  setBusyId(null);
-  return;
-}
+  if (!result.ok) {
+    const errorMessage = result.message
+      ? `${t.error} (${result.message})`
+      : t.error;
 
-    setNotice(t.success);
+    setError(errorMessage);
     setBusyId(null);
-    await loadListings();
-  };
+    return;
+  }
+
+  setNotice(status === 'pending' ? t.restoreSuccess : t.success);
+  setBusyId(null);
+  await loadListings();
+};
 
   const formatPrice = (listing) => {
     const price = listing.price_eur;
@@ -243,31 +258,49 @@ function AdminDashboard({ lang = 'mk' }) {
                   </div>
                 )}
 
-                {activeTab === 'pending' && (
-                  <div className="admin-actions">
-                    <button
-                      type="button"
-                      className="admin-approve"
-                      disabled={busyId === listing.id}
-                      onClick={() =>
-                        handleStatusChange(listing.id, 'published')
-                      }
-                    >
-                      {busyId === listing.id ? '...' : t.approve}
-                    </button>
+               
+{(activeTab === 'pending' || activeTab === 'rejected') && (
+  <div className="admin-actions">
+    {activeTab === 'pending' && (
+      <>
+        <button
+          type="button"
+          className="admin-approve"
+          disabled={busyId === listing.id}
+          onClick={() =>
+            handleStatusChange(listing.id, 'published')
+          }
+        >
+          {busyId === listing.id ? '...' : t.approve}
+        </button>
 
-                    <button
-                      type="button"
-                      className="admin-reject"
-                      disabled={busyId === listing.id}
-                      onClick={() =>
-                        handleStatusChange(listing.id, 'rejected')
-                      }
-                    >
-                      {busyId === listing.id ? '...' : t.reject}
-                    </button>
-                  </div>
-                )}
+        <button
+          type="button"
+          className="admin-reject"
+          disabled={busyId === listing.id}
+          onClick={() =>
+            handleStatusChange(listing.id, 'rejected')
+          }
+        >
+          {busyId === listing.id ? '...' : t.reject}
+        </button>
+      </>
+    )}
+
+    {activeTab === 'rejected' && (
+      <button
+        type="button"
+        className="admin-approve"
+        disabled={busyId === listing.id}
+        onClick={() =>
+          handleStatusChange(listing.id, 'pending')
+        }
+      >
+        {busyId === listing.id ? '...' : t.restore}
+      </button>
+    )}
+  </div>
+)}
               </div>
             </article>
           ))}
