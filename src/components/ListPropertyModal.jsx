@@ -257,7 +257,7 @@ const submit = async (e) => {
           
 <div className="form-row">
   <label className="field">
-    <span className="field-label"><span className="field-label">{u.bathrooms}</span></
+    <span className="field-label">{u.bathrooms}</span>
     <input
       type="number"
       min="0"
