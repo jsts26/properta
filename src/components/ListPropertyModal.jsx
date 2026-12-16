@@ -312,11 +312,11 @@ const submit = async (e) => {
 
   {form.hasParking === 'yes' && (
     <label className="field">
-      <span className="field-label">نوع الموقف</span>
+      <span className="field-label">{u.parkingType}</span>
       <select value={form.parkingType} onChange={set('parkingType')}>
-        <option value="">اختر النوع</option>
-        <option value="indoor">داخلي / كراج</option>
-        <option value="outdoor">خارجي</option>
+        <option value="">{u.selectOption}</option>
+        <option value="indoor">{u.indoor}</option>
+        <option value="outdoor">{u.outdoor}</option>
       </select>
     </label>
   )}
@@ -324,7 +324,7 @@ const submit = async (e) => {
 
 <div className="form-row">
   <label className="field">
-    <span className="field-label">هل يتوفر مخزن مع العقار؟</span>
+    <span className="field-label">{u.hasStorage}</span>
     <select value={form.hasStorage} onChange={set('hasStorage')}>
       <option value="">اختر</option>
       <option value="yes">نعم</option>
