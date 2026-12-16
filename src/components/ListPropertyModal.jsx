@@ -254,11 +254,91 @@ const submit = async (e) => {
             </label>
           </div>
 
-          <label className="field">
-            <span className="field-label">{u.description}</span>
-            <textarea rows={4} value={form.description} onChange={set('description')} />
-            {errors.description && <span className="field-error">{errors.description}</span>}
-          </label>
+          
+<div className="form-row">
+  <label className="field">
+    <span className="field-label">عدد الحمامات</span>
+    <input
+      type="number"
+      min="0"
+      value={form.bathrooms}
+      onChange={set('bathrooms')}
+    />
+  </label>
+
+  <label className="field">
+    <span className="field-label">الطابق</span>
+    <select value={form.floorNumber} onChange={set('floorNumber')}>
+      <option value="">اختر الطابق</option>
+      {Array.from({ length: 31 }, (_, i) => (
+        <option key={i} value={i}>{i === 0 ? 'الأرضي' : i}</option>
+      ))}
+    </select>
+  </label>
+
+  <label className="field">
+    <span className="field-label">نوع التدفئة</span>
+    <select value={form.heatingType} onChange={set('heatingType')}>
+      <option value="">اختر التدفئة</option>
+      <option value="central">مركزية</option>
+      <option value="electric">كهرباء</option>
+      <option value="gas">غاز</option>
+      <option value="underfloor">تدفئة أرضية</option>
+      <option value="heat_pump">مضخة حرارية / مكيف</option>
+      <option value="other">أخرى</option>
+    </select>
+  </label>
+</div>
+
+<div className="form-row">
+  <label className="field">
+    <span className="field-label">حالة التأثيث</span>
+    <select value={form.furnishingStatus} onChange={set('furnishingStatus')}>
+      <option value="">اختر الحالة</option>
+      <option value="furnished">مفروش</option>
+      <option value="semi_furnished">نصف مفروش</option>
+      <option value="unfurnished">غير مفروش</option>
+    </select>
+  </label>
+
+  <label className="field">
+    <span className="field-label">هل يتوفر موقف؟</span>
+    <select value={form.hasParking} onChange={set('hasParking')}>
+      <option value="">اختر</option>
+      <option value="yes">نعم</option>
+      <option value="no">لا</option>
+    </select>
+  </label>
+
+  {form.hasParking === 'yes' && (
+    <label className="field">
+      <span className="field-label">نوع الموقف</span>
+      <select value={form.parkingType} onChange={set('parkingType')}>
+        <option value="">اختر النوع</option>
+        <option value="indoor">داخلي / كراج</option>
+        <option value="outdoor">خارجي</option>
+      </select>
+    </label>
+  )}
+</div>
+
+<div className="form-row">
+  <label className="field">
+    <span className="field-label">هل يتوفر مخزن مع العقار؟</span>
+    <select value={form.hasStorage} onChange={set('hasStorage')}>
+      <option value="">اختر</option>
+      <option value="yes">نعم</option>
+      <option value="no">لا</option>
+    </select>
+  </label>
+</div>
+
+<label className="field">
+  <span className="field-label">{u.description}</span>
+  <textarea rows={4} value={form.description} onChange={set('description')} />
+  {errors.description && <span className="field-error">{errors.description}</span>}
+</label>
+
 
           <label className="field">
             <span className="field-label">{u.phone}</span>
