@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import Modal from './Modal';
 import { Upload, X, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-import { createListing } from '../lib/createListing';
+import { createListing, uploadListingImages } from '../lib/createListing';
 import { sessionUser } from '../lib/auth';
 
 const TYPE_KEYS = ['apartment', 'house', 'office', 'shop', 'land'];
