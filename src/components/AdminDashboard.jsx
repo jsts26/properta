@@ -171,7 +171,10 @@ function AdminDashboard({ lang = 'mk' }) {
   };
 
   return (
-    <section className="admin-dashboard" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <>
+  <AdminOverview lang={lang} />
+
+  <section className="admin-dashboard" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="admin-dashboard-header">
         <div>
           <span className="admin-eyebrow">PROPERTA / ADMIN</span>
@@ -307,6 +310,7 @@ function AdminDashboard({ lang = 'mk' }) {
         </div>
       )}
     </section>
+    </>
   );
 }
 
