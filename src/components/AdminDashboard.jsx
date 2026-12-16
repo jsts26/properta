@@ -1,0 +1,276 @@
+
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  fetchAdminListings,
+  updateListingStatus,
+} from '../lib/adminListings';
+import './AdminDashboard.css';
+
+const TABS = ['pending', 'published', 'rejected'];
+
+const LABELS = {
+  mk: {
+    title: 'Администрација на огласи',
+    pending: 'На чекање',
+    published: 'Објавени',
+    rejected: 'Одбиени',
+    approve: 'Одобри и објави',
+    reject: 'Одбиј',
+    loading: 'Се вчитува...',
+    empty: 'Нема огласи во оваа категорија.',
+    refresh: 'Освежи',
+    price: 'Цена',
+    city: 'Град',
+    area: 'Површина',
+    bedrooms: 'Спални соби',
+    bathrooms: 'Бањи',
+    description: 'Опис',
+    confirm: 'Дали сте сигурни?',
+    error: 'Настана грешка. Обидете се повторно.',
+    success: 'Промената е зачувана.',
+  },
+  sq: {
+    title: 'Administrimi i njoftimeve',
+    pending: 'Në pritje',
+    published: 'Të publikuara',
+    rejected: 'Të refuzuara',
+    approve: 'Mirato dhe publiko',
+    reject: 'Refuzo',
+    loading: 'Duke u ngarkuar...',
+    empty: 'Nuk ka njoftime në këtë kategori.',
+    refresh: 'Rifresko',
+    price: 'Çmimi',
+    city: 'Qyteti',
+    area: 'Sipërfaqja',
+    bedrooms: 'Dhoma gjumi',
+    bathrooms: 'Banjo',
+    description: 'Përshkrimi',
+    confirm: 'A jeni të sigurt?',
+    error: 'Ndodhi një gabim. Provoni përsëri.',
+    success: 'Ndryshimi u ruajt.',
+  },
+  en: {
+    title: 'Listing Administration',
+    pending: 'Pending',
+    published: 'Published',
+    rejected: 'Rejected',
+    approve: 'Approve & Publish',
+    reject: 'Reject',
+    loading: 'Loading...',
+    empty: 'No listings in this category.',
+    refresh: 'Refresh',
+    price: 'Price',
+    city: 'City',
+    area: 'Area',
+    bedrooms: 'Bedrooms',
+    bathrooms: 'Bathrooms',
+    description: 'Description',
+    confirm: 'Are you sure?',
+    error: 'An error occurred. Please try again.',
+    success: 'Changes saved successfully.',
+  },
+  ar: {
+    title: 'إدارة العقارات',
+    pending: 'بانتظار المراجعة',
+    published: 'العقارات المنشورة',
+    rejected: 'العقارات المرفوضة',
+    approve: 'موافقة ونشر',
+    reject: 'رفض',
+    loading: 'جارٍ التحميل...',
+    empty: 'لا توجد عقارات في هذه الفئة.',
+    refresh: 'تحديث',
+    price: 'السعر',
+    city: 'المدينة',
+    area: 'المساحة',
+    bedrooms: 'غرف النوم',
+    bathrooms: 'الحمامات',
+    description: 'الوصف',
+    confirm: 'هل أنت متأكد؟',
+    error: 'حدث خطأ. حاول مرة أخرى.',
+    success: 'تم حفظ التغيير بنجاح.',
+  },
+};
+
+function AdminDashboard({ lang = 'mk' }) {
+  const t = LABELS[lang] || LABELS.en;
+
+  const [activeTab, setActiveTab] = useState('pending');
+  const [listings, setListings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [busyId, setBusyId] = useState(null);
+  const [notice, setNotice] = useState('');
+
+  const loadListings = useCallback(async () => {
+    setLoading(true);
+    setError('');
+
+    const result = await fetchAdminListings(activeTab);
+
+    if (result.ok) {
+      setListings(result.listings);
+    } else {
+      setListings([]);
+      setError(t.error);
+    }
+
+    setLoading(false);
+  }, [activeTab, t.error]);
+
+  useEffect(() => {
+    loadListings();
+  }, [loadListings]);
+
+  const handleStatusChange = async (listingId, status) => {
+    const confirmed = window.confirm(t.confirm);
+    if (!confirmed) return;
+
+    setBusyId(listingId);
+    setNotice('');
+    setError('');
+
+    const result = await updateListingStatus(listingId, status);
+
+    if (!result.ok) {
+      setError(t.error);
+      setBusyId(null);
+      return;
+    }
+
+    setNotice(t.success);
+    setBusyId(null);
+    await loadListings();
+  };
+
+  const formatPrice = (listing) => {
+    const price = listing.price_eur;
+    if (price == null) return '—';
+
+    return new Intl.NumberFormat(
+      lang === 'ar' ? 'ar' : lang === 'mk' ? 'mk-MK' : 'en'
+    ).format(Number(price)) + ' €';
+  };
+
+  return (
+    <section className="admin-dashboard" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+      <div className="admin-dashboard-header">
+        <div>
+          <span className="admin-eyebrow">PROPERTA / ADMIN</span>
+          <h2>{t.title}</h2>
+        </div>
+
+        <button
+          type="button"
+          className="admin-refresh"
+          onClick={loadListings}
+          disabled={loading}
+        >
+          {t.refresh}
+        </button>
+      </div>
+
+      <div className="admin-tabs">
+        {TABS.map((tab) => (
+          <button
+            type="button"
+            key={tab}
+            className={activeTab === tab ? 'active' : ''}
+            onClick={() => {
+              setNotice('');
+              setActiveTab(tab);
+            }}
+          >
+            {t[tab]}
+          </button>
+        ))}
+      </div>
+
+      {notice && <div className="admin-notice">{notice}</div>}
+      {error && <div className="admin-error">{error}</div>}
+
+      {loading ? (
+        <div className="admin-empty">{t.loading}</div>
+      ) : listings.length === 0 ? (
+        <div className="admin-empty">{t.empty}</div>
+      ) : (
+        <div className="admin-list">
+          {listings.map((listing) => (
+            <article className="admin-listing" key={listing.id}>
+              <div className="admin-listing-images">
+                {listing.listing_images?.length > 0 ? (
+                  listing.listing_images.map((image) => (
+                    <img
+                      key={image.id}
+                      src={image.image_url}
+                      alt={listing.title}
+                    />
+                  ))
+                ) : (
+                  <div className="admin-no-image">No image</div>
+                )}
+              </div>
+
+              <div className="admin-listing-content">
+                <div className="admin-listing-title">
+                  <h3>{listing.title}</h3>
+                  <span className={`admin-status ${listing.status}`}>
+                    {t[listing.status] || listing.status}
+                  </span>
+                </div>
+
+                <div className="admin-listing-meta">
+                  <span>{t.price}: {formatPrice(listing)}</span>
+                  <span>{t.city}: {listing.city || '—'}</span>
+                  <span>
+                    {t.area}: {listing.area_sqm ?? '—'} m²
+                  </span>
+                  <span>
+                    {t.bedrooms}: {listing.bedrooms ?? '—'}
+                  </span>
+                  <span>
+                    {t.bathrooms}: {listing.bathrooms ?? '—'}
+                  </span>
+                </div>
+
+                {listing.description && (
+                  <div className="admin-description">
+                    <strong>{t.description}:</strong>
+                    <p>{listing.description}</p>
+                  </div>
+                )}
+
+                {activeTab === 'pending' && (
+                  <div className="admin-actions">
+                    <button
+                      type="button"
+                      className="admin-approve"
+                      disabled={busyId === listing.id}
+                      onClick={() =>
+                        handleStatusChange(listing.id, 'published')
+                      }
+                    >
+                      {busyId === listing.id ? '...' : t.approve}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="admin-reject"
+                      disabled={busyId === listing.id}
+                      onClick={() =>
+                        handleStatusChange(listing.id, 'rejected')
+                      }
+                    >
+                      {busyId === listing.id ? '...' : t.reject}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default AdminDashboard;
