@@ -1,0 +1,143 @@
+
+.admin-overview {
+  max-width: 1200px;
+  margin: 32px auto 24px;
+  padding: 28px 32px;
+  color: #20242b;
+  background: #f8f7f4;
+  border: 1px solid #e7e2d9;
+  border-radius: 16px;
+}
+
+.admin-overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.admin-overview-header h2 {
+  margin: 8px 0 0;
+  color: #172536;
+  font-size: 25px;
+}
+
+.admin-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-stat-card {
+  position: relative;
+  min-height: 145px;
+  padding: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e9e4dc;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(23, 37, 54, 0.04);
+}
+
+.admin-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 14px;
+  border-radius: 9px;
+  font-size: 19px;
+  background: #f0eee9;
+}
+
+.admin-stat-value {
+  color: #172536;
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-stat-label {
+  margin-top: 7px;
+  color: #737985;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-stat-card.navy {
+  border-top: 3px solid #172536;
+}
+
+.admin-stat-card.gold {
+  border-top: 3px solid #c49a50;
+}
+
+.admin-stat-card.green {
+  border-top: 3px solid #37865b;
+}
+
+.admin-stat-card.red {
+  border-top: 3px solid #b94c4c;
+}
+
+.admin-stat-card.blue {
+  border-top: 3px solid #4e78a8;
+}
+
+.admin-stat-card.purple {
+  border-top: 3px solid #8565a5;
+}
+
+.admin-overview-message,
+.admin-overview-error {
+  padding: 24px;
+  text-align: center;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.admin-overview-message {
+  color: #737985;
+}
+
+.admin-overview-error {
+  color: #a83b3b;
+  background: #fbecec;
+}
+
+@media (max-width: 850px) {
+  .admin-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-overview {
+    margin: 20px 12px;
+    padding: 20px 16px;
+  }
+
+  .admin-overview-header h2 {
+    font-size: 21px;
+  }
+
+  .admin-overview-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .admin-stat-card {
+    min-height: 125px;
+    padding: 15px;
+  }
+
+  .admin-stat-value {
+    font-size: 27px;
+  }
+
+  .admin-stat-label {
+    font-size: 12px;
+  }
+}
