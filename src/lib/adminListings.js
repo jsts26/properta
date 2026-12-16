@@ -55,9 +55,9 @@ export async function updateListingStatus(listingId, status) {
     return { ok: false, code: 'config' };
   }
 
-  if (!['published', 'rejected'].includes(status)) {
-    return { ok: false, code: 'invalid_status' };
-  }
+  if (!['published', 'rejected', 'pending'].includes(status)) {
+  return { ok: false, code: 'invalid_status' };
+}
 
   const updates = {
     status,
