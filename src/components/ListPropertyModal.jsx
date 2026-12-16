@@ -257,7 +257,7 @@ const submit = async (e) => {
           
 <div className="form-row">
   <label className="field">
-    <span className="field-label">عدد الحمامات</span>
+    <span className="field-label"><span className="field-label">{u.bathrooms}</span></
     <input
       type="number"
       min="0"
@@ -267,9 +267,9 @@ const submit = async (e) => {
   </label>
 
   <label className="field">
-    <span className="field-label">الطابق</span>
+    <span className="field-label">{u.floorNumber}</span>
     <select value={form.floorNumber} onChange={set('floorNumber')}>
-      <option value="">اختر الطابق</option>
+      <option value="">{u.selectFloor}</option>
       {Array.from({ length: 31 }, (_, i) => (
         <option key={i} value={i}>{i === 0 ? 'الأرضي' : i}</option>
       ))}
@@ -277,15 +277,15 @@ const submit = async (e) => {
   </label>
 
   <label className="field">
-    <span className="field-label">نوع التدفئة</span>
+    <span className="field-label">{u.heatingType}</span>
     <select value={form.heatingType} onChange={set('heatingType')}>
-      <option value="">اختر التدفئة</option>
-      <option value="central">مركزية</option>
-      <option value="electric">كهرباء</option>
-      <option value="gas">غاز</option>
-      <option value="underfloor">تدفئة أرضية</option>
-      <option value="heat_pump">مضخة حرارية / مكيف</option>
-      <option value="other">أخرى</option>
+      <option value="">{u.selectHeating}</option>
+      <option value="central">{u.central}</option>
+      <option value="electric">{u.electric}</option>
+      <option value="gas">{u.gas}</option>
+      <option value="underfloor">{u.underfloor}</option>
+      <option value="heat_pump">{u.heatPump}</option>
+      <option value="other">{u.other}</option>
     </select>
   </label>
 </div>
