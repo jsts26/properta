@@ -156,12 +156,23 @@ const submit = async (e) => {
   return (
     <Modal title={u.title} onClose={onClose} wide>
       {status === 'saved' ? (
-        <div className="submit-done">
-          <CheckCircle2 size={44} strokeWidth={1.8} />
-          <h3>{u.sentTitle}</h3>
-          <p>{u.sentBody}</p>
-          <button type="button" className="btn btn-gold" onClick={onClose}>{u.close}</button>
-        </div>
+  <div className="submit-done">
+    <CheckCircle2 size={44} strokeWidth={1.8} />
+    <h3>{u.sentTitle}</h3>
+    <p>{u.sentBody}</p>
+
+    {images.length > 0 && photoUploadResult && (
+      <p className={photoUploadResult.ok ? 'form-notice' : 'form-error'}>
+        {photoUploadResult.ok
+          ? u.photoSuccess
+          : u.photoPartial}
+      </p>
+    )}
+
+    <button type="button" className="btn btn-gold" onClick={onClose}>
+      {u.close}
+    </button>
+  </div>
       ) : (
         <form className="form" onSubmit={submit} noValidate>
           {needAuth && (
