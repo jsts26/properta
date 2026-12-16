@@ -139,8 +139,24 @@ function App() {
   };
 
   const handleReset = () => {
-    setFilters({ mode: 'rent', city: 'all', type: 'all', minPrice: '', maxPrice: '' });
-  };
+  setFilters({
+    mode: 'rent',
+    city: 'all',
+    type: 'all',
+    minPrice: '',
+    maxPrice: '',
+    minArea: '',
+    maxArea: '',
+    bedrooms: 'all',
+    bathrooms: 'all',
+    floorNumber: 'all',
+    heatingType: 'all',
+    furnishingStatus: 'all',
+    hasParking: 'all',
+    parkingType: 'all',
+    hasStorage: 'all',
+  });
+};
 
   return (
     <div className="app">
