@@ -219,25 +219,42 @@ const addImages = (e) => {
             {errors.phone && <span className="field-error">{errors.phone}</span>}
           </label>
 
-          <div className="field">
-            <span className="field-label">{u.photos}</span>
-            <button type="button" className="upload-btn" onClick={() => fileRef.current?.click()}>
-              <Upload size={18} strokeWidth={2.2} />
-              {u.addPhotos}
-            </button>
-            <input
-              ref={fileRef}
-              type="file"
-              accept="image/*"
-              multiple
-              hidden
-              onChange={addImages}
-            />
-            {images.length > 0 && (
+          
+<div className="field">
+  <span className="field-label">{u.photos}</span>
+
+  <button type="button" className="upload-btn" onClick={() => fileRef.current?.click()}>
+    <Upload size={18} strokeWidth={2.2} />
+    {u.addPhotos}
+  </button>
+
+  <input
+    ref={fileRef}
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    multiple
+    hidden
+    onChange={addImages}
+  />
+
   {imageError && (
-  <span className="field-error">{imageError}</span>
-)}        
-              <div className="thumbs">
+    <span className="field-error">{imageError}</span>
+  )}
+
+  {images.length > 0 && (
+    <div className="thumbs">
+      {images.map((img, i) => (
+        <div key={i} className="thumb">
+          <img src={img.url} alt={img.name} />
+          <button type="button" onClick={() => removeImage(i)} aria-label="Remove">
+            <X size={14} />
+          </button>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
+
                 {images.map((img, i) => (
                   <div key={i} className="thumb">
                     <img src={img.url} alt={img.name} />
