@@ -243,17 +243,6 @@ const addImages = (e) => {
 
   {images.length > 0 && (
     <div className="thumbs">
-      {images.map((img, i) => (
-        <div key={i} className="thumb">
-          <img src={img.url} alt={img.name} />
-          <button type="button" onClick={() => removeImage(i)} aria-label="Remove">
-            <X size={14} />
-          </button>
-        </div>
-      ))}
-    </div>
-  )}
-</div>
                 {images.map((img, i) => (
                   <div key={i} className="thumb">
                     <img src={img.url} alt={img.name} />
