@@ -9,17 +9,24 @@ const CITY_KEYS = ['skopje', 'ohrid', 'tetovo', 'gostivar'];
 
 export default function ListPropertyModal({ t, lang, onClose }) {
   const u = t.submit;
-  const [form, setForm] = useState({
-    title: '',
-    mode: 'rent',
-    city: 'skopje',
-    type: 'apartment',
-    price: '',
-    area: '',
-    bedrooms: '',
-    description: '',
-    phone: '',
-  });
+ const [form, setForm] = useState({
+  title: '',
+  mode: 'rent',
+  city: 'skopje',
+  type: 'apartment',
+  price: '',
+  area: '',
+  bedrooms: '',
+  bathrooms: '',
+  floorNumber: '',
+  heatingType: '',
+  furnishingStatus: '',
+  hasParking: '',
+  parkingType: '',
+  hasStorage: '',
+  description: '',
+  phone: '',
+});
   const [images, setImages] = useState([]);
   const [imageError, setImageError] = useState('');
   const [photoUploadResult, setPhotoUploadResult] = useState(null);
