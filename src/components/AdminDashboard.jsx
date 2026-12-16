@@ -132,10 +132,14 @@ function AdminDashboard({ lang = 'mk' }) {
     const result = await updateListingStatus(listingId, status);
 
     if (!result.ok) {
-      setError(t.error);
-      setBusyId(null);
-      return;
-    }
+  const errorMessage = result.message
+    ? `${t.error} (${result.message})`
+    : t.error;
+
+  setError(errorMessage);
+  setBusyId(null);
+  return;
+}
 
     setNotice(t.success);
     setBusyId(null);
