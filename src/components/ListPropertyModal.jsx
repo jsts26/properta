@@ -21,6 +21,7 @@ export default function ListPropertyModal({ t, lang, onClose }) {
     phone: '',
   });
   const [images, setImages] = useState([]);
+  const [imageError, setImageError] = useState('');
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | saving | saved | error
   const [errCode, setErrCode] = useState('');
