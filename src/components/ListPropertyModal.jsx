@@ -326,9 +326,9 @@ const submit = async (e) => {
   <label className="field">
     <span className="field-label">{u.hasStorage}</span>
     <select value={form.hasStorage} onChange={set('hasStorage')}>
-      <option value="">اختر</option>
-      <option value="yes">نعم</option>
-      <option value="no">لا</option>
+      <option value="">{u.selectOption}</option>
+      <option value="yes">{u.yes}</option>
+      <option value="no">{u.no}</option>
     </select>
   </label>
 </div>
