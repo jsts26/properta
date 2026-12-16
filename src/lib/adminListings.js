@@ -69,9 +69,16 @@ export async function updateListingStatus(listingId, status) {
     .update(updates)
     .eq('id', listingId);
 
-  if (error) {
-    return { ok: false, code: 'error' };
-  }
+ if (error) {
+  console.error('Admin listing update failed:', error);
+  return {
+    ok: false,
+    code: 'error',
+    message: error.message,
+    details: error.details,
+    hint: error.hint,
+  };
+}
 
   return { ok: true };
 }
