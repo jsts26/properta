@@ -176,3 +176,35 @@ export async function setMainListingImage(listingId, imageId) {
 
   return { ok: true };
 }
+export async function deleteListingImage(listingId, imageId) {
+  if (!supabase) {
+    return { ok: false, code: 'config' };
+  }
+
+  const { data: image, error: fetchError } = await supabase
+    .from('listing_images')
+    .select('id, image_url')
+    .eq('id', imageId)
+    .eq('listing_id', listingId)
+    .maybeSingle();
+
+  if (fetchError) {
+    return { ok: false, code: 'error', message: fetchError.message };
+  }
+
+  if (!image) {
+    return { ok: false, code: 'not_found' };
+  }
+
+  const { error: deleteError } = await supabase
+    .from('listing_images')
+    .delete()
+    .eq('id', imageId)
+    .eq('listing_id', listingId);
+
+  if (deleteError) {
+    return { ok: false, code: 'error', message: deleteError.message };
+  }
+
+  return { ok: true };
+}
