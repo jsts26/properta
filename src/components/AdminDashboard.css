@@ -243,3 +243,66 @@
     height: 210px;
   }
 }
+.admin-edit-form {
+  margin-top: 28px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e7e2d9;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.admin-edit-form h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  color: #172536;
+  font-size: 22px;
+}
+
+.admin-edit-form label {
+  display: block;
+  color: #424b56;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-edit-form input,
+.admin-edit-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d8d0c3;
+  border-radius: 7px;
+  background: #fff;
+  color: #20242b;
+  font: inherit;
+}
+
+.admin-edit-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin-edit-form button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #172536;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-edit-form button[type="button"] {
+  background: #777;
+}
+
+@media (max-width: 700px) {
+  .admin-edit-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}
