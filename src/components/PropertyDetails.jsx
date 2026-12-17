@@ -20,6 +20,10 @@ export default function PropertyDetails({ lang, t, intl }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
+
+useEffect(() => {
+  console.log('Active gallery image:', activeImage + 1);
+}, [activeImage]);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
