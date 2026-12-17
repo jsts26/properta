@@ -369,3 +369,40 @@
 .admin-edit-close:hover {
   background: #e4ddd2 !important;
 }
+.admin-image-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 150px;
+}
+
+.admin-edit-image-preview {
+  width: 150px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.admin-set-main-image {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #b08a4a;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-set-main-image:disabled {
+  background: #4b8062;
+  cursor: default;
+}
+
+.admin-current-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 12px 0 20px;
+}
