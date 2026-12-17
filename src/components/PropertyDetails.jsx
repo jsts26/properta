@@ -20,6 +20,7 @@ export default function PropertyDetails({ lang, t, intl }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     fetchPublishedListingById(id).then((res) => {
@@ -45,6 +46,15 @@ export default function PropertyDetails({ lang, t, intl }) {
     : [];
 
 const mainImage = propertyImages[activeImage];
+  const nextImage = () => {
+  setActiveImage((prev) => (prev + 1) % propertyImages.length);
+};
+
+const prevImage = () => {
+  setActiveImage(
+    (prev) => (prev - 1 + propertyImages.length) % propertyImages.length
+  );
+};
   
   if (error || !listing) {
     return (
@@ -68,11 +78,52 @@ const mainImage = propertyImages[activeImage];
       </button>
 
       <div className="property-details-gallery">
-  <div className="property-details-image">
-    {mainImage && (
-      <img src={mainImage} alt={listing.title} />
-    )}
-  </div>
+  
+<div className="property-details-image">
+  {mainImage && (
+    <img
+      src={mainImage}
+      alt={listing.title}
+      onClick={() => setIsFullscreen(true)}
+    />
+  )}
+
+  {propertyImages.length > 1 && (
+    <>
+      <button
+        type="button"
+        className="gallery-arrow gallery-prev"
+        onClick={prevImage}
+        aria-label="Previous image"
+      >
+        <ChevronLeft size={24} />
+      </button>
+
+      <button
+        type="button"
+        className="gallery-arrow gallery-next"
+        onClick={nextImage}
+        aria-label="Next image"
+      >
+        <ChevronRight size={24} />
+      </button>
+
+      <div className="gallery-counter">
+        {activeImage + 1} / {propertyImages.length}
+      </div>
+    </>
+  )}
+
+  <button
+    type="button"
+    className="gallery-expand"
+    onClick={() => setIsFullscreen(true)}
+    aria-label="View fullscreen"
+  >
+    <Expand size={20} />
+  </button>
+</div>
+
 
   {propertyImages.length > 1 && (
     <div className="property-details-thumbnails">
