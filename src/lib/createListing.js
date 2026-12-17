@@ -26,6 +26,7 @@ export async function createListing({ user, profile, form }) {
     transaction_type: form.mode,
     property_type: form.type,
     city: form.city,
+    phone: form.phone.trim(),
     price_eur: Number(form.price),
     area_sqm: form.area ? Number(form.area) : null,
     bedrooms: form.bedrooms ? Number(form.bedrooms) : null,
