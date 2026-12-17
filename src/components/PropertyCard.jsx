@@ -6,7 +6,9 @@ export default function PropertyCard({ listing, t, intl }) {
     currency: 'EUR',
     maximumFractionDigits: 0,
   });
-
+const openDetails = () => {
+  window.location.href = `/property/${listing.id}`;
+};
   return (
     <article className="prop-card">
       <div className="prop-media">
