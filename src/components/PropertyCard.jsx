@@ -22,7 +22,12 @@ const openDetails = () => {
             {t.card.verified}
           </span>
         )}
-        <button type="button" className="prop-fav" aria-label="Favorite">
+        <button
+  type="button"
+  className="prop-fav"
+  aria-label="Favorite"
+  onClick={(e) => e.stopPropagation()}
+>
           <Heart size={18} />
         </button>
       </div>
