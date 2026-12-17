@@ -175,7 +175,74 @@ const [editForm, setEditForm] = useState({
   setBusyId(null);
   await loadListings();
 };
+const handleEditClick = (listing) => {
+  setEditingListing(listing);
 
+  setEditForm({
+    title: listing.title || '',
+    description: listing.description || '',
+    transaction_type: listing.transaction_type || '',
+    property_type: listing.property_type || '',
+    city: listing.city || '',
+    neighborhood: listing.neighborhood || '',
+    price_eur: listing.price_eur ?? '',
+    price_mkd: listing.price_mkd ?? '',
+    area_sqm: listing.area_sqm ?? '',
+    bedrooms: listing.bedrooms ?? '',
+    bathrooms: listing.bathrooms ?? '',
+  });
+
+  setNotice('');
+  setError('');
+};
+  const handleSaveEdit = async (e) => {
+  e.preventDefault();
+
+  if (!editingListing) return;
+
+  const numericFields = [
+    'price_eur',
+    'price_mkd',
+    'area_sqm',
+    'bedrooms',
+    'bathrooms',
+  ];
+
+  const updates = { ...editForm };
+
+  for (const field of numericFields) {
+    if (updates[field] === '') {
+      updates[field] = null;
+    } else {
+      const value = Number(updates[field]);
+
+      if (!Number.isFinite(value)) {
+        setError('Please enter valid numeric values.');
+        return;
+      }
+
+      updates[field] = value;
+    }
+  }
+
+  setBusyId(editingListing.id);
+  setError('');
+  setNotice('');
+
+  const result = await updateListing(editingListing.id, updates);
+
+  if (!result.ok) {
+    setError(result.message || t.error);
+    setBusyId(null);
+    return;
+  }
+
+  setEditingListing(null);
+  setNotice('Listing updated successfully.');
+  setBusyId(null);
+
+  await loadListings();
+};
   const formatPrice = (listing) => {
     const price = listing.price_eur;
     if (price == null) return '—';
@@ -277,7 +344,17 @@ const [editForm, setEditForm] = useState({
                 )}
 
                
-{(activeTab === 'pending' || activeTab === 'rejected') && (
+<div className="admin-actions">
+  <button
+    type="button"
+    className="admin-edit"
+    disabled={busyId === listing.id}
+    onClick={() => handleEditClick(listing)}
+  >
+    Edit
+  </button>
+</div>
+  {(activeTab === 'pending' || activeTab === 'rejected') && (
   <div className="admin-actions">
     {activeTab === 'pending' && (
       <>
