@@ -8,6 +8,7 @@ export default function PropertyDetails({ lang, t, intl }) {
   const [listing, setListing] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [activeImage, setActiveImage] = useState(0);
 
   useEffect(() => {
     fetchPublishedListingById(id).then((res) => {
