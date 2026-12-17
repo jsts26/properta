@@ -45,10 +45,10 @@ const addImages = (e) => {
 
   setImageError('');
 
-  const remaining = 4 - images.length;
+  const remaining = 10 - images.length;
 
   if (remaining <= 0) {
-    setImageError('Maximum 4 images allowed.');
+    setImageError('Maximum 10 images allowed.');
     return;
   }
 
@@ -56,7 +56,7 @@ const addImages = (e) => {
   const files = selectedFiles.slice(0, remaining);
 
   if (selectedFiles.length > remaining) {
-    setImageError('Maximum 4 images allowed.');
+    setImageError('Maximum 10 images allowed.');
   }
 
   files.forEach((file) => {
@@ -74,7 +74,7 @@ const addImages = (e) => {
 
     reader.onload = () => {
       setImages((prev) => {
-        if (prev.length >= 4) return prev;
+        if (prev.length >= 10) return prev;
 
         return [
           ...prev,
