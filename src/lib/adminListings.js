@@ -136,3 +136,43 @@ export async function updateListing(listingId, updates) {
 
   return { ok: true };
 }
+export async function setMainListingImage(listingId, imageId) {
+  if (!supabase) {
+    return { ok: false, code: 'config' };
+  }
+
+  const { data: images, error: fetchError } = await supabase
+    .from('listing_images')
+    .select('id, sort_order')
+    .eq('listing_id', listingId)
+    .order('sort_order', { ascending: true });
+
+  if (fetchError) {
+    return { ok: false, code: 'error', message: fetchError.message };
+  }
+
+  const selectedImage = images.find((image) => image.id === imageId);
+
+  if (!selectedImage) {
+    return { ok: false, code: 'invalid_image' };
+  }
+
+  const reorderedImages = [
+    selectedImage,
+    ...images.filter((image) => image.id !== imageId),
+  ];
+
+  for (let index = 0; index < reorderedImages.length; index++) {
+    const { error } = await supabase
+      .from('listing_images')
+      .update({ sort_order: index })
+      .eq('id', reorderedImages[index].id)
+      .eq('listing_id', listingId);
+
+    if (error) {
+      return { ok: false, code: 'error', message: error.message };
+    }
+  }
+
+  return { ok: true };
+}
