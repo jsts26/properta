@@ -10,7 +10,7 @@ const openDetails = () => {
   window.location.href = `/property/${listing.id}`;
 };
   return (
-    <article className="prop-card">
+    <article className="prop-card" onClick={openDetails}>
       <div className="prop-media">
         <img src={listing.image} alt={t.types[listing.type]} loading="lazy" />
         <span className={`prop-badge ${listing.mode}`}>
