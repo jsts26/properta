@@ -1,5 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, BedDouble, Bath, Maximize, MapPin, BadgeCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  BedDouble,
+  Bath,
+  Maximize,
+  MapPin,
+  BadgeCheck,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  X
+} from 'lucide-react';
 import { fetchPublishedListingById } from '../lib/listings';
 
 export default function PropertyDetails({ lang, t, intl }) {
