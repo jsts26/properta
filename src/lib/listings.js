@@ -33,6 +33,7 @@ function mapListing(row) {
     hasStorage: row.has_storage,
     verified: row.is_verified,
     image: images[0]?.image_url || PLACEHOLDER_IMAGE,
+images: images.map((img) => img.image_url),
     title: row.title,
   };
 }
