@@ -5,6 +5,7 @@ import {
   updateListingStatus,
   updateListing,
 } from '../lib/adminListings';
+import { uploadListingImages } from '../lib/createListing';
 import './AdminDashboard.css';
 
 const TABS = ['pending', 'published', 'rejected'];
@@ -529,7 +530,37 @@ const handleEditClick = (listing) => {
             }
           />
 
-          <button type="submit" disabled={busyId === editingListing.id}>
+        
+          <label>Current Property Images</label>
+
+          <div className="admin-current-images">
+            {(editingListing.listing_images || []).map((image) => (
+              <img
+                key={image.id}
+                src={image.image_url}
+                alt="Property"
+                className="admin-edit-image-preview"
+              />
+            ))}
+          </div>
+
+          <label>Add New Images</label>
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={(e) =>
+              setNewEditImages(Array.from(e.target.files || []))
+            }
+          />
+
+          {newEditImages.length > 0 && (
+            <p>
+              {newEditImages.length} new image(s) selected
+            </p>
+          )}
+
+            <button type="submit" disabled={busyId === editingListing.id}>
             {busyId === editingListing.id ? 'Saving...' : 'Save Changes'}
           </button>
 
