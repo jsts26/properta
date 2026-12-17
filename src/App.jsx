@@ -22,6 +22,10 @@ function getInitialLang() {
 }
 
 function App() {
+  const path = window.location.pathname;
+  const propertyId = path.startsWith('/property/')
+    ? path.split('/').pop()
+    : null;
   const [lang, setLang] = useState(getInitialLang);
   const [modal, setModal] = useState(null); // null | 'signin' | 'post'
   const [session, setSession] = useState(null);
