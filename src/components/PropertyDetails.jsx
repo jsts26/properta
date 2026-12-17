@@ -27,7 +27,14 @@ export default function PropertyDetails({ lang, t, intl }) {
   if (loading) {
     return <div className="property-details-message">Loading property...</div>;
   }
+  const propertyImages = listing?.images?.length
+  ? listing.images
+  : listing?.image
+    ? [listing.image]
+    : [];
 
+const mainImage = propertyImages[activeImage];
+  
   if (error || !listing) {
     return (
       <div className="property-details-message">
