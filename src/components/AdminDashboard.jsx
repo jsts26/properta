@@ -399,7 +399,117 @@ const handleEditClick = (listing) => {
               </div>
             </article>
           ))}
-        </div>
+                </div>
+      )}
+
+      {editingListing && (
+        <form className="admin-edit-form" onSubmit={handleSaveEdit}>
+          <h3>Edit Listing</h3>
+
+          <label>Title</label>
+          <input
+            value={editForm.title}
+            onChange={(e) =>
+              setEditForm({ ...editForm, title: e.target.value })
+            }
+          />
+
+          <label>Description</label>
+          <textarea
+            value={editForm.description}
+            onChange={(e) =>
+              setEditForm({ ...editForm, description: e.target.value })
+            }
+          />
+
+          <label>Transaction Type</label>
+          <input
+            value={editForm.transaction_type}
+            onChange={(e) =>
+              setEditForm({ ...editForm, transaction_type: e.target.value })
+            }
+          />
+
+          <label>Property Type</label>
+          <input
+            value={editForm.property_type}
+            onChange={(e) =>
+              setEditForm({ ...editForm, property_type: e.target.value })
+            }
+          />
+
+          <label>City</label>
+          <input
+            value={editForm.city}
+            onChange={(e) =>
+              setEditForm({ ...editForm, city: e.target.value })
+            }
+          />
+
+          <label>Neighborhood</label>
+          <input
+            value={editForm.neighborhood}
+            onChange={(e) =>
+              setEditForm({ ...editForm, neighborhood: e.target.value })
+            }
+          />
+
+          <label>Price EUR</label>
+          <input
+            type="number"
+            value={editForm.price_eur}
+            onChange={(e) =>
+              setEditForm({ ...editForm, price_eur: e.target.value })
+            }
+          />
+
+          <label>Price MKD</label>
+          <input
+            type="number"
+            value={editForm.price_mkd}
+            onChange={(e) =>
+              setEditForm({ ...editForm, price_mkd: e.target.value })
+            }
+          />
+
+          <label>Area (sqm)</label>
+          <input
+            type="number"
+            value={editForm.area_sqm}
+            onChange={(e) =>
+              setEditForm({ ...editForm, area_sqm: e.target.value })
+            }
+          />
+
+          <label>Bedrooms</label>
+          <input
+            type="number"
+            value={editForm.bedrooms}
+            onChange={(e) =>
+              setEditForm({ ...editForm, bedrooms: e.target.value })
+            }
+          />
+
+          <label>Bathrooms</label>
+          <input
+            type="number"
+            value={editForm.bathrooms}
+            onChange={(e) =>
+              setEditForm({ ...editForm, bathrooms: e.target.value })
+            }
+          />
+
+          <button type="submit" disabled={busyId === editingListing.id}>
+            {busyId === editingListing.id ? 'Saving...' : 'Save Changes'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setEditingListing(null)}
+          >
+            Cancel
+          </button>
+        </form>
       )}
     </section>
     </>
