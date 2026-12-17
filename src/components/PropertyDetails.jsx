@@ -225,35 +225,39 @@ const prevImage = () => {
             <X size={28} />
           </button>
 
-          {propertyImages.length > 1 && (
-            <>
-              <button
-                type="button"
-                className="gallery-arrow gallery-prev"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  prevImage();
-                }}
-              >
-                <ChevronLeft size={30} />
-              </button>
+          
+{propertyImages.length > 1 && (
+  <>
+    <button
+      type="button"
+      className="gallery-arrow gallery-prev"
+      onClick={(e) => {
+        e.stopPropagation();
+        prevImage();
+      }}
+      aria-label="Previous image"
+    >
+      <ChevronLeft size={30} />
+    </button>
 
-              <button
-                type="button"
-                className="gallery-arrow gallery-next"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  nextImage();
-                }}
-              >
-                <ChevronRight size={30} />
-              </button>
+    <button
+      type="button"
+      className="gallery-arrow gallery-next"
+      onClick={(e) => {
+        e.stopPropagation();
+        nextImage();
+      }}
+      aria-label="Next image"
+    >
+      <ChevronRight size={30} />
+    </button>
+  </>
+)}
 
-              <div className="gallery-counter">
-                {activeImage + 1} / {propertyImages.length}
-              </div>
-            </>
-          )}
+<div className="gallery-counter">
+  {activeImage + 1} / {propertyImages.length}
+</div>
+
 
           <img
             src={mainImage}
