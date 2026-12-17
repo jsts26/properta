@@ -199,7 +199,8 @@ const handleEditClick = (listing) => {
   setNotice('');
   setError('');
 };
-  const handleSaveEdit = async (e) => {
+
+const handleSaveEdit = async (e) => {
   e.preventDefault();
 
   if (!editingListing) return;
@@ -241,20 +242,42 @@ const handleEditClick = (listing) => {
     return;
   }
 
+  if (newEditImages.length > 0) {
+    const imageResult = await uploadListingImages(
+      editingListing.id,
+      newEditImages
+    );
+
+    if (!imageResult.ok) {
+      setError(
+        lang === 'ar'
+          ? 'تم تحديث بيانات العقار، لكن فشل رفع الصور الجديدة.'
+          : 'Listing details updated, but uploading new images failed.'
+      );
+      setBusyId(null);
+      await loadListings();
+      return;
+    }
+  }
+
   setEditingListing(null);
+  setNewEditImages([]);
+
   setNotice(
-  lang === 'ar'
-    ? 'تم تحديث العقار بنجاح.'
-    : lang === 'mk'
-    ? 'Огласот е успешно ажуриран.'
-    : lang === 'sq'
-    ? 'Njoftimi u përditësua me sukses.'
-    : 'Listing updated successfully.'
-);
+    lang === 'ar'
+      ? 'تم تحديث العقار والصور بنجاح.'
+      : lang === 'mk'
+      ? 'Огласот и сликите се успешно ажурирани.'
+      : lang === 'sq'
+      ? 'Njoftimi dhe fotografitë u përditësuan me sukses.'
+      : 'Listing and images updated successfully.'
+  );
+
   setBusyId(null);
 
   await loadListings();
 };
+
   const formatPrice = (listing) => {
     const price = listing.price_eur;
     if (price == null) return '—';
