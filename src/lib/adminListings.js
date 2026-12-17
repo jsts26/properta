@@ -176,6 +176,7 @@ export async function setMainListingImage(listingId, imageId) {
 
   return { ok: true };
 }
+
 export async function deleteListingImage(listingId, imageId) {
   if (!supabase) {
     return { ok: false, code: 'config' };
@@ -196,6 +197,37 @@ export async function deleteListingImage(listingId, imageId) {
     return { ok: false, code: 'not_found' };
   }
 
+  // Extract the original file path from the Supabase image URL
+  const imageUrl = image.image_url;
+  const storageMarker = '/storage/v1/object/public/listing-images/';
+  const markerIndex = imageUrl.indexOf(storageMarker);
+
+  if (markerIndex === -1) {
+    return {
+      ok: false,
+      code: 'invalid_storage_path',
+      message: 'Could not identify the storage file path.',
+    };
+  }
+
+  const storagePath = imageUrl.substring(
+    markerIndex + storageMarker.length
+  );
+
+  // Delete the original image from Supabase Storage
+  const { error: storageError } = await supabase.storage
+    .from('listing-images')
+    .remove([storagePath]);
+
+  if (storageError) {
+    return {
+      ok: false,
+      code: 'storage_error',
+      message: storageError.message,
+    };
+  }
+
+  // Delete the image record from the database
   const { error: deleteError } = await supabase
     .from('listing_images')
     .delete()
