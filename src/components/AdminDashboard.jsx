@@ -411,7 +411,10 @@ const handleEditClick = (listing) => {
       )}
 
       {editingListing && (
-  <div className="admin-modal-overlay">
+  <div
+  className="admin-modal-overlay"
+  onClick={() => setEditingListing(null)}
+>
     <form className="admin-edit-form admin-edit-modal" onSubmit={handleSaveEdit}>
   <div className="admin-edit-header">
     <h3>Edit Listing</h3>
