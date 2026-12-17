@@ -90,10 +90,13 @@ export async function uploadListingImages(listingId, images) {
   const uploadedPaths = [];
   const imageRows = [];
 
-  for (const [index, image] of images.entries()) {
-    if (!image.file) continue;
+  
+for (const [index, image] of images.entries()) {
+    const file = image.file || image;
 
-    const safeName = image.file.name
+    if (!file || !file.name) continue;
+
+    const safeName = file.name
       .toLowerCase()
       .replace(/[^a-z0-9._-]/g, '-');
 
@@ -101,10 +104,11 @@ export async function uploadListingImages(listingId, images) {
 
     const { error: uploadError } = await supabase.storage
       .from('listing-images')
-      .upload(path, image.file, {
-        contentType: image.file.type,
+      .upload(path, file, {
+        contentType: file.type,
         upsert: false,
       });
+
 
     if (uploadError) continue;
 
