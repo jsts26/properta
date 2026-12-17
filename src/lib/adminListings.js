@@ -177,11 +177,13 @@ export async function setMainListingImage(listingId, imageId) {
   return { ok: true };
 }
 
+
 export async function deleteListingImage(listingId, imageId) {
   if (!supabase) {
     return { ok: false, code: 'config' };
   }
 
+  // 1. Get the image record
   const { data: image, error: fetchError } = await supabase
     .from('listing_images')
     .select('id, image_url')
@@ -190,17 +192,20 @@ export async function deleteListingImage(listingId, imageId) {
     .maybeSingle();
 
   if (fetchError) {
-    return { ok: false, code: 'error', message: fetchError.message };
+    return {
+      ok: false,
+      code: 'fetch_error',
+      message: fetchError.message,
+    };
   }
 
   if (!image) {
     return { ok: false, code: 'not_found' };
   }
 
-  // Extract the original file path from the Supabase image URL
-  const imageUrl = image.image_url;
+  // 2. Extract the Storage path
   const storageMarker = '/storage/v1/object/public/listing-images/';
-  const markerIndex = imageUrl.indexOf(storageMarker);
+  const markerIndex = image.image_url.indexOf(storageMarker);
 
   if (markerIndex === -1) {
     return {
@@ -210,12 +215,12 @@ export async function deleteListingImage(listingId, imageId) {
     };
   }
 
-  const storagePath = imageUrl.substring(
-    markerIndex + storageMarker.length
+  const storagePath = decodeURIComponent(
+    image.image_url.substring(markerIndex + storageMarker.length)
   );
 
-  // Delete the original image from Supabase Storage
-  const { error: storageError } = await supabase.storage
+  // 3. Delete the original file from Storage
+  const { data: removedFiles, error: storageError } = await supabase.storage
     .from('listing-images')
     .remove([storagePath]);
 
@@ -227,7 +232,15 @@ export async function deleteListingImage(listingId, imageId) {
     };
   }
 
-  // Delete the image record from the database
+  if (!removedFiles || removedFiles.length === 0) {
+    return {
+      ok: false,
+      code: 'storage_file_not_removed',
+      message: 'Storage did not confirm file deletion.',
+    };
+  }
+
+  // 4. Delete the database record
   const { error: deleteError } = await supabase
     .from('listing_images')
     .delete()
@@ -235,7 +248,11 @@ export async function deleteListingImage(listingId, imageId) {
     .eq('listing_id', listingId);
 
   if (deleteError) {
-    return { ok: false, code: 'error', message: deleteError.message };
+    return {
+      ok: false,
+      code: 'database_error',
+      message: deleteError.message,
+    };
   }
 
   return { ok: true };
