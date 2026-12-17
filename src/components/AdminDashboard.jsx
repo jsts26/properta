@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   fetchAdminListings,
   updateListingStatus,
+  updateListing,
 } from '../lib/adminListings';
 import './AdminDashboard.css';
 
