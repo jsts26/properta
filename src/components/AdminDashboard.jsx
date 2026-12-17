@@ -5,6 +5,7 @@ import {
   updateListingStatus,
   updateListing,
   setMainListingImage,
+  deleteListingImage,
 } from '../lib/adminListings';
 import { uploadListingImages } from '../lib/createListing';
 import './AdminDashboard.css';
