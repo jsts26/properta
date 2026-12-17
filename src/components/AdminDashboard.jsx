@@ -113,7 +113,21 @@ function AdminDashboard({ lang = 'mk' }) {
   const [error, setError] = useState('');
   const [busyId, setBusyId] = useState(null);
   const [notice, setNotice] = useState('');
+  const [editingListing, setEditingListing] = useState(null);
 
+const [editForm, setEditForm] = useState({
+  title: '',
+  description: '',
+  transaction_type: '',
+  property_type: '',
+  city: '',
+  neighborhood: '',
+  price_eur: '',
+  price_mkd: '',
+  area_sqm: '',
+  bedrooms: '',
+  bathrooms: '',
+});
   const loadListings = useCallback(async () => {
     setLoading(true);
     setError('');
