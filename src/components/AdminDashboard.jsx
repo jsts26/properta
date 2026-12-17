@@ -559,60 +559,110 @@ const handleSaveEdit = async (e) => {
           <label>Current Property Images</label>
 
           
-          <div className="admin-current-images">
-            {(editingListing.listing_images || []).map((image, index) => (
-              <div key={image.id} className="admin-image-item">
-                <img
-                  src={image.image_url}
-                  alt="Property"
-                  className="admin-edit-image-preview"
-                />
+          
+<div className="admin-current-images">
+  {(editingListing.listing_images || []).map((image, index) => (
+    <div key={image.id} className="admin-image-item">
+      <img
+        src={image.image_url}
+        alt="Property"
+        className="admin-edit-image-preview"
+      />
 
-                <button
-                  type="button"
-                  className="admin-set-main-image"
-                  disabled={busyId === editingListing.id || index === 0}
-                  onClick={async () => {
-                    setBusyId(editingListing.id);
+      <button
+        type="button"
+        className="admin-set-main-image"
+        disabled={busyId === editingListing.id || index === 0}
+        onClick={async () => {
+          setBusyId(editingListing.id);
 
-                    const result = await setMainListingImage(
-                      editingListing.id,
-                      image.id
-                    );
+          const result = await setMainListingImage(
+            editingListing.id,
+            image.id
+          );
 
-                    if (result.ok) {
-                      await loadListings();
+          if (result.ok) {
+            await loadListings();
 
-                      setEditingListing((current) => ({
-                        ...current,
-                        listing_images: [
-                          image,
-                          ...current.listing_images.filter(
-                            (item) => item.id !== image.id
-                          ),
-                        ].map((item, position) => ({
-                          ...item,
-                          sort_order: position,
-                        })),
-                      }));
+            setEditingListing((current) => ({
+              ...current,
+              listing_images: [
+                image,
+                ...current.listing_images.filter(
+                  (item) => item.id !== image.id
+                ),
+              ].map((item, position) => ({
+                ...item,
+                sort_order: position,
+              })),
+            }));
 
-                      setNotice(
-                        lang === 'ar'
-                          ? 'تم تعيين الصورة الرئيسية بنجاح.'
-                          : 'Main image updated successfully.'
-                      );
-                    } else {
-                      setError(result.message || t.error);
-                    }
+            setNotice(
+              lang === 'ar'
+                ? 'تم تعيين الصورة الرئيسية بنجاح.'
+                : 'Main image updated successfully.'
+            );
+          } else {
+            setError(result.message || t.error);
+          }
 
-                    setBusyId(null);
-                  }}
-                >
-                  {index === 0 ? 'Main Image' : 'Set as Main'}
-                </button>
-              </div>
-            ))}
-          </div>
+          setBusyId(null);
+        }}
+      >
+        {index === 0 ? 'Main Image' : 'Set as Main'}
+      </button>
+
+      <button
+        type="button"
+        className="admin-delete-image"
+        disabled={busyId === editingListing.id}
+        onClick={async () => {
+          const confirmed = window.confirm(
+            lang === 'ar'
+              ? 'هل أنت متأكد من حذف هذه الصورة؟'
+              : 'Are you sure you want to delete this image?'
+          );
+
+          if (!confirmed) return;
+
+          setBusyId(editingListing.id);
+
+          const result = await deleteListingImage(
+            editingListing.id,
+            image.id
+          );
+
+          if (result.ok) {
+            setEditingListing((current) => ({
+              ...current,
+              listing_images: current.listing_images
+                .filter((item) => item.id !== image.id)
+                .map((item, position) => ({
+                  ...item,
+                  sort_order: position,
+                })),
+            }));
+
+            await loadListings();
+
+            setNotice(
+              lang === 'ar'
+                ? 'تم حذف الصورة بنجاح.'
+                : 'Image deleted successfully.'
+            );
+          } else {
+            setError(result.message || t.error);
+          }
+
+          setBusyId(null);
+        }}
+      >
+        Delete Image
+      </button>
+    </div>
+  ))}
+</div>
+
 
 
           <label>Add New Images</label>
