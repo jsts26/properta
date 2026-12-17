@@ -621,3 +621,65 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .nav-actions .btn-ghost { display: none; }
   .mode-btn { padding: 8px 14px; font-size: 0.85rem; }
 }
+
+/* ---------- Property Details Gallery ---------- */
+
+.property-details-gallery {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.property-details-image {
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f3f3f3;
+}
+
+.property-details-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.property-details-thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.property-details-thumbnail {
+  flex: 0 0 100px;
+  height: 75px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f3f3f3;
+}
+
+.property-details-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.property-details-thumbnail.active {
+  border-color: #b89b5e;
+}
+
+@media (max-width: 640px) {
+  .property-details-image {
+    height: 280px;
+  }
+
+  .property-details-thumbnail {
+    flex-basis: 75px;
+    height: 60px;
+  }
+}
