@@ -116,6 +116,7 @@ function AdminDashboard({ lang = 'mk' }) {
   const [editingListing, setEditingListing] = useState(null);
 
 const [editForm, setEditForm] = useState({
+  const [newEditImages, setNewEditImages] = useState([]);
   title: '',
   description: '',
   transaction_type: '',
@@ -177,6 +178,7 @@ const [editForm, setEditForm] = useState({
 };
 const handleEditClick = (listing) => {
   setEditingListing(listing);
+  setNewEditImages([]);
 
   setEditForm({
     title: listing.title || '',
