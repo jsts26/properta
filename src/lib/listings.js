@@ -66,4 +66,31 @@ export async function fetchPublishedListings() {
   } catch {
     return { ok: false, code: 'error', listings: [] };
   }
+}export async function fetchPublishedListingById(id) {
+  if (!isConfigured || !supabase) {
+    return { ok: false, code: 'config', listing: null };
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('listings')
+      .select(
+        `id, title, transaction_type, property_type, city, neighborhood,
+         price_eur, area_sqm, bedrooms, bathrooms, floor_number,
+         heating_type, furnishing_status, has_parking, parking_type,
+         has_storage, is_verified,
+         listing_images ( image_url, sort_order )`
+      )
+      .eq('id', id)
+      .eq('status', 'published')
+      .maybeSingle();
+
+    if (error || !data) {
+      return { ok: false, code: 'error', listing: null };
+    }
+
+    return { ok: true, listing: mapListing(data) };
+  } catch {
+    return { ok: false, code: 'error', listing: null };
+  }
 }
