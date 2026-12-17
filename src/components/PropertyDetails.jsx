@@ -56,9 +56,30 @@ const mainImage = propertyImages[activeImage];
         Back to listings
       </button>
 
-      <div className="property-details-image">
-        <img src={listing.image} alt={listing.title} />
-      </div>
+      <div className="property-details-gallery">
+  <div className="property-details-image">
+    {mainImage && (
+      <img src={mainImage} alt={listing.title} />
+    )}
+  </div>
+
+  {propertyImages.length > 1 && (
+    <div className="property-details-thumbnails">
+      {propertyImages.map((image, index) => (
+        <button
+          key={index}
+          type="button"
+          className={`property-details-thumbnail ${
+            activeImage === index ? 'active' : ''
+          }`}
+          onClick={() => setActiveImage(index)}
+        >
+          <img src={image} alt={`${listing.title} ${index + 1}`} />
+        </button>
+      ))}
+    </div>
+  )}
+</div>
 
       <div className="property-details-content">
         <p className="property-details-location">
