@@ -1,3 +1,4 @@
+import PropertyDetails from './components/PropertyDetails';
 import AdminDashboard from './components/AdminDashboard';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Navbar from './components/Navbar';
