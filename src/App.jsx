@@ -163,7 +163,17 @@ function App() {
   });
 };
 
+  if (propertyId) {
   return (
+    <PropertyDetails
+      lang={lang}
+      t={t}
+      intl={intl}
+    />
+  );
+}
+
+return (
     <div className="app">
       <Navbar
         t={t}
