@@ -238,7 +238,15 @@ const handleEditClick = (listing) => {
   }
 
   setEditingListing(null);
-  setNotice('Listing updated successfully.');
+  setNotice(
+  lang === 'ar'
+    ? 'تم تحديث العقار بنجاح.'
+    : lang === 'mk'
+    ? 'Огласот е успешно ажуриран.'
+    : lang === 'sq'
+    ? 'Njoftimi u përditësua me sukses.'
+    : 'Listing updated successfully.'
+);
   setBusyId(null);
 
   await loadListings();
