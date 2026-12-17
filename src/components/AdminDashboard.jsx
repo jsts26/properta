@@ -4,6 +4,7 @@ import {
   fetchAdminListings,
   updateListingStatus,
   updateListing,
+  setMainListingImage,
 } from '../lib/adminListings';
 import { uploadListingImages } from '../lib/createListing';
 import './AdminDashboard.css';
