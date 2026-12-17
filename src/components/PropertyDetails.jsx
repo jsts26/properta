@@ -210,6 +210,58 @@ const prevImage = () => {
           <p>Storage: {listing.hasStorage ? 'Yes' : 'No'}</p>
         </div>
       </div>
+   
+      {isFullscreen && mainImage && (
+        <div
+          className="gallery-fullscreen"
+          onClick={() => setIsFullscreen(false)}
+        >
+          <button
+            type="button"
+            className="gallery-close"
+            onClick={() => setIsFullscreen(false)}
+            aria-label="Close fullscreen"
+          >
+            <X size={28} />
+          </button>
+
+          {propertyImages.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="gallery-arrow gallery-prev"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  prevImage();
+                }}
+              >
+                <ChevronLeft size={30} />
+              </button>
+
+              <button
+                type="button"
+                className="gallery-arrow gallery-next"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  nextImage();
+                }}
+              >
+                <ChevronRight size={30} />
+              </button>
+
+              <div className="gallery-counter">
+                {activeImage + 1} / {propertyImages.length}
+              </div>
+            </>
+          )}
+
+          <img
+            src={mainImage}
+            alt={listing.title}
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </main>
   );
 }
