@@ -411,7 +411,8 @@ const handleEditClick = (listing) => {
       )}
 
       {editingListing && (
-        <form className="admin-edit-form" onSubmit={handleSaveEdit}>
+  <div className="admin-modal-overlay">
+    <form className="admin-edit-form admin-edit-modal" onSubmit={handleSaveEdit}>
           <h3>Edit Listing</h3>
 
           <label>Title</label>
@@ -517,8 +518,9 @@ const handleEditClick = (listing) => {
           >
             Cancel
           </button>
-        </form>
-      )}
+                </form>
+  </div>
+)}
     </section>
     </>
   );
