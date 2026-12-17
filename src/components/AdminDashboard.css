@@ -306,3 +306,35 @@
     padding: 18px;
   }
 }
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.admin-edit-modal {
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 700px) {
+  .admin-modal-overlay {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .admin-edit-modal {
+    max-height: 95vh;
+  }
+}
