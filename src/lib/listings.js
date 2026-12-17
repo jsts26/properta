@@ -21,6 +21,7 @@ function mapListing(row) {
       ? `${row.neighborhood}, ${row.city}`
       : row.city,
     place: city,
+    phone: row.phone,
     price: Number(row.price_eur),
     area: row.area_sqm != null ? Number(row.area_sqm) : null,
     rooms: row.bedrooms,
