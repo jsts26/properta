@@ -2,7 +2,8 @@
   
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
   const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  
+  console.log('Supabase URL loaded:', !!supabaseUrl);
+  console.log('Supabase key loaded:', !!supabasePublishableKey);
   function createSafeClient() {
     if (!supabaseUrl || !supabasePublishableKey) return null;
     try {
