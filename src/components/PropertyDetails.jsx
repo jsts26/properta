@@ -197,6 +197,14 @@ const prevImage = () => {
             <p>Floor: {listing.floorNumber}</p>
           )}
 
+          {listing.phone && (
+  <p>
+    Phone:{' '}
+    <a href={`tel:${listing.phone}`}>
+      {listing.phone}
+    </a>
+  </p>
+)}
           {listing.heatingType && (
             <p>Heating: {listing.heatingType}</p>
           )}
