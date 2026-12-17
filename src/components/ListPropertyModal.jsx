@@ -98,7 +98,7 @@ const addImages = (e) => {
     if (!form.title.trim() || form.title.trim().length < 5) errs.title = u.errTitle;
     if (!form.price || Number(form.price) <= 0) errs.price = u.errPrice;
     if (!form.area || Number(form.area) <= 0) errs.area = u.errArea;
-    if (!form.description.trim() || form.description.trim().length < 20) errs.description = u.errDesc;
+    if (!form.description.trim()) errs.description = u.errDesc;
     if (!/^[+0-9 ()-]{6,}$/.test(form.phone.trim())) errs.phone = u.errPhone;
     return errs;
   };
