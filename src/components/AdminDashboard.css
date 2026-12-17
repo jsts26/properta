@@ -213,6 +213,10 @@
   background: #a83b3b;
 }
 
+.admin-edit {
+  background: #b08a4a;
+}
+
 .admin-actions button:hover {
   filter: brightness(1.08);
 }
