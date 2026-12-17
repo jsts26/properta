@@ -116,7 +116,6 @@ function AdminDashboard({ lang = 'mk' }) {
   const [editingListing, setEditingListing] = useState(null);
 
 const [editForm, setEditForm] = useState({
-  const [newEditImages, setNewEditImages] = useState([]);
   title: '',
   description: '',
   transaction_type: '',
@@ -129,6 +128,8 @@ const [editForm, setEditForm] = useState({
   bedrooms: '',
   bathrooms: '',
 });
+
+    const [newEditImages, setNewEditImages] = useState([]);
   const loadListings = useCallback(async () => {
     setLoading(true);
     setError('');
