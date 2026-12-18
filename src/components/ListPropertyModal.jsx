@@ -276,7 +276,6 @@ const submit = async (e) => {
     </select>
   </label>
 
- <label className="field">
 <div className="field">
   <span className="field-label">{u.heatingType}</span>
 
