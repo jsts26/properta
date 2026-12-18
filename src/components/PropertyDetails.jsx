@@ -199,12 +199,37 @@ const prevImage = () => {
           )}
 
           {listing.phone && (
-  <p>
-    Phone:{' '}
-    <a href={`tel:${listing.phone}`}>
-      {listing.phone}
-    </a>
-  </p>
+  <div className="phone-contact">
+    <button
+      type="button"
+      className="phone-contact-button"
+      onClick={() => setShowContactOptions(!showContactOptions)}
+    >
+      Phone: {listing.phone}
+    </button>
+
+    {showContactOptions && (
+      <div className="phone-contact-options">
+        <a href={`tel:${listing.phone}`}>
+          Call
+        </a>
+
+        <a
+          href={`https://wa.me/${listing.phone.replace(/\D/g, '')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+
+        <a
+          href={`viber://chat?number=${encodeURIComponent(listing.phone)}`}
+        >
+          Viber
+        </a>
+      </div>
+    )}
+  </div>
 )}
           {listing.heatingType && (
             <p>Heating: {listing.heatingType}</p>
