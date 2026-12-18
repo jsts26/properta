@@ -196,7 +196,28 @@ const handleEditClick = (listing) => {
     area_sqm: listing.area_sqm ?? '',
     bedrooms: listing.bedrooms ?? '',
     bathrooms: listing.bathrooms ?? '',
+
+    floorNumber: listing.floor_number ?? '',
+    heatingType: listing.heating_type || '',
+    furnishingStatus: listing.furnishing_status || '',
+    hasParking:
+      listing.has_parking === true
+        ? 'yes'
+        : listing.has_parking === false
+          ? 'no'
+          : '',
+    parkingType: listing.parking_type || '',
+    hasStorage:
+      listing.has_storage === true
+        ? 'yes'
+        : listing.has_storage === false
+          ? 'no'
+          : '',
   });
+
+  setNotice('');
+  setError('');
+};
 
   setNotice('');
   setError('');
