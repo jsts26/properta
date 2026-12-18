@@ -181,6 +181,7 @@ const [editForm, setEditForm] = useState({
   await loadListings();
 };
   
+
 const handleEditClick = (listing) => {
   setEditingListing(listing);
   setNewEditImages([]);
@@ -197,7 +198,6 @@ const handleEditClick = (listing) => {
     area_sqm: listing.area_sqm ?? '',
     bedrooms: listing.bedrooms ?? '',
     bathrooms: listing.bathrooms ?? '',
-
     floorNumber: listing.floor_number ?? '',
     heatingType: listing.heating_type || '',
     furnishingStatus: listing.furnishing_status || '',
@@ -215,6 +215,11 @@ const handleEditClick = (listing) => {
           ? 'no'
           : '',
   });
+
+  setNotice('');
+  setError('');
+};
+
 
 const handleSaveEdit = async (e) => {
   e.preventDefault();
