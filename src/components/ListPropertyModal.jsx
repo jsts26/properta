@@ -276,19 +276,41 @@ const submit = async (e) => {
     </select>
   </label>
 
-  <label className="field">
-    <span className="field-label">{u.heatingType}</span>
-    <select value={form.heatingType} onChange={set('heatingType')}>
-      <option value="">{u.selectHeating}</option>
-      <option value="central">{u.central}</option>
-      <option value="electric">{u.electric}</option>
-      <option value="gas">{u.gas}</option>
-      <option value="underfloor">{u.underfloor}</option>
-      <option value="heat_pump">{u.heatPump}</option>
-      <option value="other">{u.other}</option>
-    </select>
-  </label>
-</div>
+ <label className="field">
+  <span className="field-label">{u.heatingType}</span>
+
+  <div className="checkbox-group">
+    {[
+      { value: 'central', label: u.central },
+      { value: 'electric', label: u.electric },
+      { value: 'gas', label: u.gas },
+      { value: 'underfloor', label: u.underfloor },
+      { value: 'heat_pump', label: u.heatPump },
+      { value: 'other', label: u.other },
+    ].map((option) => (
+      <label key={option.value} className="checkbox-option">
+        <input
+          type="checkbox"
+          checked={(form.heatingType || '').split(',').includes(option.value)}
+          onChange={(e) => {
+            const selected = (form.heatingType || '')
+              .split(',')
+              .filter(Boolean);
+
+            const updated = e.target.checked
+              ? [...selected, option.value]
+              : selected.filter((value) => value !== option.value);
+
+            set('heatingType')({
+              target: { value: updated.join(',') },
+            });
+          }}
+        />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </div>
+</label>
 
 <div className="form-row">
   <label className="field">
