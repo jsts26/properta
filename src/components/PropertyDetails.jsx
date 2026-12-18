@@ -192,9 +192,7 @@ const prevImage = () => {
 
         <h3>Property details</h3>
 
-        <p style={{ color: 'red', fontSize: '24px' }}>
-  DEBUG PHONE: {listing.phone}
-</p>
+
         <div className="property-details-list">
           {listing.floorNumber != null && (
             <p>Floor: {listing.floorNumber}</p>
