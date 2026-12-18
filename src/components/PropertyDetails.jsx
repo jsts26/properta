@@ -248,20 +248,7 @@ const prevImage = () => {
     <p>Heating: {listing.heatingType}</p>
   )}
 
-  {listing.furnishingStatus && (
-    <p>Furnishing: {listing.furnishingStatus}</p>
-  )}
-
-  <p>Parking: {listing.hasParking ? 'Yes' : 'No'}</p>
-
-  {listing.parkingType && (
-    <p>Parking type: {listing.parkingType}</p>
-  )}
-
-  <p>Storage: {listing.hasStorage ? 'Yes' : 'No'}</p>
-</div>
-
-          {listing.heatingType && (
+            {listing.heatingType && (
             <p>Heating: {listing.heatingType}</p>
           )}
 
