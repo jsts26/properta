@@ -1066,22 +1066,50 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .phone-contact-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .phone-contact-options a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 18px;
-  border-radius: 8px;
-  background: #2563eb;
-  color: white;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: #ffffff;
   text-decoration: none;
   font-weight: 600;
-  transition: background 0.2s ease;
+  font-size: 15px;
+  border: none;
+  transition: all 0.2s ease;
 }
 
-.phone-contact-options a:hover {
-  background: #1d4ed8;
+/* Call */
+.phone-contact-options .call-option {
+  background: #16a34a;
+}
+
+.phone-contact-options .call-option:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+/* WhatsApp */
+.phone-contact-options .whatsapp-option {
+  background: #25D366;
+}
+
+.phone-contact-options .whatsapp-option:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+}
+
+/* Viber */
+.phone-contact-options .viber-option {
+  background: #7360F2;
+}
+
+.phone-contact-options .viber-option:hover {
+  background: #5B45D6;
+  transform: translateY(-2px);
 }
