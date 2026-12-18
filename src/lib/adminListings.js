@@ -58,3 +58,66 @@ export async function updateListing(listingId, updates) {
 
   return { ok: true };
 }
+export async function deleteListingImage(listingId, imageId) {
+  if (!supabase) {
+    return { ok: false, code: 'config' };
+  }
+
+  const { data: image, error: fetchError } = await supabase
+    .from('listing_images')
+    .select('id, listing_id, image_url')
+    .eq('id', imageId)
+    .eq('listing_id', listingId)
+    .maybeSingle();
+
+  if (fetchError || !image) {
+    return {
+      ok: false,
+      code: 'error',
+      message: fetchError?.message || 'Image not found',
+    };
+  }
+
+  const marker = '/storage/v1/object/public/listing-images/';
+  const markerIndex = image.image_url.indexOf(marker);
+
+  if (markerIndex === -1) {
+    return {
+      ok: false,
+      code: 'error',
+      message: 'Invalid image URL',
+    };
+  }
+
+  const imagePath = decodeURIComponent(
+    image.image_url.substring(markerIndex + marker.length)
+  );
+
+  const { error: storageError } = await supabase.storage
+    .from('listing-images')
+    .remove([imagePath]);
+
+  if (storageError) {
+    return {
+      ok: false,
+      code: 'error',
+      message: storageError.message,
+    };
+  }
+
+  const { error: deleteError } = await supabase
+    .from('listing_images')
+    .delete()
+    .eq('id', imageId)
+    .eq('listing_id', listingId);
+
+  if (deleteError) {
+    return {
+      ok: false,
+      code: 'error',
+      message: deleteError.message,
+    };
+  }
+
+  return { ok: true };
+}
