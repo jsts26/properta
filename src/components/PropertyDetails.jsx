@@ -212,27 +212,32 @@ const prevImage = () => {
 
     {showContactOptions && (
       <div className="phone-contact-options">
-        <a href={`tel:${listing.phone}`}>
-          Call
-        </a>
+  <a
+    className="contact-option call-option"
+    href={`tel:${listing.phone}`}
+  >
+    <Phone size={20} />
+    <span>Call</span>
+  </a>
 
-        <a
-          href={`https://wa.me/${listing.phone.replace(/\D/g, '')}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp
-        </a>
+  <a
+    className="contact-option whatsapp-option"
+    href={`https://wa.me/${listing.phone.replace(/\D/g, '')}`}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <MessageCircle size={20} />
+    <span>WhatsApp</span>
+  </a>
 
-        <a
-          href={`viber://chat?number=${encodeURIComponent(listing.phone)}`}
-        >
-          Viber
-        </a>
-      </div>
-    )}
-  </div>
-)}
+  <a
+    className="contact-option viber-option"
+    href={`viber://chat?number=${encodeURIComponent(listing.phone)}`}
+  >
+    <MessageCircle size={20} />
+    <span>Viber</span>
+  </a>
+</div>
           {listing.heatingType && (
             <p>Heating: {listing.heatingType}</p>
           )}
