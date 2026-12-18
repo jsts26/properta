@@ -91,7 +91,10 @@ export async function fetchPublishedListings() {
       return { ok: false, code: 'error', listing: null };
     }
 
-    return { ok: true, listing: mapListing(data) };
+    console.log('Fetched listing phone:', data.phone);
+console.log('Mapped listing phone:', mapListing(data).phone);
+
+return { ok: true, listing: mapListing(data) };
   } catch {
     return { ok: false, code: 'error', listing: null };
   }
