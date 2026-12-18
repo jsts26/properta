@@ -249,8 +249,24 @@ const prevImage = () => {
   )}
 
             {listing.heatingType && (
-            <p>Heating: {listing.heatingType}</p>
-          )}
+  <p>
+    Heating: {listing.heatingType
+      .split(',')
+      .map((value) => {
+        const heatingLabels = {
+          central: 'Central',
+          electric: 'Electric',
+          gas: 'Gas',
+          underfloor: 'Underfloor',
+          heat_pump: 'Heat Pump',
+          other: 'Other',
+        };
+
+        return heatingLabels[value] || value;
+      })
+      .join(' + ')}
+  </p>
+)}
 
           {listing.furnishingStatus && (
             <p>Furnishing: {listing.furnishingStatus}</p>
