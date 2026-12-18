@@ -195,49 +195,72 @@ const prevImage = () => {
 
         <h3>Property details</h3>
 
-        <div className="property-details-list">
-          {listing.floorNumber != null && (
-            <p>Floor: {listing.floorNumber}</p>
-          )}
+        
+<div className="property-details-list">
+  {listing.floorNumber != null && (
+    <p>Floor: {listing.floorNumber}</p>
+  )}
 
-          {listing.phone && (
-  <div className="phone-contact">
-    <button
-      type="button"
-      className="phone-contact-button"
-      onClick={() => setShowContactOptions(!showContactOptions)}
-    >
-      Phone: {listing.phone}
-    </button>
+  {listing.phone && (
+    <div className="phone-contact">
+      <button
+        type="button"
+        className="phone-contact-button"
+        onClick={() => setShowContactOptions(!showContactOptions)}
+      >
+        <Phone size={18} />
+        Phone: {listing.phone}
+      </button>
 
-    {showContactOptions && (
-      <div className="phone-contact-options">
-  <a
-    className="contact-option call-option"
-    href={`tel:${listing.phone}`}
-  >
-    <Phone size={20} />
-    <span>Call</span>
-  </a>
+      {showContactOptions && (
+        <div className="phone-contact-options">
+          <a
+            className="contact-option call-option"
+            href={`tel:${listing.phone}`}
+          >
+            <Phone size={20} />
+            <span>Call</span>
+          </a>
 
-  <a
-    className="contact-option whatsapp-option"
-    href={`https://wa.me/${listing.phone.replace(/\D/g, '')}`}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <MessageCircle size={20} />
-    <span>WhatsApp</span>
-  </a>
+          <a
+            className="contact-option whatsapp-option"
+            href={`https://wa.me/${listing.phone.replace(/\D/g, '')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle size={20} />
+            <span>WhatsApp</span>
+          </a>
 
-  <a
-    className="contact-option viber-option"
-    href={`viber://chat?number=${encodeURIComponent(listing.phone)}`}
-  >
-    <MessageCircle size={20} />
-    <span>Viber</span>
-  </a>
+          <a
+            className="contact-option viber-option"
+            href={`viber://chat?number=${encodeURIComponent(listing.phone)}`}
+          >
+            <MessageCircle size={20} />
+            <span>Viber</span>
+          </a>
+        </div>
+      )}
+    </div>
+  )}
+
+  {listing.heatingType && (
+    <p>Heating: {listing.heatingType}</p>
+  )}
+
+  {listing.furnishingStatus && (
+    <p>Furnishing: {listing.furnishingStatus}</p>
+  )}
+
+  <p>Parking: {listing.hasParking ? 'Yes' : 'No'}</p>
+
+  {listing.parkingType && (
+    <p>Parking type: {listing.parkingType}</p>
+  )}
+
+  <p>Storage: {listing.hasStorage ? 'Yes' : 'No'}</p>
 </div>
+
           {listing.heatingType && (
             <p>Heating: {listing.heatingType}</p>
           )}
