@@ -244,9 +244,6 @@ const prevImage = () => {
     </div>
   )}
 
-  {listing.heatingType && (
-    <p>Heating: {listing.heatingType}</p>
-  )}
 
             {listing.heatingType && (
   <p>
