@@ -1048,25 +1048,26 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 }
 
 .phone-contact-button {
-  background: #f3f4f6;
-  border: none;
-  border-radius: 10px;
-  padding: 14px;
-  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 15px 18px;
+  color: #334155;
   font-size: 16px;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
   width: 100%;
+  transition: all 0.25s ease;
 }
 
 .phone-contact-button:hover {
-  background: #e5e7eb;
-}
-
-.phone-contact-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  background: #e8eef6;
+  border-color: #cbd5e1;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
 }
 
 .phone-contact-options a {
