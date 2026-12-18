@@ -311,6 +311,7 @@ const submit = async (e) => {
     ))}
   </div>
 </div>
+</div>
 
 <div className="form-row">
   <label className="field">
