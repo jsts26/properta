@@ -347,7 +347,6 @@ const submit = async (e) => {
     .closest('.heating-dropdown')
     .removeAttribute('open');
 }}
-            }}
           >
             {option.label}
           </button>
