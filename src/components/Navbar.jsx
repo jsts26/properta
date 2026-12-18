@@ -44,7 +44,7 @@ export default function Navbar({
               value={lang}
               onChange={(e) => onLangChange(e.target.value)}
             >
-              {['mk', 'sq', 'en', 'ar', 'tr'].map((code) => (
+              {['mk', 'tr', 'sq', 'en', 'ar'].map((code) => (
                 <option key={code} value={code}>
                   {code.toUpperCase()}
                 </option>
