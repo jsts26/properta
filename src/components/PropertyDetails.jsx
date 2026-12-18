@@ -20,6 +20,7 @@ export default function PropertyDetails({ lang, t, intl }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
+  const [showContactOptions, setShowContactOptions] = useState(false);
 
 useEffect(() => {
   console.log('Active gallery image:', activeImage + 1);
