@@ -281,7 +281,16 @@ const submit = async (e) => {
 <div className="field heating-multiselect">
   <span className="field-label">{u.heatingType}</span>
 
-  <details className="heating-dropdown">
+  <details
+  className="heating-dropdown"
+  ref={(element) => {
+    if (element) {
+      element.closeDropdown = () => {
+        element.open = false;
+      };
+    }
+  }}
+>
     <summary className="heating-dropdown-summary">
       {(form.heatingType || '')
         .split(',')
