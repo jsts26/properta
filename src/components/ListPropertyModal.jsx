@@ -277,6 +277,7 @@ const submit = async (e) => {
   </label>
 
  <label className="field">
+<div className="field">
   <span className="field-label">{u.heatingType}</span>
 
   <div className="checkbox-group">
@@ -310,7 +311,7 @@ const submit = async (e) => {
       </label>
     ))}
   </div>
-</label>
+</div>
 
 <div className="form-row">
   <label className="field">
