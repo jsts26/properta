@@ -45,33 +45,26 @@ function App() {
     localStorage.setItem('properta-lang', lang);
   }, [lang, dir]);
 
-  
-useEffect(() => {
-  let active = true;
+  useEffect(() => {
+    const unsubscribe = onAuthChange((sess) => {
+      setSession(sess);
+      if (!sess?.user) {
+        setProfile(null);
+        return;
+      }
+      fetchProfile(sess.user.id).then((p) => setProfile(p));
+    });
+    return unsubscribe;
+  }, []);
 
-  const unsubscribe = onAuthChange(async (sess) => {
-    if (!active) return;
-
-    setSession(sess);
-
-    if (!sess?.user) {
-      setProfile(null);
-      return;
-    }
-
-    const p = await fetchProfile(sess.user.id);
-
-    if (active) {
-      setProfile(p);
-    }
-  });
-
-  return () => {
-    active = false;
-    unsubscribe();
-  };
-}, []);
-
+  const loadListings = useCallback(() => {
+    setListings(null);
+    setListingsError(null);
+    fetchPublishedListings().then((res) => {
+      if (res.ok) setListings(res.listings);
+      else setListingsError(res.code);
+    });
+  }, []);
 
   useEffect(() => {
     loadListings();
