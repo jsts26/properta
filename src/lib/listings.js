@@ -77,7 +77,7 @@ export async function fetchPublishedListings() {
     const { data, error } = await supabase
       .from('listings')
       .select(
-        `id, title, transaction_type, property_type, city, neighborhood,
+        `id, title, transaction_type, property_type, city, phone, neighborhood,
          price_eur, area_sqm, bedrooms, bathrooms, floor_number,
          heating_type, furnishing_status, has_parking, parking_type,
          has_storage, is_verified,
