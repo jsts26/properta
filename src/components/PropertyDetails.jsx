@@ -192,7 +192,6 @@ const prevImage = () => {
 
         <h3>Property details</h3>
 
-
         <div className="property-details-list">
           {listing.floorNumber != null && (
             <p>Floor: {listing.floorNumber}</p>
