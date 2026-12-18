@@ -281,25 +281,25 @@ const submit = async (e) => {
   <span className="field-label">{u.heatingType}</span>
 
   <details className="heating-dropdown">
-    <summary>
-      {(form.heatingType || '')
-        .split(',')
-        .filter(Boolean)
-        .map((value) => {
-          const options = [
-            { value: 'central', label: u.central },
-            { value: 'electric', label: u.electric },
-            { value: 'gas', label: u.gas },
-            { value: 'underfloor', label: u.underfloor },
-            { value: 'heat_pump', label: u.heatPump },
-            { value: 'other', label: u.other },
-          ];
+    <summary className="heating-dropdown-summary">
+  {(form.heatingType || '')
+    .split(',')
+    .filter(Boolean)
+    .map((value) => {
+      const options = [
+        { value: 'central', label: u.central },
+        { value: 'electric', label: u.electric },
+        { value: 'gas', label: u.gas },
+        { value: 'underfloor', label: u.underfloor },
+        { value: 'heat_pump', label: u.heatPump },
+        { value: 'other', label: u.other },
+      ];
 
-          return options.find((option) => option.value === value)?.label;
-        })
-        .filter(Boolean)
-        .join(', ') || u.selectHeating}
-    </summary>
+      return options.find((option) => option.value === value)?.label;
+    })
+    .filter(Boolean)
+    .join(', ') || u.selectHeating}
+</summary>
 
     <div className="heating-dropdown-options">
       {[
