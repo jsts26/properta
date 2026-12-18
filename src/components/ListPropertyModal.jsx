@@ -276,41 +276,65 @@ const submit = async (e) => {
     </select>
   </label>
 
-<div className="field">
+
+<div className="field heating-multiselect">
   <span className="field-label">{u.heatingType}</span>
 
-  <div className="checkbox-group">
-    {[
-      { value: 'central', label: u.central },
-      { value: 'electric', label: u.electric },
-      { value: 'gas', label: u.gas },
-      { value: 'underfloor', label: u.underfloor },
-      { value: 'heat_pump', label: u.heatPump },
-      { value: 'other', label: u.other },
-    ].map((option) => (
-      <label key={option.value} className="checkbox-option">
-        <input
-          type="checkbox"
-          checked={(form.heatingType || '').split(',').includes(option.value)}
-          onChange={(e) => {
-            const selected = (form.heatingType || '')
-              .split(',')
-              .filter(Boolean);
+  <details className="heating-dropdown">
+    <summary>
+      {(form.heatingType || '')
+        .split(',')
+        .filter(Boolean)
+        .map((value) => {
+          const options = [
+            { value: 'central', label: u.central },
+            { value: 'electric', label: u.electric },
+            { value: 'gas', label: u.gas },
+            { value: 'underfloor', label: u.underfloor },
+            { value: 'heat_pump', label: u.heatPump },
+            { value: 'other', label: u.other },
+          ];
 
-            const updated = e.target.checked
-              ? [...selected, option.value]
-              : selected.filter((value) => value !== option.value);
+          return options.find((option) => option.value === value)?.label;
+        })
+        .filter(Boolean)
+        .join(', ') || u.selectHeating}
+    </summary>
 
-            set('heatingType')({
-              target: { value: updated.join(',') },
-            });
-          }}
-        />
-        <span>{option.label}</span>
-      </label>
-    ))}
-  </div>
+    <div className="heating-dropdown-options">
+      {[
+        { value: 'central', label: u.central },
+        { value: 'electric', label: u.electric },
+        { value: 'gas', label: u.gas },
+        { value: 'underfloor', label: u.underfloor },
+        { value: 'heat_pump', label: u.heatPump },
+        { value: 'other', label: u.other },
+      ].map((option) => (
+        <label key={option.value} className="heating-dropdown-option">
+          <input
+            type="checkbox"
+            checked={(form.heatingType || '').split(',').includes(option.value)}
+            onChange={(e) => {
+              const selected = (form.heatingType || '')
+                .split(',')
+                .filter(Boolean);
+
+              const updated = e.target.checked
+                ? [...selected, option.value]
+                : selected.filter((value) => value !== option.value);
+
+              set('heatingType')({
+                target: { value: updated.join(',') },
+              });
+            }}
+          />
+          <span>{option.label}</span>
+        </label>
+      ))}
+    </div>
+  </details>
 </div>
+
 </div>
 
 <div className="form-row">
