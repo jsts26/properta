@@ -180,6 +180,7 @@ const [editForm, setEditForm] = useState({
   setBusyId(null);
   await loadListings();
 };
+  
 const handleEditClick = (listing) => {
   setEditingListing(listing);
   setNewEditImages([]);
