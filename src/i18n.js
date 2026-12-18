@@ -3,6 +3,7 @@ export const LANGUAGES = [
   { code: 'sq', label: 'Shqip', dir: 'ltr', intl: 'sq-AL' },
   { code: 'en', label: 'English', dir: 'ltr', intl: 'en-GB' },
   { code: 'ar', label: 'العربية', dir: 'rtl', intl: 'ar-EG' },
+  { code: 'tr', label: 'Türkçe', dir: 'ltr', intl: 'tr-TR' },
 ];
 
 export const translations = {
