@@ -216,10 +216,6 @@ const handleEditClick = (listing) => {
           : '',
   });
 
-  setNotice('');
-  setError('');
-};
-
 const handleSaveEdit = async (e) => {
   e.preventDefault();
 
