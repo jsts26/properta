@@ -236,7 +236,43 @@ const handleSaveEdit = async (e) => {
     'bathrooms',
   ];
 
-  const updates = { ...editForm };
+  
+const updates = { ...editForm };
+
+updates.floor_number =
+  updates.floorNumber !== ''
+    ? Number(updates.floorNumber)
+    : null;
+
+updates.heating_type = updates.heatingType || null;
+updates.furnishing_status = updates.furnishingStatus || null;
+
+updates.has_parking =
+  updates.hasParking === 'yes'
+    ? true
+    : updates.hasParking === 'no'
+      ? false
+      : null;
+
+updates.parking_type =
+  updates.hasParking === 'yes'
+    ? updates.parkingType || null
+    : null;
+
+updates.has_storage =
+  updates.hasStorage === 'yes'
+    ? true
+    : updates.hasStorage === 'no'
+      ? false
+      : null;
+
+delete updates.floorNumber;
+delete updates.heatingType;
+delete updates.furnishingStatus;
+delete updates.hasParking;
+delete updates.parkingType;
+delete updates.hasStorage;
+
 
   for (const field of numericFields) {
     if (updates[field] === '') {
@@ -575,6 +611,113 @@ const handleSaveEdit = async (e) => {
               setEditForm({ ...editForm, bathrooms: e.target.value })
             }
           />
+
+<label>Floor Number</label>
+<input
+  type="number"
+  value={editForm.floorNumber}
+  onChange={(e) =>
+    setEditForm({ ...editForm, floorNumber: e.target.value })
+  }
+/>
+
+<label>Heating Type</label>
+<div className="heating-edit-options">
+  {[
+    { value: 'central', label: 'Central' },
+    { value: 'electric', label: 'Electric' },
+    { value: 'gas', label: 'Gas' },
+    { value: 'underfloor', label: 'Underfloor' },
+    { value: 'heat_pump', label: 'Heat Pump' },
+    { value: 'other', label: 'Other' },
+  ].map((option) => {
+    const selected = (editForm.heatingType || '')
+      .split(',')
+      .filter(Boolean)
+      .includes(option.value);
+
+    return (
+      <button
+        key={option.value}
+        type="button"
+        className={`heating-dropdown-option ${selected ? 'selected' : ''}`}
+        onClick={() => {
+          const current = (editForm.heatingType || '')
+            .split(',')
+            .filter(Boolean);
+
+          const updated = selected
+            ? current.filter((value) => value !== option.value)
+            : [...current, option.value];
+
+          setEditForm({
+            ...editForm,
+            heatingType: updated.join(','),
+          });
+        }}
+      >
+        {option.label}
+      </button>
+    );
+  })}
+</div>
+
+<label>Furnishing Status</label>
+<select
+  value={editForm.furnishingStatus}
+  onChange={(e) =>
+    setEditForm({ ...editForm, furnishingStatus: e.target.value })
+  }
+>
+  <option value="">Select Option</option>
+  <option value="furnished">Furnished</option>
+  <option value="semi_furnished">Semi Furnished</option>
+  <option value="unfurnished">Unfurnished</option>
+</select>
+
+<label>Has Parking</label>
+<select
+  value={editForm.hasParking}
+  onChange={(e) =>
+    setEditForm({
+      ...editForm,
+      hasParking: e.target.value,
+      parkingType: e.target.value === 'yes' ? editForm.parkingType : '',
+    })
+  }
+>
+  <option value="">Select Option</option>
+  <option value="yes">Yes</option>
+  <option value="no">No</option>
+</select>
+
+{editForm.hasParking === 'yes' && (
+  <>
+    <label>Parking Type</label>
+    <select
+      value={editForm.parkingType}
+      onChange={(e) =>
+        setEditForm({ ...editForm, parkingType: e.target.value })
+      }
+    >
+      <option value="">Select Option</option>
+      <option value="indoor">Indoor</option>
+      <option value="outdoor">Outdoor</option>
+    </select>
+  </>
+)}
+
+<label>Has Storage</label>
+<select
+  value={editForm.hasStorage}
+  onChange={(e) =>
+    setEditForm({ ...editForm, hasStorage: e.target.value })
+  }
+>
+  <option value="">Select Option</option>
+  <option value="yes">Yes</option>
+  <option value="no">No</option>
+</select>
 
         
           <label>Current Property Images</label>
