@@ -9,7 +9,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
-  X
+  X,
+  Phone,
+  MessageCircle
 } from 'lucide-react';
 import { fetchPublishedListingById } from '../lib/listings';
 
