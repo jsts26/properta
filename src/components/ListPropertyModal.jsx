@@ -330,18 +330,23 @@ const submit = async (e) => {
             key={option.value}
             type="button"
             className={`heating-dropdown-option ${selected ? 'selected' : ''}`}
-            onClick={() => {
-              const current = (form.heatingType || '')
-                .split(',')
-                .filter(Boolean);
+            onClick={(e) => {
+  const current = (form.heatingType || '')
+    .split(',')
+    .filter(Boolean);
 
-              const updated = selected
-                ? current.filter((value) => value !== option.value)
-                : [...current, option.value];
+  const updated = selected
+    ? current.filter((value) => value !== option.value)
+    : [...current, option.value];
 
-              set('heatingType')({
-                target: { value: updated.join(',') },
-              });
+  set('heatingType')({
+    target: { value: updated.join(',') },
+  });
+
+  e.currentTarget
+    .closest('.heating-dropdown')
+    .removeAttribute('open');
+}}
             }}
           >
             {option.label}
