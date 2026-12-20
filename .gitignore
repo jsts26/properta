@@ -14,4 +14,4 @@ vitest.config.mts.timestamp-*.mjs
 vitest.config.cts.timestamp-*.mjs
 .env.local
 .env.*
-!.env.example
+!.env.exampleenv.local

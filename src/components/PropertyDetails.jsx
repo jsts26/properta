@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   ArrowLeft,
   BedDouble,
@@ -22,6 +22,11 @@ export default function PropertyDetails({ lang, t, intl }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
+  const touchStartX = useRef(0);
+  const pinchStartDistance = useRef(0);
+const initialZoom = useRef(1);
+  const [zoom, setZoom] = useState(1);
+  const [zoomPosition, setZoomPosition] = useState({ x: 0, y: 0 });
   const [showContactOptions, setShowContactOptions] = useState(false);
 
 useEffect(() => {
@@ -55,13 +60,60 @@ useEffect(() => {
 const mainImage = propertyImages[activeImage];
   const nextImage = () => {
   setActiveImage((prev) => (prev + 1) % propertyImages.length);
+  setZoom(1);
+  setZoomPosition({ x: 0, y: 0 });
 };
 
 const prevImage = () => {
   setActiveImage(
     (prev) => (prev - 1 + propertyImages.length) % propertyImages.length
   );
+  setZoom(1);
+  setZoomPosition({ x: 0, y: 0 });
 };
+
+
+const handleTouchStart = (e) => {
+  if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+
+    pinchStartDistance.current = Math.sqrt(dx * dx + dy * dy);
+    initialZoom.current = zoom;
+  } else if (e.touches.length === 1) {
+    touchStartX.current = e.touches[0].clientX;
+  }
+};
+
+const handleTouchMove = (e) => {
+  if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    const scale = initialZoom.current * (distance / pinchStartDistance.current);
+
+    setZoom(Math.min(Math.max(scale, 1), 3));
+  }
+};
+
+const handleTouchEnd = (e) => {
+  if (zoom > 1) return;
+
+  if (e.changedTouches.length === 1) {
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX.current - touchEndX;
+
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        nextImage();
+      } else {
+        prevImage();
+      }
+    }
+  }
+};
+
   
   if (error || !listing) {
     return (
@@ -86,14 +138,24 @@ const prevImage = () => {
 
       <div className="property-details-gallery">
   
-<div className="property-details-image">
+<div
+  className="property-details-image"
+  onTouchStart={handleTouchStart}
+  onTouchMove={handleTouchMove}
+  onTouchEnd={handleTouchEnd}
+>
   {mainImage && (
-    <img
-      src={mainImage}
-      alt={listing.title}
-      onClick={() => setIsFullscreen(true)}
-    />
-  )}
+  <img
+    src={mainImage}
+    alt={listing.title}
+    onClick={() => setIsFullscreen(true)}
+    style={{
+      transform: `scale(${zoom}) translate(${zoomPosition.x}px, ${zoomPosition.y}px)`,
+      transition: zoom === 1 ? 'transform 0.3s ease' : 'none',
+      touchAction: 'none',
+    }}
+  />
+)}
 
   {propertyImages.length > 1 && (
     <>
@@ -116,8 +178,10 @@ const prevImage = () => {
       </button>
 
       <div className="gallery-counter">
-        {activeImage + 1} / {propertyImages.length}
-      </div>
+  {propertyImages.length > 0
+    ? `${(activeImage % propertyImages.length) + 1} / ${propertyImages.length}`
+    : '0 / 0'}
+</div>
     </>
   )}
 
@@ -281,9 +345,11 @@ const prevImage = () => {
    
       {isFullscreen && mainImage && (
         <div
-          className="gallery-fullscreen"
-          onClick={() => setIsFullscreen(false)}
-        >
+  className="gallery-fullscreen"
+  onClick={() => setIsFullscreen(false)}
+  onTouchStart={handleTouchStart}
+  onTouchEnd={handleTouchEnd}
+>
           <button
             type="button"
             className="gallery-close"
@@ -323,15 +389,25 @@ const prevImage = () => {
 )}
 
 <div className="gallery-counter">
-  {activeImage + 1} / {propertyImages.length}
+  {propertyImages.length > 0
+    ? `${(activeImage % propertyImages.length) + 1} / ${propertyImages.length}`
+    : '0 / 0'}
 </div>
 
 
           <img
-            src={mainImage}
-            alt={listing.title}
-            onClick={(e) => e.stopPropagation()}
-          />
+  src={mainImage}
+  alt={listing.title}
+  onClick={(e) => e.stopPropagation()}
+  onTouchStart={handleTouchStart}
+  onTouchMove={handleTouchMove}
+  onTouchEnd={handleTouchEnd}
+  style={{
+    transform: `scale(${zoom}) translate(${zoomPosition.x}px, ${zoomPosition.y}px)`,
+    transition: zoom === 1 ? 'transform 0.3s ease' : 'none',
+    touchAction: 'none',
+  }}
+/>
         </div>
       )}
     </main>

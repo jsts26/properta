@@ -26,7 +26,7 @@ export default function Navbar({
               <path d="M10 20v-6h4v6" />
             </svg>
           </span>
-          <span className="brand-text">Properta <span className="brand-accent">Finder AI</span></span>
+          <span className="brand-text">PROPERTA</span>
         </a>
 
         <nav className="nav-links" aria-label="Main">

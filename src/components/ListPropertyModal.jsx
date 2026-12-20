@@ -39,34 +39,40 @@ export default function ListPropertyModal({ t, lang, onClose }) {
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   
+
+  
 const addImages = (e) => {
   const selectedFiles = Array.from(e.target.files || []);
   e.target.value = '';
 
   setImageError('');
 
-  const remaining = 10 - images.length;
+  const MAX_IMAGES = 10;
+  const MAX_FILE_SIZE = 5 * 1024 * 1024;
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+  const remaining = MAX_IMAGES - images.length;
 
   if (remaining <= 0) {
     setImageError('Maximum 10 images allowed.');
     return;
   }
 
-  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
   const files = selectedFiles.slice(0, remaining);
+  const errors = [];
 
   if (selectedFiles.length > remaining) {
-    setImageError('Maximum 10 images allowed.');
+    errors.push('Maximum 10 images allowed.');
   }
 
   files.forEach((file) => {
     if (!allowedTypes.includes(file.type)) {
-      setImageError('Only JPG, PNG and WebP images are allowed.');
+      errors.push(`${file.name}: Only JPG, PNG and WebP images are allowed.`);
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      setImageError('Each image must be 5 MB or less.');
+    if (file.size > MAX_FILE_SIZE) {
+      errors.push(`${file.name}: Image must be 5 MB or less.`);
       return;
     }
 
@@ -74,7 +80,16 @@ const addImages = (e) => {
 
     reader.onload = () => {
       setImages((prev) => {
-        if (prev.length >= 10) return prev;
+        const duplicate = prev.some(
+          (img) =>
+            img.name === file.name &&
+            img.file.size === file.size &&
+            img.file.lastModified === file.lastModified
+        );
+
+        if (duplicate || prev.length >= MAX_IMAGES) {
+          return prev;
+        }
 
         return [
           ...prev,
@@ -87,8 +102,16 @@ const addImages = (e) => {
       });
     };
 
+    reader.onerror = () => {
+      setImageError(`Failed to read image: ${file.name}`);
+    };
+
     reader.readAsDataURL(file);
   });
+
+  if (errors.length > 0) {
+    setImageError(errors.join(' '));
+  }
 };
 
   const removeImage = (i) => setImages(images.filter((_, idx) => idx !== i));

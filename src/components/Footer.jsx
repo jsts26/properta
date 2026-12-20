@@ -6,7 +6,7 @@ export default function Footer({ t, lang, onLangChange }) {
     <footer className="footer" id="contact">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <span className="brand-text footer-logo">Properta <span className="brand-accent">Finder AI</span></span>
+          <span className="brand-text footer-logo">Properta</span>
           <p>{t.footer.about}</p>
           <p className="footer-address">
             <MapPin size={14} strokeWidth={2.2} />
