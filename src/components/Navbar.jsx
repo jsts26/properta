@@ -3,6 +3,7 @@ import { LogOut, ChevronDown } from 'lucide-react';
 
 export default function Navbar({
   t,
+  onModeChange,
   lang,
   onLangChange,
   session,
@@ -31,8 +32,19 @@ export default function Navbar({
 
         <nav className="nav-links" aria-label="Main">
           <a href="#home">{t.nav.home}</a>
-          <a href="#rent">{t.nav.rent}</a>
-          <a href="#sale">{t.nav.sale}</a>
+          <a
+  href="#listings-section"
+  onClick={() => onModeChange('rent')}
+>
+  {t.nav.rent}
+</a>
+
+<a
+  href="#listings-section"
+  onClick={() => onModeChange('sale')}
+>
+  {t.nav.sale}
+</a>
           <a href="#agencies">{t.nav.agencies}</a>
           <a href="#contact">{t.nav.contact}</a>
         </nav>

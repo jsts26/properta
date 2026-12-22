@@ -136,6 +136,8 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .hero-overlay {
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(10, 22, 40, 0.72) 0%, rgba(10, 22, 40, 0.55) 45%, rgba(10, 22, 40, 0.85) 100%);
+  pointer-events: none;
+
 }
 .hero-content { position: relative; z-index: 1; padding-block: 80px; color: var(--white); }
 .hero-badge {
@@ -1255,4 +1257,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   background: #2563eb;
   color: #ffffff;
   font-weight: 600;
+}
+html {
+  scroll-behavior: smooth;
 }

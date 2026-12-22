@@ -1,7 +1,71 @@
 
 import { Search } from 'lucide-react';
 
-const CITY_KEYS = ['skopje', 'ohrid', 'tetovo', 'gostivar'];
+const CITY_KEYS = [
+  'skopje',
+  'bitola',
+  'kumanovo',
+  'prilep',
+  'tetovo',
+  'veles',
+  'stip',
+  'ohrid',
+  'gostivar',
+  'strumica',
+  'kavadarci',
+  'kocani',
+  'kicevo',
+  'struga',
+  'radovish',
+  'gevgelija',
+  'debar',
+  'krivaPalanka',
+  'svetinikole',
+  'negotino',
+  'delchevo',
+  'vinica',
+  'resen',
+  'probistip',
+  'berovo',
+  'kratovo',
+  'krushevo',
+  'makedonskiBrod',
+  'valandovo',
+  'demirHisar',
+];
+  const SKOPJE_AREA_KEYS = [
+  'all',
+  'aerodrom',
+  'aracinovo',
+  'autokomanda',
+  'butel',
+  'chair',
+  'chucherSandevo',
+  'gaziBaba',
+  'gjorchePetrov',
+  'ilinden',
+  'karpos',
+  'kiselaVoda',
+  'petrovec',
+  'saraj',
+  'shutoOrizari',
+  'skopjeCenter',
+  'sopishte',
+  'studenichani',
+  'zelenikovo',
+];
+const getAreaOptions = (city, t) => {
+  if (city === 'skopje') {
+    const areas = SKOPJE_AREA_KEYS
+      .filter((area) => area !== 'all')
+      .map((area) => [area, t.areas[area]])
+      .sort((a, b) => a[1].localeCompare(b[1]));
+
+    return [['all', t.areas.all], ...areas];
+  }
+
+  return [];
+};
 const TYPE_KEYS = ['apartment', 'house', 'office', 'shop', 'land'];
 
 function Chevron() {
@@ -13,7 +77,24 @@ function Chevron() {
 }
 
 export default function Hero({ t, filters, onFiltersChange, onSearch, counts = { rent: 0, sale: 0 } }) {
-  const set = (key) => (e) => onFiltersChange({ ...filters, [key]: e.target.value });
+  const set = (key) => (e) => {
+  const value = e.target.value;
+  console.log('Filter changed:', key, value);
+
+  if (key === 'city') {
+    onFiltersChange({
+      ...filters,
+      city: value,
+area: 'all',
+neighborhood: 'all',
+    });
+  } else {
+    onFiltersChange({
+      ...filters,
+      [key]: value,
+    });
+  }
+};
 
   const selectField = (key, label, options) => (
     <label className="field" key={key}>
@@ -52,24 +133,44 @@ export default function Hero({ t, filters, onFiltersChange, onSearch, counts = {
 
         <div className="search-card">
           <div className="mode-toggle" role="group" aria-label={t.search.type}>
-            {['rent', 'sale'].map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                className={filters.mode === mode ? 'mode-btn active' : 'mode-btn'}
-                onClick={() => onFiltersChange({ ...filters, mode })}
-              >
-                {mode === 'rent' ? t.search.rent : t.search.buy}
-                <span className="mode-count">{counts[mode]}</span>
-              </button>
-            ))}
+            <div className="mode-toggle" role="group" aria-label={t.search.type}>
+  <button
+    type="button"
+    className={filters.mode === 'rent' ? 'mode-btn active' : 'mode-btn'}
+    onClick={() => {
+      onFiltersChange({ ...filters, mode: 'rent' });
+    }}
+  >
+    {t.search.rent}
+    <span className="mode-count">{counts.rent}</span>
+  </button>
+
+  <button
+    type="button"
+    className={filters.mode === 'sale' ? 'mode-btn active' : 'mode-btn'}
+    onClick={() => {
+      onFiltersChange({ ...filters, mode: 'sale' });
+    }}
+  >
+    {t.search.buy}
+    <span className="mode-count">{counts.sale}</span>
+  </button>
+</div>
+
           </div>
 
           <div className="search-fields">
             {selectField('city', t.search.city, [
-              ['all', t.search.allCities],
-              ...CITY_KEYS.map((c) => [c, t.cities[c]]),
-            ])}
+  ['all', t.cities.all],
+  ...CITY_KEYS.map((c) => [c, t.cities[c]]),
+])}
+
+{filters.city === 'skopje' &&
+  selectField(
+    'neighborhood',
+    t.search.area,
+    getAreaOptions(filters.city, t)
+  )}
 
             {selectField('type', t.search.type, [
               ['all', t.search.allTypes],

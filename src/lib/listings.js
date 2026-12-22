@@ -17,6 +17,7 @@ function mapListing(row) {
     mode: row.transaction_type,
     type: row.property_type,
     city: CITY_KEYS.includes(city) ? city : 'other',
+    neighborhood: row.neighborhood || 'all',
     placeLabel: row.neighborhood
       ? `${row.neighborhood}, ${row.city}`
       : row.city,

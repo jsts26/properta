@@ -2,7 +2,8 @@ import { ArrowRight, Building2, UserRound, Star, MapPin, Loader2, AlertTriangle,
 import PropertyCard from './PropertyCard';
 import { CITIES, PARTNERS } from '../data';
 
-export default function FeaturedListings({ t, intl, status, errorKind, results, onReset, onRetry }) {
+export default function FeaturedListings({ t, intl, status, errorKind, results, onReset, onRetry }) {  
+
   return (
     <section className="section" id="listings">
       <div className="container">

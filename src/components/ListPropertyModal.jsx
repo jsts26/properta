@@ -6,6 +6,27 @@ import { sessionUser } from '../lib/auth';
 
 const TYPE_KEYS = ['apartment', 'house', 'office', 'shop', 'land'];
 const CITY_KEYS = ['skopje', 'ohrid', 'tetovo', 'gostivar'];
+const SKOPJE_AREA_KEYS = [
+  'all',
+  'skopjeCenter',
+  'karpos',
+  'kiselaVoda',
+  'aerodrom',
+  'gaziBaba',
+  'butel',
+  'chair',
+  'gjorchePetrov',
+  'saraj',
+  'shutoOrizari',
+  'sopishte',
+  'studenichani',
+  'zelenikovo',
+  'petrovec',
+  'ilinden',
+  'aracinovo',
+  'chucherSandevo',
+  'autokomanda',
+];
 
 export default function ListPropertyModal({ t, lang, onClose }) {
   const u = t.submit;
@@ -13,6 +34,7 @@ export default function ListPropertyModal({ t, lang, onClose }) {
   title: '',
   mode: 'rent',
   city: 'skopje',
+  neighborhood: 'all',
   type: 'apartment',
   price: '',
   area: '',
@@ -245,10 +267,31 @@ const submit = async (e) => {
                 </select>
                 <Chevron />
               </div>
+            
             </label>
+
+            {form.city === 'skopje' && (
+              <label className="field">
+                <span className="field-label">{t.search.area}</span>
+                <div className="select-wrap">
+                  <select
+                    value={form.neighborhood}
+                    onChange={set('neighborhood')}
+                  >
+                    {SKOPJE_AREA_KEYS.map((a) => (
+                      <option key={a} value={a}>
+                        {t.areas[a]}
+                      </option>
+                    ))}
+                  </select>
+                  <Chevron />
+                </div>
+              </label>
+            )}
 
             <label className="field">
               <span className="field-label">{t.search.type}</span>
+
               <div className="select-wrap">
                 <select value={form.type} onChange={set('type')}>
                   {TYPE_KEYS.map((tp) => (

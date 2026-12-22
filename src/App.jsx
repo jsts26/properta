@@ -81,6 +81,8 @@ function App() {
   const [filters, setFilters] = useState({
   mode: 'rent',
   city: 'all',
+  area: 'all',
+  neighborhood: 'all',
   type: 'all',
   minPrice: '',
   maxPrice: '',
@@ -97,6 +99,7 @@ function App() {
 });
 
   const allListings = listings || [];
+  console.log('Listings data:', allListings);
   const counts = useMemo(
     () =>
       allListings.reduce(
@@ -110,9 +113,13 @@ function App() {
   );
 
   const results = useMemo(() => {
+    
   let out = allListings.filter((l) => l.mode === filters.mode);
 
   if (filters.city !== 'all') out = out.filter((l) => l.city === filters.city);
+  if (filters.neighborhood && filters.neighborhood !== 'all') {
+  out = out.filter((l) => l.neighborhood === filters.neighborhood);
+}
   if (filters.type !== 'all') out = out.filter((l) => l.type === filters.type);
 
   if (filters.minPrice !== '') out = out.filter((l) => l.price >= Number(filters.minPrice));
@@ -147,6 +154,8 @@ function App() {
   setFilters({
     mode: 'rent',
     city: 'all',
+    area: 'all',
+    neighborhood: 'all',
     type: 'all',
     minPrice: '',
     maxPrice: '',
@@ -177,6 +186,7 @@ return (
     <div className="app">
       <Navbar
         t={t}
+        onModeChange={(mode) => setFilters((prev) => ({ ...prev, mode }))}
         lang={lang}
         onLangChange={setLang}
         session={session}
@@ -196,6 +206,7 @@ return (
         counts={counts}
       />
       <main>
+        <div id="listings-section">
         <FeaturedListings
           t={t}
           intl={intl}
@@ -205,6 +216,7 @@ return (
           onReset={handleReset}
           onRetry={loadListings}
         />
+        </div>
         <StatsStrip t={t} />
         <PopularCities t={t} intl={intl} />
         <AgenciesOwners t={t} intl={intl} />
