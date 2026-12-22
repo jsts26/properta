@@ -1,7 +1,7 @@
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { LANGUAGES } from '../i18n';
 
-export default function Footer({ t, lang, onLangChange }) {
+export default function Footer({ t, lang, onLangChange, onModeChange }) {
   return (
     <footer className="footer" id="contact">
       <div className="container footer-grid">
@@ -17,8 +17,23 @@ export default function Footer({ t, lang, onLangChange }) {
         <div>
           <h4>{t.footer.quickLinks}</h4>
           <ul>
-            <li><a href="#rent">{t.nav.rent}</a></li>
-            <li><a href="#sale">{t.nav.sale}</a></li>
+            <li>
+  <a
+    href="#listings-section"
+    onClick={() => onModeChange('rent')}
+  >
+    {t.nav.rent}
+  </a>
+</li>
+
+<li>
+  <a
+    href="#listings-section"
+    onClick={() => onModeChange('sale')}
+  >
+    {t.nav.sale}
+  </a>
+</li>
             <li><a href="#agencies">{t.nav.agencies}</a></li>
           </ul>
         </div>

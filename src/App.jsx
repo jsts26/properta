@@ -221,7 +221,12 @@ return (
         <PopularCities t={t} intl={intl} />
         <AgenciesOwners t={t} intl={intl} />
       </main>
-      <Footer t={t} lang={lang} onLangChange={setLang} />
+      <Footer
+  t={t}
+  lang={lang}
+  onLangChange={setLang}
+  onModeChange={(mode) => setFilters((prev) => ({ ...prev, mode }))}
+/>
       {modal === 'signin' && !session && <SignInModal t={t} onClose={() => setModal(null)} />}
       {modal === 'post' && <ListPropertyModal t={t} lang={lang} onClose={() => setModal(null)} />}
     </div>
