@@ -67,7 +67,7 @@ window.T = {
       land: 'Парцела'
     },
 
-    tags: {
+        tags: {
       furnished: 'Мебелиран',
       elevator: 'Лифт',
       heating: 'Централно греење',
@@ -78,6 +78,13 @@ window.T = {
       garden: 'Градина',
       lake: 'Поглед кон езерото',
       plan: 'Урбанистички план'
+    },
+
+    favorites: {
+      title: 'Мои омилени',
+      back: 'Назад кон огласите',
+      remove: 'Отстрани од омилени',
+      empty: 'Сè уште нема зачувани омилени недвижности.'
     }
   },
 
@@ -148,7 +155,7 @@ window.T = {
       land: 'Arsa'
     },
 
-    tags: {
+        tags: {
       furnished: 'Eşyalı',
       elevator: 'Asansör',
       heating: 'Merkezi ısıtma',
@@ -159,6 +166,13 @@ window.T = {
       garden: 'Bahçe',
       lake: 'Göl manzarası',
       plan: 'İmar planı'
+    },
+
+    favorites: {
+      title: 'Favorilerim',
+      back: 'İlanlara Geri Dön',
+      remove: 'Favorilerden Kaldır',
+      empty: 'Henüz favori mülk kaydedilmedi.'
     }
   },
 
@@ -229,7 +243,7 @@ window.T = {
       land: 'Parcelë'
     },
 
-    tags: {
+        tags: {
       furnished: 'E mobiluar',
       elevator: 'Ashensor',
       heating: 'Ngrohje qendrore',
@@ -240,6 +254,13 @@ window.T = {
       garden: 'Kopsht',
       lake: 'Pamje nga liqeni',
       plan: 'Plan urbanistik'
+    },
+
+    favorites: {
+      title: 'Të preferuarat e mia',
+      back: 'Kthehu te pronat',
+      remove: 'Hiq nga të preferuarat',
+      empty: 'Nuk ka prona të ruajtura ende.'
     }
   },
 
@@ -310,7 +331,7 @@ window.T = {
       land: 'Land plot'
     },
 
-    tags: {
+        tags: {
       furnished: 'Furnished',
       elevator: 'Elevator',
       heating: 'Central heating',
@@ -321,6 +342,13 @@ window.T = {
       garden: 'Garden',
       lake: 'Lake view',
       plan: 'Urban plan'
+    },
+
+    favorites: {
+      title: 'My Favorites',
+      back: 'Back to Listings',
+      remove: 'Remove from Favorites',
+      empty: 'No favorite properties saved yet.'
     }
   },
 
@@ -391,7 +419,7 @@ window.T = {
       land: 'قطعة أرض'
     },
 
-    tags: {
+        tags: {
       furnished: 'مفروش',
       elevator: 'مصعد',
       heating: 'تدفئة مركزية',
@@ -402,6 +430,13 @@ window.T = {
       garden: 'حديقة',
       lake: 'إطلالة على البحيرة',
       plan: 'مخطط عمراني'
+    },
+
+    favorites: {
+      title: 'عقاراتي المفضلة',
+      back: 'العودة إلى العقارات',
+      remove: 'إزالة من المفضلة',
+      empty: 'لا توجد عقارات محفوظة في المفضلة حتى الآن.'
     }
   }
 };

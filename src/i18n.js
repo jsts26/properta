@@ -50,6 +50,8 @@ export const translations = {
   any: 'Сите',
   yes: 'Да',
   no: 'Не',
+  advancedFilters: 'Напредни филтри',
+  hideAdvancedFilters: 'Скриј напредни филтри',
   button: 'Пребарај',
 },
     types: { apartment: 'Стан', house: 'Куќа', office: 'Канцеларија', shop: 'Деловен простор', land: 'Плац' },
@@ -181,7 +183,14 @@ outdoor: 'Надворешен',
 hasStorage: 'Дали има сопствен магацин?',
     },
     conn: { checking: 'Проверка на врската…', connected: 'Поврзано со Supabase', failed: 'Врската не успеа', config: 'Конфигурацијата недостасува — Supabase URL/клуч не е поставен', configHint: 'Поставете ги VITE_SUPABASE_URL и VITE_SUPABASE_PUBLISHABLE_KEY во .env.local' },
-    listings: { loading: 'Се вчитуваат огласите…', errLoad: 'Не успеавме да ги вчитаме огласите. Обидете се повторно.', errConfig: 'Конфигурацијата на базата недостасува — огласите не можат да се вчитат.', retry: 'Пробај повторно' },
+        listings: { loading: 'Се вчитуваат огласите…', errLoad: 'Не успеавме да ги вчитаме огласите. Обидете се повторно.', errConfig: 'Конфигурацијата на базата недостасува — огласите не можат да се вчитат.', retry: 'Пробај повторно' },
+
+    favorites: {
+      title: 'Мои омилени',
+      back: 'Назад кон огласите',
+      remove: 'Отстрани од омилени',
+      empty: 'Сè уште нема зачувани омилени недвижности.'
+    },
   },
 
   sq: {
@@ -227,6 +236,8 @@ hasStorage: 'Дали има сопствен магацин?',
   any: 'Të gjitha',
   yes: 'Po',
   no: 'Jo',
+  advancedFilters: 'Filtra të avancuara',
+hideAdvancedFilters: 'Fshih filtrat e avancuar',
   button: 'Kërko',
 },
     types: { apartment: 'Apartament', house: 'Shtëpi', office: 'Zyrë', shop: 'Lokal tregtar', land: 'Tokë' },
@@ -358,9 +369,22 @@ outdoor: 'I jashtëm',
 hasStorage: 'A ka depo private?',
     },
     conn: { checking: 'Duke kontrolluar lidhjen…', connected: 'Lidhur me Supabase', failed: 'Lidhja dështoi', config: 'Konfigurimit mungon — URL/çelësi i Supabase nuk është vendosur', configHint: 'Vendosni VITE_SUPABASE_URL dhe VITE_SUPABASE_PUBLISHABLE_KEY në .env.local' },
-    listings: { loading: 'Duke ngarkuar njoftimet…', errLoad: 'Njoftimet nuk u ngarkuan. Provoni përsëri.', errConfig: 'Konfigurimi i bazës mungon — njoftimet nuk mund të ngarkohen.', retry: 'Provo përsëri' },
-  },
+    
+    listings: {
+  loading: 'Duke ngarkuar njoftimet…',
+  errLoad: 'Njoftimet nuk u ngarkuan. Provoni përsëri.',
+  errConfig: 'Konfigurimi i bazës mungon — njoftimet nuk mund të ngarkohen.',
+  retry: 'Provo përsëri'
+},
 
+favorites: {
+  title: 'Të preferuarat e mia',
+  back: 'Kthehu te pronat',
+  remove: 'Hiq nga të preferuarat',
+  empty: 'Nuk ka prona të ruajtura ende.'
+},
+},
+  
   en: {
     nav: { home: 'Home', rent: 'Rent', sale: 'Buy', agencies: 'Agencies', contact: 'Contact', signIn: 'Sign in', post: 'List property', signOut: 'Sign out', adminBadge: 'Admin', adminPanel: 'Admin panel' },
     hero: {
@@ -404,6 +428,8 @@ hasStorage: 'A ka depo private?',
   any: 'Any',
   yes: 'Yes',
   no: 'No',
+  advancedFilters: 'Advanced search filters',
+hideAdvancedFilters: 'Hide advanced filters',
   button: 'Search',
 },
     types: { apartment: 'Apartment', house: 'House', office: 'Office', shop: 'Commercial', land: 'Land' },
@@ -581,6 +607,8 @@ hasStorage: 'Storage room included?',
   any: 'الكل',
   yes: 'نعم',
   no: 'لا',
+  advancedFilters: 'فلاتر البحث المتقدم',
+hideAdvancedFilters: 'إخفاء فلاتر البحث المتقدم',
   button: 'ابحث',
 },
     types: { apartment: 'شقة', house: 'منزل', office: 'مكتب', shop: 'محل تجاري', land: 'أرض' },
@@ -710,9 +738,20 @@ outdoor: 'خارجي',
 hasStorage: 'هل يتوفر مخزن خاص بالعقار؟',
     },
     conn: { checking: 'جارٍ التحقق من الاتصال…', connected: 'متصل بـ Supabase', failed: 'فشل الاتصال', config: 'الإعدادات غير مكتملة — لم يتم تعيين رابط/مفتاح Supabase', configHint: 'عيّن VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY في .env.local' },
-    listings: { loading: 'جارٍ تحميل العقارات…', errLoad: 'تعذّر تحميل العقارات. حاول مرة أخرى.', errConfig: 'إعدادات قاعدة البيانات غير مكتملة — لا يمكن تحميل العقارات.', retry: 'حاول مجدداً' },
-  },
-  
+    listings: {
+  loading: 'جارٍ تحميل العقارات…',
+  errLoad: 'تعذّر تحميل العقارات. حاول مرة أخرى.',
+  errConfig: 'إعدادات قاعدة البيانات غير مكتملة — لا يمكن تحميل العقارات.',
+  retry: 'حاول مجدداً'
+},
+
+favorites: {
+  title: 'المفضلة',
+  back: 'العودة إلى العقارات',
+  remove: 'إزالة من المفضلة',
+  empty: 'لا توجد عقارات محفوظة في المفضلة حتى الآن.'
+},
+},
   tr: {
     nav: {
       home: 'Ana Sayfa',
@@ -767,6 +806,8 @@ hasStorage: 'هل يتوفر مخزن خاص بالعقار؟',
       any: 'Tümü',
       yes: 'Evet',
       no: 'Hayır',
+      advancedFilters: 'Gelişmiş filtreler',
+hideAdvancedFilters: 'Gelişmiş filtreleri gizle',
       button: 'Ara',
     },
     types: {
@@ -965,6 +1006,12 @@ areas: {
       errConfig: 'Veritabanı yapılandırması eksik — ilanlar yüklenemiyor.',
       retry: 'Tekrar Dene',
     },
+    favorites: {
+  title: 'Favorilerim',
+  back: 'İlanlara Geri Dön',
+  remove: 'Favorilerden Kaldır',
+  empty: 'Henüz favori gayrimenkul kaydedilmedi.',
+},
   },
 
 };

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import FeaturedListings, { PopularCities, AgenciesOwners, StatsStrip } from './components/Sections';
+import Favorites from './components/Favorites';
 import Footer from './components/Footer';
 import SignInModal from './components/SignInModal';
 import ListPropertyModal from './components/ListPropertyModal';
@@ -28,6 +29,7 @@ function App() {
     : null;
   const [lang, setLang] = useState(getInitialLang);
   const [modal, setModal] = useState(null); // null | 'signin' | 'post'
+  const [showFavorites, setShowFavorites] = useState(false);
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
 
@@ -187,6 +189,7 @@ return (
       <Navbar
         t={t}
         onModeChange={(mode) => setFilters((prev) => ({ ...prev, mode }))}
+        onFavorites={() => setShowFavorites(true)}
         lang={lang}
         onLangChange={setLang}
         session={session}
@@ -198,15 +201,24 @@ return (
       />
       <ConnectionStatus lang={lang} />
       {isAdmin && <AdminDashboard lang={lang} />}
-      <Hero
-        t={t}
-        filters={filters}
-        onFiltersChange={setFilters}
-        onSearch={handleSearch}
-        counts={counts}
-      />
-      <main>
-        <div id="listings-section">
+      {showFavorites ? (
+  <Favorites
+    listings={listings || []}
+    t={t}
+    intl={intl}
+    onBack={() => setShowFavorites(false)}
+  />
+) : (
+  <>
+    <Hero
+      t={t}
+      filters={filters}
+      onFiltersChange={setFilters}
+      onSearch={handleSearch}
+      counts={counts}
+    />
+    <main>
+      <div id="listings-section">
         <FeaturedListings
           t={t}
           intl={intl}
@@ -216,11 +228,13 @@ return (
           onReset={handleReset}
           onRetry={loadListings}
         />
-        </div>
-        <StatsStrip t={t} />
-        <PopularCities t={t} intl={intl} />
-        <AgenciesOwners t={t} intl={intl} />
-      </main>
+      </div>
+      <StatsStrip t={t} />
+      <PopularCities t={t} intl={intl} />
+      <AgenciesOwners t={t} intl={intl} />
+    </main>
+  </>
+)}
       <Footer
   t={t}
   lang={lang}

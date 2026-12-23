@@ -1,6 +1,24 @@
 import { BedDouble, Bath, Maximize, MapPin, BadgeCheck, Heart } from 'lucide-react';
 
+import { useState } from 'react';
 export default function PropertyCard({ listing, t, intl }) {
+  const [isFavorite, setIsFavorite] = useState(() => {
+    const saved = JSON.parse(localStorage.getItem('properta-favorites') || '[]');
+    return saved.includes(listing.id);
+  });
+
+  const toggleFavorite = (e) => {
+    e.stopPropagation();
+
+    const saved = JSON.parse(localStorage.getItem('properta-favorites') || '[]');
+
+    const updated = isFavorite
+      ? saved.filter((id) => id !== listing.id)
+      : [...saved, listing.id];
+
+    localStorage.setItem('properta-favorites', JSON.stringify(updated));
+    setIsFavorite(!isFavorite);
+  };
   const fmt = new Intl.NumberFormat(intl, {
     style: 'currency',
     currency: 'EUR',
@@ -12,7 +30,14 @@ const openDetails = () => {
   return (
     <article className="prop-card" onClick={openDetails}>
       <div className="prop-media">
-        <img src={listing.image} alt={t.types[listing.type]} loading="lazy" />
+        <img
+  src={listing.image}
+  alt={`${t.types[listing.type]} - ${listing.placeLabel || t.places[listing.place]}`}
+  loading="lazy"
+  onError={(e) => {
+    e.currentTarget.src = '/images/property-placeholder.jpg';
+  }}
+/>
         <span className={`prop-badge ${listing.mode}`}>
           {listing.mode === 'rent' ? t.nav.rent : t.nav.sale}
         </span>
@@ -24,12 +49,15 @@ const openDetails = () => {
         )}
         <button
   type="button"
-  className="prop-fav"
-  aria-label="Favorite"
-  onClick={(e) => e.stopPropagation()}
+  className={`prop-fav ${isFavorite ? 'active' : ''}`}
+  aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+  onClick={toggleFavorite}
 >
-          <Heart size={18} />
-        </button>
+  <Heart
+    size={18}
+    fill={isFavorite ? 'currentColor' : 'none'}
+  />
+</button>
       </div>
 
       <div className="prop-body">

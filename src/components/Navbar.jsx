@@ -4,6 +4,7 @@ import { LogOut, ChevronDown } from 'lucide-react';
 export default function Navbar({
   t,
   onModeChange,
+  onFavorites,
   lang,
   onLangChange,
   session,
@@ -30,24 +31,31 @@ export default function Navbar({
           <span className="brand-text">PROPERTA</span>
         </a>
 
-        <nav className="nav-links" aria-label="Main">
-          <a href="#home">{t.nav.home}</a>
-          <a
-  href="#listings-section"
-  onClick={() => onModeChange('rent')}
->
-  {t.nav.rent}
+        
+<nav className="nav-links" aria-label="Main">
+  <a href="#home">{t.nav.home}</a>
+
+  <a
+    href="#listings-section"
+    onClick={() => onModeChange('rent')}
+  >
+    {t.nav.rent}
+  </a>
+
+  <a
+    href="#listings-section"
+    onClick={() => onModeChange('sale')}
+  >
+    {t.nav.sale}
+  </a>
+<a href="#favorites" onClick={onFavorites}>
+  ♥ {t.favorites?.title || 'My Favorites'}
 </a>
 
-<a
-  href="#listings-section"
-  onClick={() => onModeChange('sale')}
->
-  {t.nav.sale}
-</a>
-          <a href="#agencies">{t.nav.agencies}</a>
-          <a href="#contact">{t.nav.contact}</a>
-        </nav>
+  <a href="#agencies">{t.nav.agencies}</a>
+  <a href="#contact">{t.nav.contact}</a>
+</nav>
+
 
         <div className="nav-actions">
           <div className="select-wrap lang-select">
